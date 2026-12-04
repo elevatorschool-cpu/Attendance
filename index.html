@@ -504,7 +504,7 @@ function renderLogin(msg) {
       if (!r.ok) { renderLogin(errText(r)); return; }
       store.set('sid', id);
       S.cfg = r.config;
-      S.user = { id: id, pin: pin, name: r.name, today: r.today, docAccess: !!r.docAccess };
+      S.user = { id: id, pin: pin, name: r.name, today: r.today, docAccess: !!r.docAccess, admView: !!r.admView };
       S.screen = 'home'; render();
     });
   });
@@ -570,7 +570,7 @@ function renderHome() {
     '<button class="btn ghost" id="lvBtn" type="button">' + t('openLeave') + '</button></div>' +
     '<div class="card"><h2>' + t('ntTitle') + '</h2><p class="hint" style="margin:0">' + t('ntHint') + '</p>' +
     '<button class="btn ghost" id="ntBtn" type="button">' + t('openNt') + '</button></div>' +
-    (u.docAccess ? '<div class="card"><h2>Admission documents</h2><p class="hint" style="margin:0">Upload a new student\'s documents (certificates, Aadhar, photo).</p><button class="btn ghost" id="adBtn" type="button">Open admission documents</button></div>' : '') +
+    ((u.docAccess || u.admView) ? '<div class="card"><h2>Admissions</h2><p class="hint" style="margin:0">' + (u.admView ? 'View admission forms and save them as PDF.' : '') + (u.admView && u.docAccess ? ' ' : '') + (u.docAccess ? 'Upload a new student\'s documents (certificates, Aadhar, photo).' : '') + '</p><button class="btn ghost" id="adBtn" type="button">Open admissions</button></div>' : '') +
     '<div class="card"><h2>My salary slip</h2><p class="hint" style="margin:0">See your monthly salary slip once the school has published it.</p>' +
     '<button class="btn ghost" id="slBtn" type="button">Open salary slip</button></div>' +
     '<div class="card"><h2>' + t('myAtt') + '</h2><p class="hint" style="margin:0">' + t('myAttHint') + '</p>' +
@@ -2599,7 +2599,7 @@ function admCtxAdmin() {
 }
 function admCtxStaff() {
   var U = S.user; if (!S.adm) S.adm = admNew();
-  return { st: S.adm, admin: false, staff: true, q: function (x) { return Object.assign({ id: U.id, pin: U.pin }, x || {}); }, call: function (a, x) { return api(a, Object.assign({ id: U.id, pin: U.pin }, x || {})); }, redraw: render, alive: function () { return S.screen === 'admDocs' && S.user === U; } };
+  return { st: S.adm, admin: false, staff: true, form: !!U.admView, docs: !!U.docAccess, q: function (x) { return Object.assign({ id: U.id, pin: U.pin }, x || {}); }, call: function (a, x) { return api(a, Object.assign({ id: U.id, pin: U.pin }, x || {})); }, redraw: render, alive: function () { return S.screen === 'admDocs' && S.user === U; } };
 }
 function renderAdmDocs() {
   var ctx = admCtxStaff();
@@ -2699,7 +2699,7 @@ function admOpen(ctx, key) {
   var st = ctx.st; st.key = key; st.rec = null; st.edit = false; st.err = '';
   st.docs = null; ctx.redraw(); window.scrollTo(0, 0);
   admDocsLoad(ctx);
-  if (ctx.staff) {
+  if (ctx.staff && !ctx.form) {
     var row = (st.list || []).concat(st.miss ? st.miss.rows : []).filter(function (x) { return x.key === key; })[0] || {};
     st.rec = { f: { name: row.name || '' }, edited: [], key: key }; ctx.redraw(); return;
   }
@@ -2803,7 +2803,7 @@ function admHtml(ctx) {
   var st = ctx.st, url = admUrl(st), h;
   if (st.key) return admDetailHtml(ctx);
   if (st.mode === 'missing') return admMissHtml(ctx);
-  h = '<div class="ofrow"><h1>Admissions</h1><span><button class="btn ghost small" id="admMiss" type="button">Missing documents</button> <button class="btn ghost small" id="admRefresh" type="button">Refresh</button></span></div>' + (ctx.staff ? '<p class="mut" style="margin:0 0 10px">Choose a student to upload documents.</p>' : '') +
+  h = '<div class="ofrow"><h1>Admissions</h1><span>' + (ctx.staff && !ctx.docs ? '' : '<button class="btn ghost small" id="admMiss" type="button">Missing documents</button> ') + '<button class="btn ghost small" id="admRefresh" type="button">Refresh</button></span></div>' + (ctx.staff ? '<p class="mut" style="margin:0 0 10px">Choose a student.</p>' : '') +
     (ctx.staff ? '<span></span>' : '<div class="card"><h2 style="margin-top:0">New admission</h2><p class="mut" style="margin:0 0 4px">Parents (or you) fill the Google Form. The answers appear below as a full admission form.</p>' +
     '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open admission form</a>' +
     '<button class="btn ghost" id="admWa" type="button">Send form link on WhatsApp</button><button class="btn ghost" id="admCopy" type="button">Copy form link</button></div>');
@@ -2834,13 +2834,13 @@ function admSetupHtml(ctx) {
     '<button class="btn primary" id="admSetupSave" type="button">Save</button>' +
     '<h3 style="margin:18px 0 4px;font-size:1rem">Required documents</h3><p class="mut" style="margin:0 0 6px;font-size:.85rem">Students missing a ticked document appear in "Missing documents".</p>' +
     ADM_DOCS.map(function (d) { return '<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" data-req="' + d[0] + '"' + (admIsReq(st, d[0]) ? ' checked' : '') + ' style="width:auto"> ' + esc(d[1]) + '</label>'; }).join('') +
-    '<h3 style="margin:18px 0 4px;font-size:1rem">Who can upload documents</h3><p class="mut" style="margin:0 0 6px;font-size:.85rem">Office and Admin can always upload. Tick the staff who may also upload (they see it on their home screen).</p>' +
-    (st.acc === null ? 'Loading…' : st.acc.map(function (x) { return '<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" data-acc="' + esc(x.id) + '"' + (x.allowed ? ' checked' : '') + ' style="width:auto"> ' + esc(x.name) + ' (' + esc(x.id) + ')</label>'; }).join('') + '<button class="btn ghost" id="admAccSave" type="button">Save access</button>') + '</details>';
+    '<h3 style="margin:18px 0 4px;font-size:1rem">Staff access</h3><p class="mut" style="margin:0 0 6px;font-size:.85rem">Office and Admin can always do everything. Tick what each staff member may do. They see it on their home screen after signing in again. Viewing is read only (they can print or save the form as PDF, not edit).</p>' +
+    (st.acc === null ? 'Loading…' : st.acc.map(function (x) { return '<div style="margin:8px 0;padding-bottom:6px;border-bottom:1px solid var(--line)"><b>' + esc(x.name) + '</b> <span class="mut">(' + esc(x.id) + ')</span><div style="display:flex;gap:16px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" data-acc="' + esc(x.id) + '"' + (x.allowed ? ' checked' : '') + ' style="width:auto"> Upload documents</label><label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" data-accv="' + esc(x.id) + '"' + (x.view ? ' checked' : '') + ' style="width:auto"> View admission form / PDF</label></div></div>'; }).join('') + '<button class="btn ghost" id="admAccSave" type="button">Save access</button>') + '</details>';
 }
 function admDetailHtml(ctx) {
   var st = ctx.st, r = st.rec, top = '<div class="ofrow"><button class="btn ghost small" id="admBack" type="button">‹ Back</button><span></span></div>';
   if (!r) return top + '<div class="card">Loading…</div>';
-  if (ctx.staff) return top + '<div class="card"><h2 style="margin:0">' + esc(r.f.name || '') + '</h2></div>' + admDocsHtml(ctx);
+  if (ctx.staff) return top + (ctx.form ? '<div class="card" style="padding:10px"><button class="btn primary" id="admPrint" type="button" style="margin:0 0 8px">Print / Save as PDF</button><div style="overflow-x:auto"><div id="admFit" style="width:760px;background:#fff;padding:10px">' + admFormHtml(r.f, r.edited, false) + '</div></div></div>' : '<div class="card"><h2 style="margin:0">' + esc(r.f.name || '') + '</h2></div>') + (ctx.docs ? admDocsHtml(ctx) : '');
   if (st.edit) return top + admEditHtml(ctx);
   return top + '<div class="card" style="padding:10px"><button class="btn primary" id="admPrint" type="button" style="margin:0 0 8px">Print / Save as PDF</button>' +
     '<button class="btn ghost" id="admEdit" type="button" style="margin:0 0 8px">Edit details</button>' +
@@ -2875,8 +2875,9 @@ function admBind(ctx) {
   }
   on('admAccSave', function () {
     var ids = Array.prototype.map.call(app.querySelectorAll('[data-acc]:checked'), function (c) { return c.getAttribute('data-acc'); });
+    var vids = Array.prototype.map.call(app.querySelectorAll('[data-accv]:checked'), function (c) { return c.getAttribute('data-accv'); });
     var req = Array.prototype.map.call(app.querySelectorAll('[data-req]:checked'), function (c) { return c.getAttribute('data-req'); });
-    ctx.call('adminDocAccess', { ids: ids, required: req }).then(function (r) { if (!r.ok) { toast(admErr(r)); return; } st.acc = r.staff; st.req = r.required; st.miss = null; toast('Saved'); });
+    ctx.call('adminDocAccess', { ids: ids, viewIds: vids, required: req }).then(function (r) { if (!r.ok) { toast(admErr(r)); return; } st.acc = r.staff; st.req = r.required; st.miss = null; toast('Saved'); });
   });
   var fi = $('admFile');
   Array.prototype.forEach.call(app.querySelectorAll('[data-dt]'), function (b) { b.addEventListener('click', function () { st.pendType = b.getAttribute('data-dt'); fi.value = ''; fi.click(); }); });
