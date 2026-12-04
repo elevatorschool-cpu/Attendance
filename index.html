@@ -2708,11 +2708,15 @@ function admOpen(ctx, key) {
     if (ctx.alive()) ctx.redraw();
   });
 }
-function admDocsLoad(ctx) {
+function admDocsLoad(ctx, expect) {
   var st = ctx.st, key = st.key;
   ctx.call('docList', { key: key }).then(function (r) {
     if (st.key !== key) return;
-    st.docs = r.ok ? r.docs : []; if (!r.ok) toast(admErr(r));
+    if (!r.ok) { toast(admErr(r)); if (st.docs === null) st.docs = []; }
+    else {
+      st.docs = r.docs;
+      if (expect && !r.docs.some(function (d) { return d.fileId === expect; })) toast('The file is saved in Drive, but it could not be linked to this admission. Open the AdmissionDocs tab in your Google Sheet and check the Key column.');
+    }
     if (ctx.alive()) ctx.redraw();
   });
 }
@@ -2890,7 +2894,9 @@ function admBind(ctx) {
       if (o.size > 4194304) { toast(admErr({ error: 'too_big' })); return; }
       return ctx.call('docUpload', { key: key, type: type, mime: o.mime, data: o.data }).then(function (r) {
         if (!r.ok) { toast(admErr(r)); return; }
-        toast('Saved: ' + r.name); admDocsLoad(ctx);
+        toast('Saved: ' + r.name);
+        if (st.key === key && r.doc) { st.docs = (st.docs || []).concat([r.doc]); if (ctx.alive()) ctx.redraw(); }
+        admDocsLoad(ctx, r.doc && r.doc.fileId);
       });
     }, function (e) { toast(admErr({ error: e === 'big' ? 'too_big' : 'bad_file' })); });
   });
