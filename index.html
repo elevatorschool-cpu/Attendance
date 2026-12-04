@@ -2634,6 +2634,53 @@ function admAge(dob, adate) {
   if (mo < 0) return '';
   return Math.floor(mo / 12) + ' वर्ष ' + (mo % 12) + ' माह';
 }
+/* ---- Age and class eligibility (cut-off date is a setting: month-day of the session start year) ---- */
+function ageCut() { return (S.of && S.of.ageCutoff) || (S.admin && S.admin.data && S.admin.data.config && S.admin.data.config.ageCutoff) || '07-30'; }
+function ageSessions(cur) {
+  var y = /^(\d{4})/.exec(cur || ''); y = y ? Number(y[1]) : new Date().getFullYear();
+  var out = []; for (var i = 0; i < 5; i++) out.push((y + i) + '-' + String((y + i + 1) % 100).padStart(2, '0'));
+  return out;
+}
+function ageCutDate(session, cut) { var y = /^(\d{4})/.exec(session || ''); return y ? y[1] + '-' + (cut || ageCut()) : ''; }
+// Completed years, months and days between dob and the cut-off date, and the class from the age.
+function ageElig(dob, session, cut) {
+  var a = /^(\d{4})-(\d{2})-(\d{2})/.exec(dob || ''), cd = ageCutDate(session, cut), b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(cd);
+  if (!a || !b) return null;
+  var y = +b[1] - +a[1], m = +b[2] - +a[2], d = +b[3] - +a[3];
+  if (d < 0) { m--; d += new Date(Date.UTC(+b[1], +b[2] - 1, 0)).getUTCDate(); }
+  if (m < 0) { y--; m += 12; }
+  var r = { y: y, m: m, d: d, cutoff: cd, cls: '', school: '', ok: true };
+  if (y < 0) { r.cls = 'Too young (born after the cut-off date)'; r.ok = false; }
+  else if (y < 4) { r.cls = 'Nursery'; r.school = 'Nursery'; }
+  else if (y < 5) { r.cls = 'PP4 (LKG)'; r.school = 'LKG'; }
+  else if (y < 6) { r.cls = 'PP5 (UKG)'; r.school = 'UKG'; }
+  else if (y < 7) { r.cls = 'Class 1'; r.school = 'First'; }
+  else { r.cls = 'Not Eligible'; r.ok = false; }
+  return r;
+}
+function ageText(r) { return r.y < 0 ? '—' : r.y + ' years ' + r.m + ' months ' + r.d + ' days'; }
+function ageCard(dob, session) {
+  var r = ageElig(dob, session); if (!r) return '';
+  return '<div class="card"><h2 style="margin:0 0 6px">Age and class check</h2><p style="margin:0">Age on ' + esc(admDmy(r.cutoff)) + ': <b>' + esc(ageText(r)) + '</b></p>' +
+    '<p style="margin:6px 0 0">Eligible class: <b style="color:' + (r.ok ? '#15803d' : '#b91c1c') + '">' + esc(r.cls) + '</b></p></div>';
+}
+function ofAgeHtml() {
+  var O = S.of, ses = ageSessions(O.session); O.agS = O.agS || ses[0]; O.agD = O.agD || '';
+  var r = O.agD ? ageElig(O.agD, O.agS) : null;
+  var res = r ? '<div class="card" id="agRes"><p style="margin:0">Cut-off date: <b>' + esc(admDmy(r.cutoff)) + '</b></p><p style="margin:6px 0 0">Age on that date: <b>' + esc(ageText(r)) + '</b></p>' +
+    '<p style="margin:8px 0 0;font-size:18px">Eligible class: <b style="color:' + (r.ok ? '#15803d' : '#b91c1c') + '">' + esc(r.cls) + '</b></p></div>' : '<p class="hint">Enter the date of birth to see the class.</p>';
+  var rows = r ? ses.map(function (x) { var q = ageElig(O.agD, x); return '<tr><td>' + esc(x) + '</td><td>' + esc(admDmy(q.cutoff)) + '</td><td>' + esc(q.y < 0 ? '—' : q.y + 'y ' + q.m + 'm') + '</td><td><b>' + esc(q.cls) + '</b></td></tr>'; }).join('') : '';
+  return ofTop('Age & class check') + '<div class="card"><label for="agD">Date of birth</label><input id="agD" type="date" value="' + esc(O.agD) + '">' +
+    '<label for="agS">Session</label><select id="agS">' + ses.map(function (x) { return '<option' + (x === O.agS ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' +
+    '<p class="hint" style="margin-bottom:0">Age is counted on ' + esc(ageCut().replace(/^(\d+)-(\d+)$/, function (_, m, d) { return Number(d) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]; })) + ' of the session start year. Admin can change this date in School settings.</p></div>' + res +
+    (r ? '<div class="card"><h2 style="margin:0 0 6px">All sessions</h2><div style="overflow-x:auto"><table><thead><tr><th>Session</th><th>Cut-off</th><th>Age</th><th>Class</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '') +
+    '<div class="card"><p class="hint" style="margin:0">Under 4 years: Nursery · 4: PP4 (LKG) · 5: PP5 (UKG) · 6: Class 1 · 7 and above: Not Eligible.</p></div>';
+}
+function ofBindAge() {
+  var O = S.of;
+  $('agD').addEventListener('change', function () { O.agD = $('agD').value; renderOffice(); });
+  $('agS').addEventListener('change', function () { O.agS = $('agS').value; renderOffice(); });
+}
 function admAadhar(v) { var d = String(v || '').replace(/\D/g, ''); return d.length === 12 ? d.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3') : (d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : (v || '')); }
 function admPhone(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); return d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : (v || ''); }
 
@@ -2845,7 +2892,7 @@ function admDetailHtml(ctx) {
   return top + '<div class="card" style="padding:10px"><button class="btn primary" id="admPrint" type="button" style="margin:0 0 8px">Print / Save as PDF</button>' +
     '<button class="btn ghost" id="admEdit" type="button" style="margin:0 0 8px">Edit details</button>' +
     (r.edited.length ? '<p class="mut" style="margin:0 0 8px;font-size:.85rem">✎ ' + r.edited.length + ' field' + (r.edited.length === 1 ? '' : 's') + ' corrected' + (r.by ? ' by ' + esc(r.by) : '') + (r.at ? ' · ' + esc(r.at) : '') + '. The original form answer is kept.</p>' : '') +
-    '<div style="overflow-x:auto"><div id="admFit" style="width:760px;background:#fff;padding:10px">' + admFormHtml(r.f, r.edited, true) + '</div></div></div>' + admStudentHtml(ctx) + admDocsHtml(ctx);
+    '<div style="overflow-x:auto"><div id="admFit" style="width:760px;background:#fff;padding:10px">' + admFormHtml(r.f, r.edited, true) + '</div></div></div>' + ageCard(r.f.dob, r.f.session) + admStudentHtml(ctx) + admDocsHtml(ctx);
 }
 function admEditHtml(ctx) {
   var r = ctx.st.rec;
@@ -3002,7 +3049,7 @@ function renderOfficeLogin(msg) {
 }
 function ofStart(pin, admin, r, fromAdmin) {
   S.of = ofReset(); var O = S.of;
-  O.pin = pin; O.admin = admin; O.school = r.school; O.session = r.session; O.limit = r.limit; O.lim = r.lim || { mode: 'amount', amount: r.limit, pct: 0 }; O.fromAdmin = fromAdmin;
+  O.pin = pin; O.admin = admin; O.school = r.school; O.session = r.session; O.ageCutoff = r.ageCutoff || '07-30'; O.limit = r.limit; O.lim = r.lim || { mode: 'amount', amount: r.limit, pct: 0 }; O.fromAdmin = fromAdmin;
   S.screen = 'office'; render(); window.scrollTo(0, 0);
 }
 
@@ -3047,6 +3094,7 @@ function renderOffice() {
   else if (v === 'student') body = ofStudentHtml();
   else if (v === 'pending') body = ofPendingHtml();
   else if (v === 'leftfees') body = ofLeftHtml();
+  else if (v === 'agecalc') body = ofAgeHtml();
   else if (v === 'receipts') body = ofReceiptsHtml();
   else if (v === 'approvals') body = ofApprovalsHtml();
   else if (v === 'expenses') body = ofExpensesHtml();
@@ -3074,6 +3122,7 @@ function renderOffice() {
   else if (v === 'student') ofBindStudent();
   else if (v === 'pending') ofBindPending();
   else if (v === 'leftfees') ofBindLeft();
+  else if (v === 'agecalc') ofBindAge();
   else if (v === 'receipts') ofBindReceipts();
   else if (v === 'approvals') ofBindApprovals();
   else if (v === 'more') ofBindMore();
@@ -3709,7 +3758,7 @@ function ofMoreHtml() {
   var O = S.of, n = O.home ? O.home.approvalsPending : 0;
   var item = function (go, t, s) { return '<button class="ofstu" data-go="' + go + '" type="button"><div><b>' + t + '</b><span>' + s + '</span></div><em class="mut">›</em></button>'; };
   return ofTop('More') + '<div class="card">' + item('pending', 'Pending fees', 'Who owes fees, promises, reminders') + item('leftfees', 'Left students: pending fees', 'Fees owed by students who left') + item('receipts', 'Receipts &amp; day report', 'Daily collection, print or download') +
-    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('students', 'Students by class', 'Browse every class') + '</div>' +
+    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('agecalc', 'Age &amp; class check', 'Date of birth → eligible class') + item('students', 'Students by class', 'Browse every class') + '</div>' +
     '<div class="card"><button class="btn ghost" id="mFee" type="button" style="margin-top:0">+ Add a fee</button><button class="btn ghost" id="mPlan" type="button">+ Monthly fee plan</button></div>' +
     '<button class="btn primary" id="mOut" type="button">' + (O.fromAdmin ? 'Back to Admin' : 'Sign out') + '</button>';
 }
@@ -4073,6 +4122,9 @@ function adminSettingsHtml() {
     '<p class="hint" style="margin-bottom:0">Saturday</p>' +
     '<div class="row"><div><label for="sSatStart">Opens (start time)</label><input id="sSatStart" type="time" value="' + esc(c.satStart || '') + '"></div>' +
     '<div><label for="sSatEnd">Closes (end time)</label><input id="sSatEnd" type="time" value="' + esc(c.satEnd || '') + '"></div></div>' +
+    '<h2 style="margin-top:18px">Age cut-off date</h2><p class="hint" style="margin-top:0">A child\'s age for class eligibility is counted on this day of the session start year (for session 2026-27: this day in 2026).</p>' +
+    '<div class="row"><div><label for="sCutM">Month</label><select id="sCutM">' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(function (n, i) { return '<option value="' + (i + 1) + '"' + (Number((c.ageCutoff || '07-30').slice(0, 2)) === i + 1 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="sCutD">Day</label><input id="sCutD" type="number" min="1" max="31" inputmode="numeric" value="' + Number((c.ageCutoff || '07-30').slice(3)) + '"></div></div>' +
     '<p class="hint">Sunday is off. Staff check in and check out with a live selfie. No location is used. A first check-in after the start time of that day is marked Late. Leave a time empty to turn it off.</p>' +
     '<p class="msg bad" id="sMsg"></p><button class="btn primary" type="submit">Save settings</button></form>';
 }
@@ -4081,8 +4133,8 @@ function bindSettings() {
   $('setForm').addEventListener('submit', function (e) {
     e.preventDefault();
     $('sMsg').textContent = 'Saving…';
-    api('adminSaveConfig', { adminPin: A.pin, schoolName: $('sName').value, startTime: $('sStart').value, endTime: $('sEnd').value, satStart: $('sSatStart').value, satEnd: $('sSatEnd').value }).then(function (r) {
-      if (!r.ok) { $('sMsg').textContent = r.error === 'bad_time_order' ? 'The closing time must be after the opening time.' : adminErr(r); return; }
+    api('adminSaveConfig', { adminPin: A.pin, schoolName: $('sName').value, startTime: $('sStart').value, endTime: $('sEnd').value, satStart: $('sSatStart').value, satEnd: $('sSatEnd').value, ageCutoff: $('sCutM').value + '-' + $('sCutD').value }).then(function (r) {
+      if (!r.ok) { $('sMsg').textContent = r.error === 'bad_time_order' ? 'The closing time must be after the opening time.' : r.error === 'bad_cutoff' ? 'That cut-off date is not a real date.' : adminErr(r); return; }
       S.cfg = null; toast('Settings saved'); adminLoad(A.pin, A.date, 'settings');
     });
   });
