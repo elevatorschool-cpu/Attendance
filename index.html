@@ -144,7 +144,7 @@ a.btn{text-decoration:none;text-align:center}
 .tot tr.sum td{border-top:2px solid var(--line);font-weight:800}
 .clsbtn .own{font-size:.8rem;color:var(--navy2)}
 #cam{position:fixed;inset:0;background:#0b1424;color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
-#cam[hidden],#modal[hidden]{display:none}
+#cam[hidden],#modal[hidden]{display:none}#alrt{position:fixed;inset:0;z-index:9999;background:#b3261e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:auto}#alrt .ah{font-size:1.1rem;font-weight:800;letter-spacing:.02em}#alrt .at{font-size:1.7rem;font-weight:800;line-height:1.35;max-width:640px;white-space:pre-wrap;word-break:break-word}#alrt .as{opacity:.85;font-size:.95rem}#alrt button{background:#fff;color:#b3261e;border:0;border-radius:14px;padding:16px 28px;font-size:1.15rem;font-weight:800;min-width:220px}#alrt .ai{font-size:3rem;animation:alp 1s ease-in-out infinite}@keyframes alp{50%{transform:scale(1.2)}}.mq[hidden]{display:none}.mq{background:#fff3cd;color:#5a3b00;border-bottom:2px solid var(--gold);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1rem;padding:7px 0}.mq span{display:inline-block;padding-left:100%;animation:mqmove var(--mqd,20s) linear infinite}@keyframes mqmove{to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){.mq{white-space:normal;padding:7px 16px}.mq span{padding-left:0;animation:none}}
 #camTitle{font-weight:800;font-size:1.15rem;margin:4px 0 10px;text-align:center}
 .camStage{position:relative;flex:1;min-height:0;width:100%;max-width:420px;display:flex;align-items:center;justify-content:center}
 .camStage video,.camStage img{max-width:100%;max-height:100%;border-radius:18px;background:#000}
@@ -187,6 +187,7 @@ body.of main.wrap{padding-bottom:110px}body.of #toast{bottom:calc(92px + env(saf
   <div><div class="brand" id="brand">Elevator School</div><div class="tag">Building Strong Foundation</div></div>
   <button class="lang" id="langBtn" type="button">हिं</button>
 </div></header>
+<div class="mq" id="mq" role="status" hidden><span id="mqT"></span></div>
 <main class="wrap" id="app"></main>
 
 <div id="cam" hidden>
@@ -574,7 +575,7 @@ function renderLogin(msg) {
       store.set('sid', id);
       S.cfg = r.config;
       S.user = { id: id, pin: pin, name: r.name, today: r.today, docAccess: !!r.docAccess, admView: !!r.admView };
-      S.screen = 'home'; render();
+      S.alertStop = false; S.screen = 'home'; render(); alertCheck();
     });
   });
   $('adminLink').addEventListener('click', function () { S.screen = 'adminLogin'; render(); });
@@ -584,6 +585,43 @@ function renderLogin(msg) {
   }
 }
 
+/* ---- urgent alert from admin: full-screen on the staff phone until "Understood" is tapped ---- */
+var ALERT_ON = false;
+function alertCheck() {
+  if (!S.user || ALERT_ON || S.alertStop || API_URL.indexOf('PASTE_') === 0) return;
+  api('staffAlert', { id: S.user.id, pin: S.user.pin }).then(function (r) {
+    if (!r) return;
+    if (!r.ok) { if (r.error === 'bad_login' || r.error === 'inactive' || r.error === 'locked') S.alertStop = true; return; }
+    if (r.alert && !ALERT_ON && S.user) alertShow(r.alert);
+  }).catch(function () {});
+}
+function alertShow(a) {
+  ALERT_ON = true;
+  var d = document.createElement('div'); d.id = 'alrt'; d.setAttribute('role', 'alertdialog');
+  d.innerHTML = '<div class="ai">🚨</div><div class="ah">SCHOOL ALERT · स्कूल की ज़रूरी सूचना</div><div class="at">' + esc(a.text) + '</div><div class="as">' + esc(a.sent) + '</div>' +
+    '<button type="button" id="alOk">Understood · समझ गया</button><p class="as" id="alMsg"></p>';
+  document.body.appendChild(d);
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+  $('alOk').addEventListener('click', function () {
+    $('alOk').disabled = true; $('alMsg').textContent = '…';
+    api('staffAlertAck', { id: S.user.id, pin: S.user.pin, alert: a.id }).then(function (r) {
+      if (r && r.ok) { d.remove(); ALERT_ON = false; return; }
+      $('alOk').disabled = false; $('alMsg').textContent = 'Could not save. Check internet and tap again.';
+    }).catch(function () { $('alOk').disabled = false; $('alMsg').textContent = 'Could not save. Check internet and tap again.'; });
+  });
+}
+setInterval(alertCheck, 40000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') alertCheck(); });
+function setMarquee(text) {
+  var box = $('mq'), t = String(text || '').trim();
+  if (!box) return;
+  if (!t) { box.hidden = true; return; }
+  $('mqT').textContent = '📢 ' + t; box.style.setProperty('--mqd', Math.max(14, Math.round(t.length * 0.22 + 12)) + 's'); box.hidden = false;
+}
+function loadMarquee() {
+  if (API_URL.indexOf('PASTE_') === 0) return;
+  api('config').then(function (r) { if (r && r.ok && r.config) setMarquee(r.config.marquee); }).catch(function () {});
+}
 function renderHome() {
   var u = S.user; if (!u) { S.screen = 'login'; return render(); }
   var tod = u.today || {};
@@ -4183,7 +4221,17 @@ function bindStaff() {
 
 function adminSettingsHtml() {
   var c = S.admin.data.config;
-  return '<form class="card" id="setForm"><h2>School settings</h2>' +
+  return '<div class="card" id="alCard"><h2>🚨 Urgent alert to staff</h2>' +
+    '<p class="hint" style="margin-top:0">Opens a full red screen on every staff phone that has the app open (or opens it next), until each person taps "Understood". It cannot ring a phone whose app is closed.</p>' +
+    '<label for="alTxt">Message</label><textarea id="alTxt" rows="3" maxlength="300" placeholder="e.g. Heavy rain, school closes at 12 noon. Send children home safely."></textarea>' +
+    '<p class="msg bad" id="alMsg2"></p><button class="btn primary" id="alSend" type="button">Send alert now</button>' +
+    '<div id="alStat" style="margin-top:12px"></div></div>' +
+    '<form class="card" id="mqForm"><h2>Important message (scrolling bar)</h2>' +
+    '<p class="hint" style="margin-top:0">This message scrolls at the top for staff, office, parents and admin, on every screen. Leave it empty and press Save to remove it.</p>' +
+    '<label for="mqTxt">Message</label><textarea id="mqTxt" rows="3" maxlength="300" placeholder="e.g. School will remain closed on Monday due to heavy rain">' + esc(c.marquee || '') + '</textarea>' +
+    '<label for="mqUntil">Show until (optional)</label><input id="mqUntil" type="date" value="' + esc(c.marqueeUntil || '') + '">' +
+    '<p class="msg bad" id="mqMsg"></p><button class="btn primary" type="submit">Save message</button></form>' +
+    '<form class="card" id="setForm"><h2>School settings</h2>' +
     '<label for="sName">School name</label><input id="sName" value="' + esc(c.schoolName || 'Elevator School') + '">' +
     '<h2 style="margin-top:18px">School timing</h2>' +
     '<p class="hint" style="margin-top:0">Monday to Friday</p>' +
@@ -4198,8 +4246,49 @@ function adminSettingsHtml() {
     '<p class="hint">Sunday is off. Staff check in and check out with a live selfie. No location is used. A first check-in after the start time of that day is marked Late. Leave a time empty to turn it off.</p>' +
     '<p class="msg bad" id="sMsg"></p><button class="btn primary" type="submit">Save settings</button></form>';
 }
+function alertStatusHtml(a) {
+  if (!a) return '<p class="hint" style="margin:0">No alert sent yet.</p>';
+  var tot = a.seen.length + a.pending.length;
+  return '<p style="margin:0"><b>' + (a.closed ? 'Last alert (closed)' : 'Live alert') + '</b> · ' + esc(a.sent) + '</p><p style="margin:4px 0;white-space:pre-wrap">' + esc(a.text) + '</p>' +
+    '<p style="margin:6px 0"><b>Seen by ' + a.seen.length + ' of ' + tot + '</b></p>' +
+    (a.seen.length ? '<p class="hint" style="margin:2px 0">✅ ' + a.seen.map(function (x) { return esc(x.name) + ' ' + esc(x.at); }).join(', ') + '</p>' : '') +
+    (a.pending.length ? '<p class="hint" style="margin:2px 0">⏳ Not yet: ' + a.pending.map(function (x) { return esc(x.name); }).join(', ') + '</p>' : '') +
+    '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" type="button" id="alRef" style="margin:0;flex:1">Refresh</button>' + (a.closed ? '' : '<button class="btn ghost" type="button" id="alClose" style="margin:0;flex:1">Close alert</button>') + '</div>';
+}
+function bindAlert() {
+  var A = S.admin;
+  var show = function (r) {
+    if (!$('alStat')) return;
+    if (!r.ok) { $('alStat').innerHTML = '<p class="msg bad">' + esc(adminErr(r)) + '</p>'; return; }
+    $('alStat').innerHTML = alertStatusHtml(r.alert);
+    if ($('alRef')) $('alRef').addEventListener('click', load);
+    if ($('alClose')) $('alClose').addEventListener('click', function () { api('adminCloseAlert', { adminPin: A.pin }).then(function (x) { toast('Alert closed'); show(x); }); });
+  };
+  var load = function () { $('alStat').innerHTML = '<p class="hint">Loading…</p>'; api('adminAlertStatus', { adminPin: A.pin }).then(show); };
+  load();
+  $('alSend').addEventListener('click', function () {
+    var t = $('alTxt').value.trim();
+    if (!t) { $('alMsg2').textContent = 'Type the message first.'; return; }
+    if (!confirm('Send this alert to all staff now?\n\n' + t)) return;
+    $('alMsg2').textContent = 'Sending…'; $('alSend').disabled = true;
+    api('adminSendAlert', { adminPin: A.pin, text: t }).then(function (r) {
+      $('alSend').disabled = false;
+      if (!r.ok) { $('alMsg2').textContent = adminErr(r); return; }
+      $('alMsg2').textContent = ''; $('alTxt').value = ''; toast('Alert sent'); show(r);
+    });
+  });
+}
 function bindSettings() {
   var A = S.admin;
+  bindAlert();
+  $('mqForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('mqMsg').textContent = 'Saving…';
+    api('adminSaveMarquee', { adminPin: A.pin, text: $('mqTxt').value, until: $('mqUntil').value }).then(function (r) {
+      if (!r.ok) { $('mqMsg').textContent = r.error === 'bad_date' ? 'That date is not valid.' : adminErr(r); return; }
+      A.data.config.marquee = r.marquee; A.data.config.marqueeUntil = r.marqueeUntil; setMarquee(r.active);
+      $('mqMsg').textContent = ''; toast(r.marquee ? 'Message saved' : 'Message removed');
+    });
+  });
   $('setForm').addEventListener('submit', function (e) {
     e.preventDefault();
     $('sMsg').textContent = 'Saving…';
@@ -4574,6 +4663,8 @@ $('modalClose').addEventListener('click', function () { $('modal').hidden = true
 
 S.lang = store.get('lang') === 'hi' ? 'hi' : 'en';
 render();
+loadMarquee();
+setInterval(loadMarquee, 300000);
 })();
 </script>
 </body>
