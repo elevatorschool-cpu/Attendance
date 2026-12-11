@@ -144,7 +144,7 @@ a.btn{text-decoration:none;text-align:center}
 .tot tr.sum td{border-top:2px solid var(--line);font-weight:800}
 .clsbtn .own{font-size:.8rem;color:var(--navy2)}
 #cam{position:fixed;inset:0;background:#0b1424;color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
-#cam[hidden],#modal[hidden]{display:none}#alrt{position:fixed;inset:0;z-index:9999;background:#b3261e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:auto}#alrt .ah{font-size:1.1rem;font-weight:800;letter-spacing:.02em}#alrt .at{font-size:1.7rem;font-weight:800;line-height:1.35;max-width:640px;white-space:pre-wrap;word-break:break-word}#alrt .as{opacity:.85;font-size:.95rem}#alrt button{background:#fff;color:#b3261e;border:0;border-radius:14px;padding:16px 28px;font-size:1.15rem;font-weight:800;min-width:220px}#alrt .ai{font-size:3rem;animation:alp 1s ease-in-out infinite}@keyframes alp{50%{transform:scale(1.2)}}.mq[hidden]{display:none}.mq{background:#fff3cd;color:#5a3b00;border-bottom:2px solid var(--gold);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1rem;padding:7px 0}.mq span{display:inline-block;padding-left:100%;animation:mqmove var(--mqd,20s) linear infinite}@keyframes mqmove{to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){.mq{white-space:normal;padding:7px 16px}.mq span{padding-left:0;animation:none}}
+#cam[hidden],#modal[hidden]{display:none}#alrt{position:fixed;inset:0;z-index:9999;background:#b3261e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:auto}#alrt .ah{font-size:1.1rem;font-weight:800;letter-spacing:.02em}#alrt .at{font-size:1.7rem;font-weight:800;line-height:1.35;max-width:640px;white-space:pre-wrap;word-break:break-word}#alrt .as{opacity:.85;font-size:.95rem}#alrt button{background:#fff;color:#b3261e;border:0;border-radius:14px;padding:16px 28px;font-size:1.15rem;font-weight:800;min-width:220px}#alrt .ai{font-size:3rem;animation:alp 1s ease-in-out infinite}@keyframes alp{50%{transform:scale(1.2)}}#phHost .phrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e6ecf5}#phHost .phimg{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#e8eef7;border:0;padding:0;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#14315f;font-size:1.1rem}#phHost .phimg img{width:100%;height:100%;object-fit:cover;display:block}#phHost .phn{flex:1;min-width:0;font-weight:700}#phHost .phn small{display:block;font-weight:400;color:#6b7a90}#phHost .phb{display:flex;gap:6px}#phHost .phb button{margin:0;padding:10px 12px;min-width:46px}.mq[hidden]{display:none}.mq{background:#fff3cd;color:#5a3b00;border-bottom:2px solid var(--gold);overflow:hidden;white-space:nowrap;font-weight:800;font-size:1rem;padding:7px 0}.mq span{display:inline-block;padding-left:100%;animation:mqmove var(--mqd,20s) linear infinite}@keyframes mqmove{to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){.mq{white-space:normal;padding:7px 16px}.mq span{padding-left:0;animation:none}}
 #camTitle{font-weight:800;font-size:1.15rem;margin:4px 0 10px;text-align:center}
 .camStage{position:relative;flex:1;min-height:0;width:100%;max-width:420px;display:flex;align-items:center;justify-content:center}
 .camStage video,.camStage img{max-width:100%;max-height:100%;border-radius:18px;background:#000}
@@ -474,6 +474,7 @@ function render() {
   else if (S.screen === 'ex') renderEx();
   else if (S.screen === 'pn') renderPn();
   else if (S.screen === 'admDocs') renderAdmDocs();
+  else if (S.screen === 'photos') renderPhotos();
   else if (S.screen === 'mySal') renderMySal();
   else if (S.screen === 'leave') renderLeave();
   else if (S.screen === 'bday') renderBdStaff();
@@ -661,6 +662,8 @@ function renderHome() {
     '<button class="btn ghost" id="stuBtn" type="button">' + t('openClasses') + '</button></div>' +
     '<div class="card"><h2>' + t('contacts') + '</h2><p class="hint" style="margin:0">' + t('contactsHint') + '</p>' +
     '<button class="btn ghost" id="conBtn" type="button">' + t('openContacts') + '</button></div>' +
+    '<div class="card"><h2>📷 Student photos</h2><p class="hint" style="margin:0">Take or upload a photo of each student. Used on marksheets later.</p>' +
+    '<button class="btn ghost" id="phBtn" type="button">Open student photos</button></div>' +
     '<div class="card"><h2>' + t('myPeriods') + '</h2><p class="hint" style="margin:0">' + t('myPeriodsHint') + '</p>' +
     '<button class="btn ghost" id="perBtn" type="button">' + t('openPeriods') + '</button></div>' +
     '<div class="card"><h2>' + t('hwTitle') + '</h2><p class="hint" style="margin:0">' + t('hwHint') + '</p>' +
@@ -706,6 +709,7 @@ function renderHome() {
     S.stu = { mode: 'staff', date: null, cls: null, students: [], marks: {} };
     S.screen = 'stuClasses'; render();
   });
+  $('phBtn').addEventListener('click', function () { S.ph = null; S.screen = 'photos'; render(); });
   $('conBtn').addEventListener('click', function () {
     S.stu = { mode: 'staff', date: null, cls: null, students: [], marks: {} };
     S.con = null; S.screen = 'contacts'; render();
@@ -1600,7 +1604,7 @@ function bindBdAdmin() {
 function absentNote(lang, date, cls, name) {
   var hi = lang === 'hi';
   return ['📋 ' + (hi ? 'अनुपस्थिति सूचना' : 'Absence Notice'),
-    '📅 ' + (hi ? 'दिनांक: ' : 'Date: ') + waDateText(date, lang), '',
+    '📌 ' + (hi ? 'दिनांक: ' : 'Date: ') + waDateText(date, lang), '',
     hi ? 'प्रिय अभिभावक,' : 'Dear Parent,',
     hi ? name + ' (' + waClassName(cls) + ') आज स्कूल में अनुपस्थित था/थी।' : name + ' (' + waClassName(cls) + ') was absent from school today.', '',
     hi ? 'सादर,' : 'Regards,', schoolNameNow().toUpperCase()].join('\n');
@@ -2620,7 +2624,7 @@ function waMessage(lang, date, groups) {
   var one = total === 1;
   lines.push('\uD83D\uDCCB ' + (hi ? 'अनुपस्थित विद्यार्थियों की सूची' : 'Absent Students List') + ' – ' +
     (groups.length === 1 ? waClassName(groups[0].cls) : (hi ? 'सभी कक्षाएँ' : 'All Classes')));
-  lines.push('\uD83D\uDCC5 ' + (hi ? 'दिनांक: ' : 'Date: ') + waDateText(date, lang));
+  lines.push('\uD83D\uDCCC ' + (hi ? 'दिनांक: ' : 'Date: ') + waDateText(date, lang));
   lines.push('');
   lines.push(hi ? 'प्रिय अभिभावक,' : 'Dear Parents,');
   lines.push(hi ? 'आज निम्नलिखित विद्यार्थी अनुपस्थित थे:' : (one ? 'The following student was absent today:' : 'The following students were absent today:'));
@@ -2715,6 +2719,109 @@ function renderAdmDocs() {
   $('admHome').addEventListener('click', function () { S.adm = null; S.screen = 'home'; render(); });
 }
 var ADM_DOCS = [['d1', 'जन्म प्रमाण-पत्र'], ['d2', 'आधार कार्ड (विद्यार्थी)'], ['d3', 'आधार कार्ड (Father)'], ['d4', 'आधार कार्ड (Mother)'], ['d5', 'जन आधार कार्ड'], ['d6', 'जाति प्रमाण-पत्र'], ['d7', 'मूल निवास प्रमाण-पत्र'], ['d8', 'विकलांगता प्रमाण-पत्र'], ['d9', 'स्थानान्तरण प्रमाण-पत्र (T.C.)'], ['d10', 'अंकतालिका'], ['d11', 'चरित्र प्रमाण-पत्र'], ['d12', 'फोटो'], ['d13', 'अन्य लागू दस्तावेज']];
+/* ---- Student photos: take (camera) or upload; used later for marksheets ---- */
+function phInitials(n) { return String(n || '?').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
+function phHtml(ctx) {
+  var st = ctx.st;
+  if (!st.cls) {
+    return '<div class="card" id="phHost"><h2 style="margin-top:0">📷 Student photos</h2><p class="hint" style="margin-top:0">Choose a class. Take a photo with the camera or upload one from the phone. These photos can be used on marksheets later.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' + CLASSES.map(function (c) { return '<button class="btn ghost" type="button" data-phc="' + c + '" style="margin:0">' + esc(c) + '</button>'; }).join('') + '</div></div>';
+  }
+  var head = '<div class="card" id="phHost"><div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><h2 style="margin:0">' + esc(st.cls) + '</h2><button class="btn ghost" type="button" id="phAll" style="margin:0;padding:8px 14px;width:auto;flex:none">All classes</button></div>';
+  if (!st.list) return head + '<p class="hint">Loading…</p></div>';
+  var have = st.list.filter(function (x) { return x.thumb; }).length;
+  if (!st.list.length) return head + '<p class="hint">No students in this class.</p></div>';
+  return head + '<p class="hint" style="margin:6px 0 0">' + have + ' of ' + st.list.length + ' have a photo. Tap a photo to see it bigger.</p>' + st.list.map(function (x) {
+    return '<div class="phrow"><button class="phimg" type="button" data-phv="' + esc(x.id) + '" aria-label="View photo">' + (x.thumb ? '<img alt="" src="data:image/jpeg;base64,' + x.thumb + '">' : esc(phInitials(x.name))) + '</button>' +
+      '<div class="phn">' + esc(x.name) + '<small>' + (x.thumb ? 'Photo added' : 'No photo yet') + '</small></div>' +
+      '<div class="phb"><button class="btn ghost" type="button" data-phcam="' + esc(x.id) + '" aria-label="Take photo">📷</button><button class="btn ghost" type="button" data-phup="' + esc(x.id) + '" aria-label="Upload photo">⬆️</button></div></div>';
+  }).join('') + '</div>';
+}
+// shrinks the chosen photo: a full copy (longest side 640px) for marksheets and a square 96px thumbnail for the lists
+function phProcess(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var full = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+      var side = Math.min(img.width, img.height), t = document.createElement('canvas'); t.width = t.height = 96;
+      t.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 3, side, side, 0, 0, 96, 96);   // crop a little above centre so faces stay in
+      URL.revokeObjectURL(url);
+      resolve({ full: full, thumb: t.toDataURL('image/jpeg', 0.7).split(',')[1] });
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject('bad'); };
+    img.src = url;
+  });
+}
+function phPick(ctx, id, camera) {
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  if (camera) inp.setAttribute('capture', 'environment');
+  inp.addEventListener('change', function () {
+    var f = inp.files && inp.files[0]; if (!f) return;
+    toast('Saving photo…');
+    phProcess(f).then(function (p) {
+      return ctx.call('stuPhotoSave', { studentId: id, full: p.full, thumb: p.thumb });
+    }).then(function (r) {
+      if (!r || !r.ok) { toast(r && r.error === 'too_big' ? 'Photo is too big' : 'Could not save the photo'); return; }
+      ctx.st.list.forEach(function (x) { if (x.id === id) x.thumb = r.thumb; });
+      toast('Photo saved'); if (ctx.alive()) ctx.redraw();
+    }).catch(function () { toast('Could not read that photo'); });
+  });
+  inp.click();
+}
+function phView(ctx, id) {
+  var x = ctx.st.list.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+  if (!x.thumb) { toast('No photo yet. Use 📷 or ⬆️.'); return; }
+  $('modal').hidden = false; $('modalBody').innerHTML = '<h2 style="margin-top:0">' + esc(x.name) + '</h2><p class="hint" id="phLoad">Loading…</p><div id="phBig"></div>' + (ctx.admin ? '<button class="btn ghost" type="button" id="phDel">Delete photo</button>' : '');
+  ctx.call('stuPhotoGet', { studentId: id }).then(function (r) {
+    if (!$('phLoad')) return;
+    if (!r.ok) { $('phLoad').textContent = 'Could not load the photo.'; return; }
+    $('phLoad').remove(); $('phBig').innerHTML = '<img alt="" style="width:100%;border-radius:12px" src="data:' + r.mime + ';base64,' + r.data + '">';
+  });
+  if (ctx.admin) $('phDel').addEventListener('click', function () {
+    if (!confirm('Delete this photo?')) return;
+    ctx.call('stuPhotoDelete', { studentId: id }).then(function (r) { if (r.ok) { x.thumb = ''; $('modal').hidden = true; toast('Photo deleted'); if (ctx.alive()) ctx.redraw(); } else toast('Could not delete'); });
+  });
+}
+function phBind(ctx) {
+  var st = ctx.st;
+  Array.prototype.forEach.call(app.querySelectorAll('[data-phc]'), function (b) {
+    b.addEventListener('click', function () { st.cls = b.getAttribute('data-phc'); st.list = null; ctx.redraw(); });
+  });
+  if ($('phAll')) $('phAll').addEventListener('click', function () { st.cls = null; st.list = null; ctx.redraw(); });
+  if (st.cls && !st.list) {
+    var cls = st.cls;
+    ctx.call('stuPhotoList', { cls: cls }).then(function (r) {
+      if (!ctx.alive() || st.cls !== cls) return;
+      if (!r.ok) { var h = $('phHost'); if (h) h.insertAdjacentHTML('beforeend', '<p class="msg bad">' + esc(r.error === 'bad_login' ? 'Wrong login.' : 'Could not load. Try again.') + '</p>'); return; }
+      st.list = r.students; ctx.redraw();
+    });
+    return;
+  }
+  Array.prototype.forEach.call(app.querySelectorAll('[data-phcam]'), function (b) { b.addEventListener('click', function () { phPick(ctx, b.getAttribute('data-phcam'), true); }); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-phup]'), function (b) { b.addEventListener('click', function () { phPick(ctx, b.getAttribute('data-phup'), false); }); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-phv]'), function (b) { b.addEventListener('click', function () { phView(ctx, b.getAttribute('data-phv')); }); });
+}
+function phCtxStaff() {
+  var U = S.user;
+  return { st: S.ph, admin: false, call: function (a, x) { return api(a, Object.assign({ id: U.id, pin: U.pin }, x || {})); }, redraw: render, alive: function () { return S.screen === 'photos' && S.user === U; } };
+}
+function renderPhotos() {
+  var ctx = phCtxStaff(); S.ph = S.ph || { cls: null, list: null }; ctx.st = S.ph;
+  app.innerHTML = phHtml(ctx) + '<p class="foot"><button class="link" id="phHome" type="button">‹ Back</button></p>';
+  phBind(ctx);
+  $('phHome').addEventListener('click', function () { S.ph = null; S.screen = 'home'; render(); });
+}
+function phCtxAdmin() {
+  var A = S.admin; A.ph = A.ph || { cls: null, list: null };
+  return { st: A.ph, admin: true, call: function (a, x) { return api(a, Object.assign({ adminPin: A.pin }, x || {})); }, redraw: renderAdmin, alive: function () { return S.screen === 'admin' && S.admin === A && A.tab === 'photos'; } };
+}
+function phCtxOffice() {
+  var O = S.of; O.ph = O.ph || { cls: null, list: null };
+  return { st: O.ph, admin: !!O.admin, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'photos'; } };
+}
 function admErr(r) {
   var e = r && r.error;
   if (e === 'no_access') return 'You do not have access to upload admission documents. Ask the Admin.';
@@ -2905,7 +3012,7 @@ function admStudentHtml(ctx) {
   var r = ctx.st.rec;
   if (ctx.staff) return '';
   if (r.sid) return '<div class="card" style="padding:12px 18px">✅ Student created · ID <b>' + esc(r.sid) + '</b></div>';
-  return '<div class="card" style="padding:12px 18px"><button class="btn primary" id="admMake" type="button" style="margin:0">Create student from this admission</button><p class="mut" style="margin:6px 0 0;font-size:.85rem">Adds the student to the school list with class, mobile and birthday filled from this form.</p></div>';
+  return '<div class="card" style="padding:12px 18px"><button class="btn primary" id="admMake" type="button" style="margin:0">Create student from this admission</button><p class="mut" style="margin:6px 0 0;font-size:.85rem">Adds the student to the school list with class, mobile, birthday, gender and mother\'s name filled from this form.</p></div>';
 }
 function admMakeModal(ctx) {
   var st = ctx.st;
@@ -3182,7 +3289,7 @@ function ofWait(key, action, extra) {
 }
 function ofAllowed(cleared) { var l = S.of.lim; return l.mode === 'percent' ? Math.round(cleared * l.pct) / 100 : l.amount; }
 function ofLimitText() { var l = S.of.lim; return l.mode === 'percent' ? l.pct + '% of the fees' : rs(l.amount); }
-function ofDirty() { var O = S.of; O.exp = null; O.home = null; O.list = null; O.pend = null; O.left = null; O.rec = null; O.apprList = null; }
+function ofDirty() { var O = S.of; O.exp = null; O.home = null; O.list = null; O.pend = null; O.left = null; O.rec = null; O.apprList = null; O.lv = null; }
 function ofTop(title) { return '<div class="ofrow"><h1>' + esc(title) + '</h1><button class="btn ghost small" data-refresh type="button">Refresh</button></div>'; }
 
 /* ---- shell ---- */
@@ -3202,6 +3309,8 @@ function renderOffice() {
   else if (v === 'leftfees') body = ofLeftHtml();
   else if (v === 'agecalc') body = ofAgeHtml();
   else if (v === 'certs') body = ofCertHtml();
+  else if (v === 'leaves') body = ofLeavesHtml();
+  else if (v === 'photos') body = ofTop('Student photos') + phHtml(phCtxOffice());
   else if (v === 'receipts') body = ofReceiptsHtml();
   else if (v === 'approvals') body = ofApprovalsHtml();
   else if (v === 'expenses') body = ofExpensesHtml();
@@ -3231,6 +3340,8 @@ function renderOffice() {
   else if (v === 'leftfees') ofBindLeft();
   else if (v === 'agecalc') ofBindAge();
   else if (v === 'certs') ofBindCert();
+  else if (v === 'leaves') ofBindLeaves();
+  else if (v === 'photos') phBind(phCtxOffice());
   else if (v === 'receipts') ofBindReceipts();
   else if (v === 'approvals') ofBindApprovals();
   else if (v === 'more') ofBindMore();
@@ -3746,6 +3857,22 @@ function ofPendCards() {
       '<div class="cbtns"><button class="btn primary small" data-sid="' + esc(s.id) + '" type="button">Collect</button><button class="btn ghost small" data-pw="' + esc(s.id) + '" type="button">WhatsApp</button><button class="btn ghost small" data-pn="' + esc(s.id) + '" type="button">Note</button></div></div>';
   }).join('') + (rows.length > 80 ? '<p class="hint">Showing 80 of ' + rows.length + '. Use search or filters.</p>' : '');
 }
+function ofLeavesHtml() {
+  var O = S.of, D = O.lv; if (!D) return ofTop('Staff leaves') + ofWait('lv', 'ofLeaves');
+  var f = O.lvf || 'All', L = D.leaves.filter(function (x) { return f === 'All' || x.status === f; });
+  var cnt = function (st) { return D.leaves.filter(function (x) { return x.status === st; }).length; };
+  return ofTop('Staff leaves') + '<div class="card"><div class="cbtns">' + ['All', 'Pending', 'Approved', 'Rejected'].map(function (st) {
+    return '<button class="btn ' + (f === st ? 'primary' : 'ghost') + ' small" data-lvf="' + st + '" type="button">' + st + (st === 'All' ? '' : ' (' + cnt(st) + ')') + '</button>';
+  }).join('') + '</div><p class="hint" style="margin:8px 0 0">Only the admin can approve or reject. This list is for viewing.</p></div>' +
+    (L.length ? L.map(function (x) {
+      return '<div class="card ofpc"><div class="ofrow"><b>' + esc(x.name) + '</b>' + leaveChip(x.status) + '</div><div>' + leaveRange(x) + '</div><div style="margin-top:2px">' + esc(x.reason) + '</div>' +
+        (x.note ? '<div class="hint">Admin note: ' + esc(x.note) + '</div>' : '') + '<div class="hint" style="margin:2px 0 0">Requested ' + esc(x.at) + (x.by && x.status !== 'Pending' ? ' · Decided by ' + esc(x.by) : '') + '</div></div>';
+    }).join('') : '<div class="card"><p class="hint" style="margin:0">No leave requests' + (f === 'All' ? ' yet.' : ' in this status.') + '</p></div>');
+}
+function ofBindLeaves() {
+  var O = S.of;
+  Array.prototype.forEach.call(app.querySelectorAll('[data-lvf]'), function (b) { b.addEventListener('click', function () { O.lvf = b.getAttribute('data-lvf'); renderOffice(); }); });
+}
 function ofLeftHtml() {
   var O = S.of, P = O.left; if (!P) return ofTop('Left students: pending fees') + ofWait('left', 'feeLeftPending', { school: S.of.sch || '' });
   return '<div class="ofrow"><h1>Left students</h1><span><button class="btn ghost small" id="ofLBack" type="button">‹ Pending</button> <button class="btn ghost small" data-refresh type="button">Refresh</button></span></div>' +
@@ -3866,7 +3993,7 @@ function ofMoreHtml() {
   var O = S.of, n = O.home ? O.home.approvalsPending : 0;
   var item = function (go, t, s) { return '<button class="ofstu" data-go="' + go + '" type="button"><div><b>' + t + '</b><span>' + s + '</span></div><em class="mut">›</em></button>'; };
   return ofTop('More') + '<div class="card">' + item('pending', 'Pending fees', 'Who owes fees, promises, reminders') + item('leftfees', 'Left students: pending fees', 'Fees owed by students who left') + item('receipts', 'Receipts &amp; day report', 'Daily collection, print or download') +
-    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('agecalc', 'Age &amp; class check', 'Date of birth → eligible class') + item('certs', 'Certificates', 'Print participation certificates (A4)') + item('students', 'Students by class', 'Browse every class') + '</div>' +
+    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('agecalc', 'Age &amp; class check', 'Date of birth → eligible class') + item('leaves', 'Staff leaves', 'Who applied for leave and the status') + item('certs', 'Certificates', 'Print participation certificates (A4)') + item('photos', 'Student photos', 'Take or upload photos for marksheets') + item('students', 'Students by class', 'Browse every class') + '</div>' +
     '<div class="card"><button class="btn ghost" id="mFee" type="button" style="margin-top:0">+ Add a fee</button><button class="btn ghost" id="mPlan" type="button">+ Monthly fee plan</button></div>' +
     '<button class="btn primary" id="mOut" type="button">' + (O.fromAdmin ? 'Back to Admin' : 'Sign out') + '</button>';
 }
@@ -4017,7 +4144,7 @@ function adminLoad(pin, date, tab) {
 function renderAdmin() {
   var A = S.admin; if (!A) { S.screen = 'adminLogin'; return render(); }
   var needStu = false, needEv = false, needPer = false, needFh = false;
-  var tabs = [['dash', 'Student dashboard'], ['today', 'Staff today'], ['students', 'Manage students'], ['admissions', 'Admissions'], ['pdash', 'Period dashboard'], ['periods', 'Periods'], ['preport', 'Period report'], ['exams', 'Exam results'], ['notes', 'Notes'], ['salary', 'Salary'], ['bday', 'Birthdays'], ['leaves', 'Leaves'], ['fees', 'Fees'], ['office', 'Office'], ['notices', 'Notices'], ['events', 'Events'], ['staff', 'Staff'], ['settings', 'School settings'], ['export', 'Export']];
+  var tabs = [['dash', 'Student dashboard'], ['today', 'Staff today'], ['students', 'Manage students'], ['admissions', 'Admissions'], ['photos', 'Student photos'], ['pdash', 'Period dashboard'], ['periods', 'Periods'], ['preport', 'Period report'], ['exams', 'Exam results'], ['notes', 'Notes'], ['salary', 'Salary'], ['bday', 'Birthdays'], ['leaves', 'Leaves'], ['fees', 'Fees'], ['office', 'Office'], ['notices', 'Notices'], ['events', 'Events'], ['staff', 'Staff'], ['settings', 'School settings'], ['export', 'Export']];
   var h = '<div class="tabs" role="tablist">' + tabs.map(function (x) {
     return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (A.tab === x[0]) + '" type="button">' + x[1] + '</button>';
   }).join('') + '</div>';
@@ -4038,6 +4165,7 @@ function renderAdmin() {
   else if (A.tab === 'notes') h += adminNotesHtml();
   else if (A.tab === 'salary') h += salaryAdminHtml();
   else if (A.tab === 'admissions') h += admHtml(admCtxAdmin());
+  else if (A.tab === 'photos') h += phHtml(phCtxAdmin());
   else if (A.tab === 'bday') h += bdAdminHtml();
   else if (A.tab === 'leaves') h += leavesAdminHtml();
   else if (A.tab === 'fees') h += feesAdminHtml();
@@ -4075,6 +4203,7 @@ function renderAdmin() {
   else if (A.tab === 'notes') bindAdminNotes();
   else if (A.tab === 'salary') bindSalaryAdmin();
   else if (A.tab === 'admissions') admBind(admCtxAdmin());
+  else if (A.tab === 'photos') phBind(phCtxAdmin());
   else if (A.tab === 'bday') bindBdAdmin();
   else if (A.tab === 'leaves') bindLeavesAdmin();
   else if (A.tab === 'fees') bindFeesAdmin();
@@ -4387,14 +4516,22 @@ function normCls(s) {
   return m[k] || '';
 }
 function stuExtra(cols) {   // after the name (and class): a mobile number and/or a date of birth, in any order
-  var o = { mobile: '', dob: '', bad: '' };
+  var o = { mobile: '', dob: '', bad: '', gender: '', mother: '' };
   cols.forEach(function (x) {
     x = String(x || '').trim(); if (!x) return;
     var d = parseDob(x); if (d) { o.dob = d; return; }
+    var g = stuGender(x); if (g) { o.gender = g; return; }
     if (x.replace(/\D/g, '').length >= 10) { if (!o.mobile) o.mobile = x; return; }
-    if (/^\d{1,4}[\/.\-]\d{1,2}([\/.\-]\d{1,4})?$/.test(x)) o.bad = x;
+    if (/^\d{1,4}[\/.\-]\d{1,2}([\/.\-]\d{1,4})?$/.test(x)) { o.bad = x; return; }
+    if (!/\d/.test(x) && !o.mother) o.mother = x;   // any other text is the mother's name
   });
   return o;
+}
+function stuGender(v) {
+  var t = String(v || '').trim().toLowerCase();
+  if (/^(m|male|boy|man|ladka|लड़का|बालक|पुरुष)$/.test(t)) return 'Male';
+  if (/^(f|female|girl|woman|ladki|लड़की|बालिका|महिला)$/.test(t)) return 'Female';
+  return '';
 }
 function parseImport(text) {
   var rows = [], errors = [];
@@ -4407,7 +4544,7 @@ function parseImport(text) {
     if (!cls) { errors.push('line ' + (i + 1) + ': class "' + (c[1] || '') + '" not recognised'); return; }
     var ex = stuExtra(c.slice(2));
     if (ex.bad) { errors.push('line ' + (i + 1) + ': date "' + ex.bad + '" not recognised (use DD/MM/YYYY)'); return; }
-    rows.push({ name: c[0], cls: cls, mobile: ex.mobile, dob: ex.dob });
+    rows.push({ name: c[0], cls: cls, mobile: ex.mobile, dob: ex.dob, gender: ex.gender, mother: ex.mother });
   });
   return { rows: rows, errors: errors };
 }
@@ -4479,22 +4616,22 @@ function manageHtml() {
   var fs = A.fsch || '';
   shown = shown.filter(function (s) { return !fs || (fs === 'None' ? !s.school : s.school === fs); });
   var rows = shown.map(function (s) {
-    return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.cls) + '</td><td>' + (s.school ? esc(s.school) : '—') + '</td><td class="num">' + esc(s.mobile || '—') + (s.mobile2 ? '<br>' + esc(s.mobile2) : '') + '</td><td>' + (s.dob ? esc(dmy(s.dob)) : '—') + '</td><td>' + (s.active ? 'Active' : 'Left') + '</td><td style="white-space:nowrap">' +
+    return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.cls) + '</td><td>' + esc(s.gender || '—') + '</td><td>' + esc(s.mother || '—') + '</td><td>' + (s.school ? esc(s.school) : '—') + '</td><td class="num">' + esc(s.mobile || '—') + (s.mobile2 ? '<br>' + esc(s.mobile2) : '') + '</td><td>' + (s.dob ? esc(dmy(s.dob)) : '—') + '</td><td>' + (s.active ? 'Active' : 'Left') + '</td><td style="white-space:nowrap">' +
       '<button class="btn ghost small" data-sedit="' + esc(s.id) + '" type="button">Edit</button> ' +
       '<button class="btn ghost small" data-stoggle="' + esc(s.id) + '" type="button">' + (s.active ? 'Remove' : 'Restore') + '</button>' +
       (s.mobile ? ' <button class="btn ghost small" data-preset="' + esc(s.mobile) + '" type="button">Reset parent password</button>' : '') + (s.mobile2 ? ' <button class="btn ghost small" data-preset="' + esc(s.mobile2) + '" type="button">Reset password (2nd no.)</button>' : '') + '</td></tr>';
   }).join('');
   var edit = ed ? '<form class="card" id="stuEditForm"><h2>Edit student</h2><div class="row"><div><label for="eName">Name</label><input id="eName" value="' + esc(ed.name) +
-    '"></div><div><label for="eCls">Class</label><select id="eCls">' + classOptions(ed.cls) + '</select></div><div><label for="eMob">Mobile number</label><input id="eMob" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile || '') + '"></div><div><label for="eMob2">Additional mobile</label><input id="eMob2" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile2 || '') + '"></div><div><label for="eDob">Date of birth</label><input id="eDob" type="date" value="' + esc(ed.dob || '') + '"></div><div><label for="eSch">School</label><select id="eSch">' + schoolOptions(ed.school) + '</select></div></div><p class="msg bad" id="eMsg"></p>' +
+    '"></div><div><label for="eCls">Class</label><select id="eCls">' + classOptions(ed.cls) + '</select></div><div><label for="eMob">Mobile number</label><input id="eMob" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile || '') + '"></div><div><label for="eMob2">Additional mobile</label><input id="eMob2" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile2 || '') + '"></div><div><label for="eDob">Date of birth</label><input id="eDob" type="date" value="' + esc(ed.dob || '') + '"></div><div><label for="eSch">School</label><select id="eSch">' + schoolOptions(ed.school) + '</select></div><div><label for="eGen">Gender</label><select id="eGen"><option value="">Not set</option><option' + (ed.gender === 'Male' ? ' selected' : '') + '>Male</option><option' + (ed.gender === 'Female' ? ' selected' : '') + '>Female</option></select></div><div><label for="eMom">Mother\'s name</label><input id="eMom" maxlength="60" value="' + esc(ed.mother || '') + '"></div></div><p class="msg bad" id="eMsg"></p>' +
     '<div class="row"><button class="btn primary" type="submit">Save</button><button class="btn ghost" id="eCancel" type="button">Cancel</button></div></form>' : '';
   return edit + promoHtml() +
     '<form class="card" id="stuAddForm"><h2>Add students</h2><div class="row"><div><label for="addCls">Class</label><select id="addCls">' + classOptions(A.addCls || CLASSES[0]) + '</select></div><div><label for="addSch">School</label><select id="addSch">' + schoolOptions(A.addSch || '') + '</select></div></div>' +
-    '<label for="addNames">Students (one per line; mobile number and date of birth are optional)</label><textarea id="addNames" rows="6" placeholder="Aarav Sharma, 9876543210, 14/03/2021&#10;Diya Meena, 9123456780, 02/11/2020"></textarea>' +
-    '<p class="hint">Write the mobile number and the date of birth (DD/MM/YYYY) after the name, separated by commas, in any order. Up to 150 students at a time.</p><p class="msg bad" id="addMsg"></p>' +
+    '<label for="addNames">Students (one per line; mobile, date of birth, gender and mother\'s name are optional)</label><textarea id="addNames" rows="6" placeholder="Aarav Sharma, 9876543210, 14/03/2021, Male, Sunita Sharma&#10;Diya Meena, 9123456780, 02/11/2020, Female, Kavita Meena"></textarea>' +
+    '<p class="hint">Write the mobile number, date of birth (DD/MM/YYYY), gender (Male / Female) and mother\'s name after the name, separated by commas, in any order. Up to 150 students at a time.</p><p class="msg bad" id="addMsg"></p>' +
     '<button class="btn primary" type="submit">Add students</button></form>' +
     '<form class="card" id="impForm"><h2>Import students (all classes)</h2>' +
     '<label for="impFile">Choose a CSV file</label><input id="impFile" type="file" accept=".csv,.txt,text/csv,text/plain">' +
-    '<label for="impText">or paste lines: Name, Class, Mobile, Date of birth</label><textarea id="impText" rows="5" placeholder="Aarav Sharma, Nursery, 9876543210, 14/03/2021"></textarea>' +
+    '<label for="impText">or paste lines: Name, Class, Mobile, Date of birth, Gender, Mother name</label><textarea id="impText" rows="5" placeholder="Aarav Sharma, Nursery, 9876543210, 14/03/2021, Male, Sunita Sharma"></textarea>' +
     '<p class="hint">Class can be PreNursery (or P.G.), Nursery, LKG, UKG, First, Second, Third, Fourth, Fifth. Mobile and date of birth are optional. Students already in the same class are skipped (a birthday is added if it was missing), so importing twice is safe.</p>' +
     '<p class="msg bad" id="impMsg"></p><button class="btn primary" type="submit">Import students</button></form>' +
     '<form class="card" id="schBulk"><h2>Mark school for a whole class</h2><p class="hint" style="margin-top:0">Choose a class and the school; every active student of that class is marked. Tick the box to leave students that are already marked.</p>' +
@@ -4503,8 +4640,8 @@ function manageHtml() {
     '<div class="card"><div class="row"><div><label for="fcls" style="margin-top:0">Show class</label><select id="fcls"><option value="">All classes</option>' + classOptions(f) + '</select></div><div><label for="fsch" style="margin-top:0">Show school</label><select id="fsch"><option value="">All schools</option><option value="Primary"' + (fs === 'Primary' ? ' selected' : '') + '>Primary</option><option value="Play"' + (fs === 'Play' ? ' selected' : '') + '>Play</option><option value="None"' + (fs === 'None' ? ' selected' : '') + '>Not marked</option></select></div></div>' +
     '<button class="btn ghost small" id="stuCsv" type="button" style="margin-top:8px">Download student list (CSV)</button>' +
     '<p class="hint">' + shown.length + ' students shown. "Remove" keeps old attendance records but hides the student from new attendance.</p></div>' +
-    '<div class="card tablewrap"><table><thead><tr><th>Name</th><th>Class</th><th>School</th><th>Mobile</th><th>Date of birth</th><th>Status</th><th></th></tr></thead><tbody>' +
-    (rows || '<tr><td colspan="7">No students yet.</td></tr>') + '</tbody></table></div>';
+    '<div class="card tablewrap"><table><thead><tr><th>Name</th><th>Class</th><th>Gender</th><th>Mother</th><th>School</th><th>Mobile</th><th>Date of birth</th><th>Status</th><th></th></tr></thead><tbody>' +
+    (rows || '<tr><td colspan="9">No students yet.</td></tr>') + '</tbody></table></div>';
 }
 function bindManage() {
   var A = S.admin, shown = A.stu.students.filter(function (s) { return (!A.fcls || s.cls === A.fcls) && (!A.fsch || (A.fsch === 'None' ? !s.school : s.school === A.fsch)); });
@@ -4524,7 +4661,7 @@ function bindManage() {
     var rows = $('addNames').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (ln) {
       var c = ln.split(/\t|,/).map(function (x) { return x.trim(); }), ex = stuExtra(c.slice(1));
       if (ex.bad && !badDate) badDate = c[0] + ': "' + ex.bad + '"';
-      return { name: c[0], cls: A.addCls, mobile: ex.mobile, dob: ex.dob, school: A.addSch };
+      return { name: c[0], cls: A.addCls, mobile: ex.mobile, dob: ex.dob, school: A.addSch, gender: ex.gender, mother: ex.mother };
     });
     if (!rows.length) { $('addMsg').textContent = 'Enter at least one name.'; return; }
     if (badDate) { $('addMsg').textContent = 'Date of birth not recognised for ' + badDate + '. Use DD/MM/YYYY.'; return; }
@@ -4567,8 +4704,8 @@ function bindManage() {
     });
   });
   $('stuCsv').addEventListener('click', function () {
-    var lines = [['ID', 'Name', 'Class', 'School', 'Status', 'Mobile', 'Mobile 2', 'Date of birth'].map(csvCell).join(',')].concat(shown.map(function (s) {
-      return [s.id, s.name, s.cls, s.school ? SCHOOL_LBL[s.school] : '', s.active ? 'Active' : 'Left', s.mobile, s.mobile2, s.dob].map(csvCell).join(',');
+    var lines = [['ID', 'Name', 'Class', 'Gender', 'Mother name', 'School', 'Status', 'Mobile', 'Mobile 2', 'Date of birth'].map(csvCell).join(',')].concat(shown.map(function (s) {
+      return [s.id, s.name, s.cls, s.gender || '', s.mother || '', s.school ? SCHOOL_LBL[s.school] : '', s.active ? 'Active' : 'Left', s.mobile, s.mobile2, s.dob].map(csvCell).join(',');
     }));
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'students.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
@@ -4588,7 +4725,7 @@ function bindManage() {
   if (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault(); $('eMsg').textContent = 'Saving…';
-      api('adminUpdateStudent', { adminPin: A.pin, id: A.editStu, name: $('eName').value, cls: $('eCls').value, mobile: $('eMob').value, mobile2: $('eMob2').value, dob: $('eDob').value, school: $('eSch').value }).then(function (r) {
+      api('adminUpdateStudent', { adminPin: A.pin, id: A.editStu, name: $('eName').value, cls: $('eCls').value, mobile: $('eMob').value, mobile2: $('eMob2').value, dob: $('eDob').value, school: $('eSch').value, gender: $('eGen').value, mother: $('eMom').value }).then(function (r) {
         if (!r.ok) { $('eMsg').textContent = adminErr(r); return; }
         A.editStu = null; toast('Student saved'); A.stu = null; renderAdmin();
       });
