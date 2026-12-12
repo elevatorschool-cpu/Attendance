@@ -2225,7 +2225,7 @@ function exHtml() {
     }).join('');
   };
   return head + '<div class="card"><div class="row" style="align-items:center">' + pill + '</div>' +
-    '<div class="row" style="margin-top:10px"><button class="btn primary small" id="exSum" type="button">Class results</button><button class="btn ghost small" id="exMax" type="button">Edit marks "out of"</button><button class="btn ghost small" id="exSubj" type="button">Add / remove subjects</button><button class="btn ghost small" id="exCsv" type="button">Download Excel (CSV)</button></div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn primary small" id="exSum" type="button">Class results</button><button class="btn ghost small" id="exMsHome" type="button">🧾 Print marksheets (A4)</button><button class="btn ghost small" id="exMax" type="button">Edit marks "out of"</button><button class="btn ghost small" id="exSubj" type="button">Add / remove subjects</button><button class="btn ghost small" id="exCsv" type="button">Download Excel (CSV)</button></div>' +
     (locked ? '<p class="msg bad">This exam is published. Only the admin can change marks.</p>' : '') + '</div>' +
     (g.students.length ? '<div class="card"><h2 style="margin-top:0">Subjects</h2>' + rowsOf('subject') + '</div><div class="card"><h2 style="margin-top:0">Skills (out of 5)</h2>' + rowsOf('skill') + '</div>'
       : '<div class="card"><p class="hint">No students in this class.</p></div>') + admin;
@@ -2348,6 +2348,7 @@ function bindEx() {
   var mx = $('exMax'); if (mx) mx.addEventListener('click', function () { openMaxEditor(); });
   var sj = $('exSubj'); if (sj) sj.addEventListener('click', function () { openMaxEditor({ subjects: true }); });
   var ma = $('exMsAll'); if (ma) ma.addEventListener('click', function () { openMarksheetClass(S.ex.cls); });
+  var mh = $('exMsHome'); if (mh) mh.addEventListener('click', function () { openMarksheetClass(S.ex.cls); });
   var csv = $('exCsv'); if (csv) csv.addEventListener('click', function () {
     exApi('exExport', { exam: E.exam, cls: E.cls }).then(function (r) {
       if (!r.ok) { toast(exErr(r)); return; }
