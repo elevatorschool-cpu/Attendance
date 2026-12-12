@@ -2519,8 +2519,12 @@ function msFit(box) {
   var k = Math.min(1, (box.clientWidth || 793) / 793);
   pg.style.transform = 'scale(' + k + ')'; box.style.height = Math.round(1120 * k + 2) + 'px';
 }
-function msPhoto(sid) {
-  return exApi('stuPhotoGet', { studentId: sid }).then(function (r) { return r && r.ok ? 'data:' + (r.mime || 'image/jpeg') + ';base64,' + r.data : ''; }, function () { return ''; });
+function msPhoto(sid, thumb) {   // { src, kind: 'full' | 'thumb' | 'none' }: the full photo, else the small copy kept in the sheet
+  var small = thumb ? 'data:image/jpeg;base64,' + thumb : '';
+  return exApi('stuPhotoGet', { studentId: sid }).then(function (r) {
+    if (r && r.ok && r.data) return { src: 'data:' + (r.mime || 'image/jpeg') + ';base64,' + r.data, kind: 'full' };
+    return small ? { src: small, kind: 'thumb' } : { src: '', kind: 'none' };
+  }, function () { return small ? { src: small, kind: 'thumb' } : { src: '', kind: 'none' }; });
 }
 function msSigProcess(file) {
   return new Promise(function (resolve, reject) {
@@ -2545,13 +2549,17 @@ function msSigProcess(file) {
 // one student: edit the details that are not marks, preview the A4 sheet, print it
 function openMarksheet(sid) {
   $('modal').hidden = false; $('modalBody').innerHTML = '<p class="hint">' + t('loading') + '</p>';
-  Promise.all([exApi('exMarksheet', { studentId: sid }), msPhoto(sid)]).then(function (a) {
-    var r = a[0], photo = a[1];
-    if (!r.ok) { $('modalBody').innerHTML = '<p class="msg bad">' + esc(exErr(r)) + '</p>'; return; }
+  exApi('exMarksheet', { studentId: sid }).then(function (r) {
+    if (!r.ok) { $('modalBody').innerHTML = '<p class="msg bad">' + esc(exErr(r)) + '</p>'; return null; }
+    return msPhoto(sid, r.m.thumb).then(function (ph) { return [r, ph]; });
+  }).then(function (a) {
+    if (!a) return;
+    var r = a[0], ph = a[1], photo = ph.src;
     var isAdm = !!(S.ex && S.ex.admin), m = r.m, today = todayStr(), o = { date: today, session: msSession(today), photo: photo, scale: r.scale, sig: r.sig }, autoW = m.workAuto ? m.working : '', autoP = m.presAuto ? m.present : '';
     var f = function (id, label, val, extra) { return '<div><label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(val) + '" ' + (extra || '') + '></div>'; };
     $('modalBody').innerHTML = '<h2 style="margin-top:0">' + (isAdm ? 'Marksheet' : 'Marksheet review') + ' · ' + esc(m.name) + '</h2>' + (isAdm ? '' : '<p class="hint">Check the marks, grades and details. You can fill in the details below and save them. The admin prints the marksheets.</p>') +
       (m.hasMarks ? '' : '<p class="hint">No marks are entered for this student yet. You can still print the sheet and fill it by hand.</p>') +
+      (ph.kind === 'none' ? '<p class="msg bad">No photo for this student yet, so the photo box is empty. Add it in Student photos.</p>' : (ph.kind === 'thumb' ? '<p class="msg bad">The full-size photo could not be loaded, so a small copy is used. It may look blurry when printed. Try again, or upload the photo again in Student photos.</p>' : '')) +
       '<div class="msbox" id="msBox"></div>' +
       '<div class="msgrid">' + f('msFa', "Father's name", m.father, 'maxlength="60"') + f('msSec', 'Section', m.section, 'maxlength="20"') +
       f('msHt', 'Height (inches)', m.height, 'inputmode="decimal" maxlength="5"') + f('msWt', 'Weight (KG)', m.weight, 'maxlength="8"') +
@@ -2598,6 +2606,7 @@ function openMarksheetClass(cls) {
   var today = todayStr();
   $('modal').hidden = false;
   $('modalBody').innerHTML = '<h2 style="margin-top:0">Marksheets · ' + esc(cls) + '</h2><p class="hint">One A4 page per student, with the school name taken from each student (Play or Primary). Father&#39;s name, section, height, weight and notes can be filled in for each student from the report card screen first.</p>' +
+    (function () { var gs = S.ex && S.ex.grid && S.ex.grid.students; return gs && gs.length ? '<label for="mcWho">Print for</label><select id="mcWho"><option value="">All students of this class (' + gs.length + ')</option>' + gs.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + ' only</option>'; }).join('') + '</select>' : ''; })() +
     '<label for="mcDate">Date on the sheets</label><input id="mcDate" type="date" value="' + today + '"><label for="mcSes">Academic session</label><input id="mcSes" maxlength="12" value="' + msSession(today) + '">' +
     '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mcPh" checked style="width:auto"> Include photos (a little slower)</label>' +
     '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mcSkip" checked style="width:auto"> Skip students with no marks yet</label>' +
@@ -2608,19 +2617,23 @@ function openMarksheetClass(cls) {
     var fail = function (msg) { b.disabled = false; b.textContent = '🖨 Prepare & print (A4)'; $('mcMsg').textContent = msg; };
     exApi('exMarksheetClass', { cls: cls }).then(function (r) {
       if (!r.ok) { fail(exErr(r)); return; }
-      var list = r.list.filter(function (x) { return !$('mcSkip').checked || x.hasMarks; });
-      if (!list.length) { fail('No marks entered yet for this class.'); return; }
-      var photos = {}, done = 0, idx = 0, want = $('mcPh').checked;
+      var who = $('mcWho') ? $('mcWho').value : '';
+      var list = r.list.filter(function (x) { return who ? x.id === who : (!$('mcSkip').checked || x.hasMarks); });
+      if (!list.length) { fail(who ? 'This student was not found.' : 'No marks entered yet for this class.'); return; }
+      var photos = {}, done = 0, idx = 0, lowPh = 0, want = $('mcPh').checked;
       var finish = function () {
         var o = { date: $('mcDate').value, session: $('mcSes').value.trim(), scale: r.scale, sig: r.sig };
         var html = list.map(function (x) { return marksheetHtml(x, { date: o.date, session: o.session, scale: o.scale, sig: o.sig, photo: photos[x.id] || '' }); }).join('');
-        b.disabled = false; b.textContent = '🖨 Prepare & print (A4)'; msPrint(html);
+        b.disabled = false; b.textContent = '🖨 Prepare & print (A4)';
+        var none = list.filter(function (x) { return !photos[x.id]; }).length;
+        if (want && none) { $('mcMsg').className = 'msg'; $('mcMsg').textContent = none + ' of ' + list.length + ' student' + (list.length === 1 ? ' has' : 's have') + ' no photo, so the photo box is empty for them.'; }
+        msPrint(html);
       };
       if (!want) { finish(); return; }
       var next = function () {
         if (idx >= list.length) { if (done >= list.length) finish(); return; }
         var x = list[idx++];
-        msPhoto(x.id).then(function (p) { photos[x.id] = p; done++; b.textContent = 'Photos ' + done + ' of ' + list.length + '…'; if (done >= list.length) finish(); else next(); });
+        msPhoto(x.id, x.thumb).then(function (p) { photos[x.id] = p.src; if (p.kind !== 'full') lowPh++; done++; b.textContent = 'Photos ' + done + ' of ' + list.length + '…'; if (done >= list.length) finish(); else next(); });
       };
       next(); next(); next();
     });
