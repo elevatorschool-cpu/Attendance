@@ -2225,7 +2225,7 @@ function exHtml() {
     }).join('');
   };
   return head + '<div class="card"><div class="row" style="align-items:center">' + pill + '</div>' +
-    '<div class="row" style="margin-top:10px"><button class="btn primary small" id="exSum" type="button">Class results</button><button class="btn ghost small" id="exMsHome" type="button">🧾 Print marksheets (A4)</button><button class="btn ghost small" id="exMax" type="button">Edit marks "out of"</button><button class="btn ghost small" id="exSubj" type="button">Add / remove subjects</button><button class="btn ghost small" id="exCsv" type="button">Download Excel (CSV)</button></div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn primary small" id="exSum" type="button">Class results</button>' + (E.admin ? '<button class="btn ghost small" id="exMsHome" type="button">🧾 Print marksheets (A4)</button>' : '') + '<button class="btn ghost small" id="exMax" type="button">Edit marks "out of"</button><button class="btn ghost small" id="exSubj" type="button">Add / remove subjects</button><button class="btn ghost small" id="exCsv" type="button">Download Excel (CSV)</button></div>' +
     (locked ? '<p class="msg bad">This exam is published. Only the admin can change marks.</p>' : '') + '</div>' +
     (g.students.length ? '<div class="card"><h2 style="margin-top:0">Subjects</h2>' + rowsOf('subject') + '</div><div class="card"><h2 style="margin-top:0">Skills (out of 5)</h2>' + rowsOf('skill') + '</div>'
       : '<div class="card"><p class="hint">No students in this class.</p></div>') + admin;
@@ -2245,7 +2245,7 @@ function exItemHtml(g, name, locked) {
   return '<div class="card"><h2 style="margin-top:0">' + esc(it.item) + ' <span class="ccls">' + E.exam + ' · ' + esc(g.cls) + '</span></h2>' +
     '<p class="hint" style="margin:0">' + (it.type === 'skill' ? 'Marks out of ' + it.maxO : 'Oral out of ' + it.maxO + (two ? ', Written out of ' + it.maxW : '')) + '. Type AB if absent. Leave blank if not marked yet.</p>' +
     (two ? '<div class="exrow" style="border:0;padding-bottom:0"><b></b><span class="hint" style="width:64px;text-align:center">Oral</span><span class="hint" style="width:64px;text-align:center">Written</span></div>' : '') +
-    rows + '<p class="msg bad" id="exMsg"></p>' +
+    rows + '<p class="msg bad" id="exMsg">' + (locked ? 'This exam is published to parents, so teachers cannot change marks now. Ask the admin to change it.' : '') + '</p>' +
     (locked ? '' : '<button class="btn primary" id="exSave" type="button">Save</button>' + (next ? '<button class="btn ghost" id="exSaveNext" type="button">Save and next: ' + esc(next.item) + '</button>' : '')) +
     '<button class="btn ghost" id="exList" type="button">Back to subjects</button></div>';
 }
@@ -2256,7 +2256,7 @@ function exSummaryHtml(g) {
     return '<tr data-rc="' + esc(st.id) + '" style="cursor:pointer"><td class="l">' + esc(st.name) + '</td><td>' + (st.any ? st.total + '/' + st.max : '—') + '</td><td>' + (st.pct === null ? '—' : st.pct + '%') + '</td><td>' + esc(st.grade || '') + '</td><td>' + (st.rank || '') + '</td><td>' + (st.pending ? st.pending + ' left' : '') + '</td></tr>';
   }).join('');
   return '<div class="card tablewrap"><h2 style="margin-top:0">' + E.exam + ' results · ' + esc(g.cls) + '</h2><table class="rc"><thead><tr><th class="l">Student</th><th>Total</th><th>%</th><th>Grade</th><th>Rank</th><th>Subjects not marked</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<p class="hint">Tap a student to open the report card (all exams and the overall result). You can add a teacher remark there.</p><button class="btn ghost" id="exPrintAll" type="button">🖨 Print all report cards of this class</button> <button class="btn ghost" id="exMsAll" type="button">🧾 Print marksheets (A4)</button> <button class="btn ghost" id="exList" type="button">Back</button></div>';
+    '<p class="hint">Tap a student to open the report card (all exams and the overall result). You can add a teacher remark there.</p><button class="btn ghost" id="exPrintAll" type="button">🖨 Print all report cards of this class</button>' + (E.admin ? ' <button class="btn ghost" id="exMsAll" type="button">🧾 Print marksheets (A4)</button>' : '') + ' <button class="btn ghost" id="exList" type="button">Back</button></div>';
 }
 
 function exAdminHtml() {
@@ -2411,7 +2411,7 @@ function openReportCard(sid) {
     if (!r.ok) { $('modalBody').innerHTML = '<p class="msg bad">' + esc(exErr(r)) + '</p>'; return; }
     $('modalBody').innerHTML = (r.exams.length ? '<div id="rcHolder">' + reportHtml(r, false) + '</div>' : '<p class="hint">No marks entered yet for this student.</p>') +
       '<label for="rmText">' + t('remarkL') + '</label><textarea id="rmText" maxlength="300" rows="2" placeholder="e.g. Good progress. Needs more practice in Hindi writing.">' + esc(r.remark || '') + '</textarea>' +
-      '<div class="cbtns"><button class="btn primary" id="rmSave" type="button">Save remark</button><button class="btn ghost" id="rcMs" type="button">🧾 Marksheet (A4)</button>' + (r.exams.length ? '<button class="btn ghost" id="rcPrint2" type="button">🖨 Print / Save as PDF</button>' : '') + '</div><p class="msg" id="rmMsg"></p>';
+      '<div class="cbtns"><button class="btn primary" id="rmSave" type="button">Save remark</button><button class="btn ghost" id="rcMs" type="button">🧾 ' + (S.ex && S.ex.admin ? 'Marksheet (A4)' : 'Review marksheet') + '</button>' + (r.exams.length ? '<button class="btn ghost" id="rcPrint2" type="button">🖨 Print / Save as PDF</button>' : '') + '</div><p class="msg" id="rmMsg"></p>';
     $('rcMs').addEventListener('click', function () { openMarksheet(sid); });
     var p = $('rcPrint2'); if (p) p.addEventListener('click', function () { r.remark = $('rmText').value.trim(); $('rcHolder').innerHTML = reportHtml(r, false); printReport(); });
     $('rmSave').addEventListener('click', function () {
@@ -2548,19 +2548,19 @@ function openMarksheet(sid) {
   Promise.all([exApi('exMarksheet', { studentId: sid }), msPhoto(sid)]).then(function (a) {
     var r = a[0], photo = a[1];
     if (!r.ok) { $('modalBody').innerHTML = '<p class="msg bad">' + esc(exErr(r)) + '</p>'; return; }
-    var m = r.m, today = todayStr(), o = { date: today, session: msSession(today), photo: photo, scale: r.scale, sig: r.sig }, autoW = m.attAuto ? m.working : '', autoP = m.attAuto ? m.present : '';
+    var isAdm = !!(S.ex && S.ex.admin), m = r.m, today = todayStr(), o = { date: today, session: msSession(today), photo: photo, scale: r.scale, sig: r.sig }, autoW = m.workAuto ? m.working : '', autoP = m.presAuto ? m.present : '';
     var f = function (id, label, val, extra) { return '<div><label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(val) + '" ' + (extra || '') + '></div>'; };
-    $('modalBody').innerHTML = '<h2 style="margin-top:0">Marksheet · ' + esc(m.name) + '</h2>' +
+    $('modalBody').innerHTML = '<h2 style="margin-top:0">' + (isAdm ? 'Marksheet' : 'Marksheet review') + ' · ' + esc(m.name) + '</h2>' + (isAdm ? '' : '<p class="hint">Check the marks, grades and details. You can fill in the details below and save them. The admin prints the marksheets.</p>') +
       (m.hasMarks ? '' : '<p class="hint">No marks are entered for this student yet. You can still print the sheet and fill it by hand.</p>') +
       '<div class="msbox" id="msBox"></div>' +
       '<div class="msgrid">' + f('msFa', "Father's name", m.father, 'maxlength="60"') + f('msSec', 'Section', m.section, 'maxlength="20"') +
       f('msHt', 'Height (inches)', m.height, 'inputmode="decimal" maxlength="5"') + f('msWt', 'Weight (KG)', m.weight, 'maxlength="8"') +
-      f('msWd', 'Working days', m.working, 'inputmode="numeric" maxlength="3"') + f('msPd', 'Present days', m.present, 'inputmode="numeric" maxlength="3"') +
+      f('msWd', m.workingFixed ? 'Working days (same for all classes)' : 'Working days', m.working, 'inputmode="numeric" maxlength="3"' + (m.workingFixed ? ' readonly style="background:#eef1f6"' : '')) + f('msPd', 'Present days', m.present, 'inputmode="numeric" maxlength="3"') +
       '<div class="full"><label for="msNotes">Additional notes</label><textarea id="msNotes" rows="3" maxlength="300" placeholder="Leave empty and the notes are written from the marks (what is good, what needs practice).">' + esc(m.notes) + '</textarea><div class="row" style="margin:4px 0"><button class="btn ghost small" id="msAuto" type="button">✨ Write from marks</button><button class="btn ghost small" id="msAutoClr" type="button">Clear</button></div><p class="hint" style="margin:2px 0">Write from marks fills the box so you can change the words. If you leave it empty, the sheet shows the automatic note.</p></div>' +
       '<div class="full"><label for="msRem">Teacher&#39;s remark</label><input id="msRem" maxlength="60" value="' + esc(m.remark) + '" placeholder="' + esc(m.overall && m.overall.word ? m.overall.word : '') + '"><p class="hint" style="margin:2px 0">Leave empty to use the overall grade word.</p></div>' +
       f('msDate', 'Date on the sheet', o.date, 'type="date"') + f('msSes', 'Academic session', o.session, 'maxlength="12"') + '</div>' +
-      (m.attAuto ? '<p class="hint">Working and present days come from the attendance register. Type a number to use your own.</p>' : '') +
-      '<p class="msg bad" id="msMsg"></p><div class="cbtns"><button class="btn primary" id="msPrint" type="button">🖨 Save &amp; print (A4)</button><button class="btn ghost" id="msSave" type="button">Save details only</button></div>';
+      (m.workingFixed ? '<p class="hint">Working days are set once for the whole school in Marksheet settings (admin). Present days come from the attendance register; type a number to use your own.</p>' : (m.workAuto || m.presAuto ? '<p class="hint">Working and present days come from the attendance register. Type a number to use your own.</p>' : '')) +
+      '<p class="msg bad" id="msMsg"></p><div class="cbtns">' + (isAdm ? '<button class="btn primary" id="msPrint" type="button">🖨 Save &amp; print (A4)</button><button class="btn ghost" id="msSave" type="button">Save details only</button>' : '<button class="btn primary" id="msSave" type="button">Save details</button>') + '</div>';
     var read = function () {
       var v = function (id) { return $(id).value; };
       m.father = v('msFa').trim(); m.section = v('msSec').trim(); m.height = v('msHt').trim(); m.weight = v('msWt').trim(); m.working = v('msWd').trim(); m.present = v('msPd').trim();
@@ -2587,7 +2587,7 @@ function openMarksheet(sid) {
       });
     };
     $('msSave').addEventListener('click', function () { $('msSave').disabled = true; save().then(function (ok) { $('msSave').disabled = false; if (ok) toast('Saved'); }); });
-    $('msPrint').addEventListener('click', function () {
+    if ($('msPrint')) $('msPrint').addEventListener('click', function () {
       $('msPrint').disabled = true;
       save().then(function (ok) { $('msPrint').disabled = false; if (ok) { read(); msPrint(marksheetHtml(m, o)); } });
     });
@@ -2645,6 +2645,7 @@ function openMarksheetSettings() {
     };
     $('modalBody').innerHTML = '<h2 style="margin-top:0">Marksheet settings</h2>' +
       '<label for="msPlace">Place line under the school name</label><input id="msPlace" maxlength="30" value="' + esc(r.place) + '">' +
+      '<label for="msWork">No. of working days (same for all classes)</label><input id="msWork" inputmode="numeric" maxlength="3" value="' + esc(r.working || '') + '" placeholder="e.g. 210"><p class="hint" style="margin:2px 0">Printed on every marksheet. Leave empty to use each student&#39;s attendance register instead.</p>' +
       '<label>Grading scale</label><p class="hint">Grades are worked out from each subject&#39;s percentage. Write the lowest percentage for each grade, highest grade first; the last grade must start at 0. The word shows in the OVER ALL column.</p>' +
       '<div class="exrow" style="border:0"><span class="hint" style="width:56px">Grade</span><span class="hint" style="width:64px">From %</span><span class="hint" style="flex:1">Word</span><span style="width:44px"></span></div><div id="msScale"></div>' +
       '<div class="row" style="margin:6px 0"><button class="btn ghost small" id="msAdd" type="button">+ Add grade</button><button class="btn ghost small" id="msReset" type="button">Reset to default</button></div>' +
@@ -2667,11 +2668,11 @@ function openMarksheetSettings() {
       sync();
       var clean = scale.map(function (x) { return { g: x.g, min: Number(x.min), word: x.word }; }), bad = clean.some(function (x) { return !x.g || x.min === '' || isNaN(x.min); });
       if (bad) { $('msSetMsg').textContent = 'Fill the grade and the percentage on every row.'; return; }
-      var req = { scale: clean, place: $('msPlace').value.trim() }; if (sigChanged) req.sig = sig;
+      var req = { scale: clean, place: $('msPlace').value.trim(), working: $('msWork').value.trim() }; if (sigChanged) req.sig = sig;
       $('msSetSave').disabled = true; $('msSetMsg').textContent = t('saving');
       exApi('exSaveReportSettings', req).then(function (x) {
         $('msSetSave').disabled = false;
-        if (!x.ok) { $('msSetMsg').textContent = x.error === 'bad_scale' ? 'Check the scale: percentages must go from high to low with no repeats, and the last grade must start at 0.' : exErr(x); return; }
+        if (!x.ok) { $('msSetMsg').textContent = x.error === 'bad_working' ? 'Working days: a number from 1 to 366, or leave empty.' : x.error === 'bad_scale' ? 'Check the scale: percentages must go from high to low with no repeats, and the last grade must start at 0.' : exErr(x); return; }
         $('modal').hidden = true; toast('Saved'); if (S.ex) S.ex.grid = null;
       });
     });
@@ -4893,9 +4894,10 @@ function normCls(s) {
   return m[k] || '';
 }
 function stuExtra(cols) {   // after the name (and class): mobile, date of birth, gender, father's and mother's name, in any order
-  var o = { mobile: '', dob: '', bad: '', gender: '', mother: '', father: '' }, texts = [];
+  var o = { mobile: '', dob: '', bad: '', gender: '', mother: '', father: '', section: '' }, texts = [];
   cols.forEach(function (x) {
     x = String(x || '').trim(); if (!x) return;
+    var sc = /^(s|sec|section)\s*[:\-]\s*(.+)$/i.exec(x); if (sc) { o.section = sc[2].trim(); return; }
     var lab = /^(f|father|papa|पिता)\s*[:\-]\s*(.+)$/i.exec(x); if (lab) { o.father = lab[2].trim(); return; }
     lab = /^(m|mother|mummy|माता)\s*[:\-]\s*(.+)$/i.exec(x); if (lab) { o.mother = lab[2].trim(); return; }
     var d = parseDob(x); if (d) { o.dob = d; return; }
@@ -4927,7 +4929,7 @@ function parseImport(text) {
     if (!cls) { errors.push('line ' + (i + 1) + ': class "' + (c[1] || '') + '" not recognised'); return; }
     var ex = stuExtra(c.slice(2));
     if (ex.bad) { errors.push('line ' + (i + 1) + ': date "' + ex.bad + '" not recognised (use DD/MM/YYYY)'); return; }
-    rows.push({ name: c[0], cls: cls, mobile: ex.mobile, dob: ex.dob, gender: ex.gender, mother: ex.mother, father: ex.father });
+    rows.push({ name: c[0], cls: cls, mobile: ex.mobile, dob: ex.dob, gender: ex.gender, mother: ex.mother, father: ex.father, section: ex.section });
   });
   return { rows: rows, errors: errors };
 }
@@ -4990,6 +4992,33 @@ function bindPromo() {
 function schoolOptions(cur, noBlank) {
   return (noBlank ? '' : '<option value="">Not marked</option>') + '<option value="Primary"' + (cur === 'Primary' ? ' selected' : '') + '>Elevator Primary School</option><option value="Play"' + (cur === 'Play' ? ' selected' : '') + '>Elevator Play School</option>';
 }
+var MISS_FIELDS = [['name', 'Name'], ['father', "Father's name"], ['mother', "Mother's name"], ['cls', 'Class'], ['section', 'Section'], ['mobile', 'Primary mobile'], ['dob', 'Date of birth'], ['gender', 'Gender']];
+function missingOf(s) { return MISS_FIELDS.filter(function (f) { return !String(s[f[0]] == null ? '' : s[f[0]]).trim(); }); }
+function missList(list) {
+  var A = S.admin, c = A.mcls || '', k = A.mfield || '';
+  return list.filter(function (s) { return s.active && (!c || s.cls === c); }).map(function (s) { return { s: s, miss: missingOf(s) }; })
+    .filter(function (x) { return x.miss.length && (!k || x.miss.some(function (f) { return f[0] === k; })); })
+    .sort(function (a, b) { return (CLASSES.indexOf(a.s.cls) - CLASSES.indexOf(b.s.cls)) || a.s.name.localeCompare(b.s.name); });
+}
+function missHtml(list) {
+  var A = S.admin, act = list.filter(function (s) { return s.active; }), bad = act.filter(function (s) { return missingOf(s).length; }).length;
+  if (!A.showMiss) {
+    return '<div class="card"><h2 style="margin-top:0">📋 Missing details report</h2><p class="hint" style="margin:0">' + (bad ? '<b>' + bad + '</b> of ' + act.length + ' students are missing some details (name, father, mother, class, section, mobile, date of birth, gender).' : 'All ' + act.length + ' students have every basic detail.') + '</p><button class="btn ghost" id="missOpen" type="button">View report</button></div>';
+  }
+  var c = A.mcls || '', k = A.mfield || '', inCls = act.filter(function (s) { return !c || s.cls === c; });
+  var chips = '<button class="btn ' + (!k ? 'primary' : 'ghost') + ' small" data-mf="" type="button">All</button>' + MISS_FIELDS.map(function (f) {
+    var n = inCls.filter(function (s) { return !String(s[f[0]] == null ? '' : s[f[0]]).trim(); }).length;
+    return '<button class="btn ' + (k === f[0] ? 'primary' : 'ghost') + ' small" data-mf="' + f[0] + '" type="button">' + esc(f[1]) + ' (' + n + ')</button>';
+  }).join('');
+  var rows = missList(list).map(function (x) {
+    return '<tr><td>' + esc(x.s.name) + '</td><td>' + esc(x.s.cls) + (x.s.section ? ' ' + esc(x.s.section) : '') + '</td><td style="color:var(--bad,#b3261e)">' + x.miss.map(function (f) { return esc(f[1]); }).join(', ') + '</td><td><button class="btn ghost small" data-sedit="' + esc(x.s.id) + '" type="button">Edit</button></td></tr>';
+  }).join('');
+  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">📋 Missing details report</h2><button class="btn ghost small" id="missClose" type="button" style="margin:0;width:auto">Hide</button></div>' +
+    '<label for="missCls">Class</label><select id="missCls"><option value="">All classes</option>' + classOptions(c) + '</select>' +
+    '<div class="exchips" style="margin-top:8px">' + chips + '</div><p class="hint">' + missList(list).length + ' student' + (missList(list).length === 1 ? '' : 's') + ' listed. Tap Edit to fill in what is missing.</p>' +
+    '<div class="tablewrap"><table><thead><tr><th>Student</th><th>Class</th><th>Missing</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="4">Nothing missing here.</td></tr>') + '</tbody></table></div>' +
+    '<button class="btn ghost small" id="missCsv" type="button" style="margin-top:8px">Download this report (CSV)</button></div>';
+}
 function manageHtml() {
   var A = S.admin, list = A.stu.students, f = A.fcls || '';
   var ed = list.filter(function (s) { return s.id === A.editStu; })[0];
@@ -4999,36 +5028,58 @@ function manageHtml() {
   var fs = A.fsch || '';
   shown = shown.filter(function (s) { return !fs || (fs === 'None' ? !s.school : s.school === fs); });
   var rows = shown.map(function (s) {
-    return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.cls) + '</td><td>' + esc(s.gender || '—') + '</td><td>' + esc(s.father || '—') + '</td><td>' + esc(s.mother || '—') + '</td><td>' + (s.school ? esc(s.school) : '—') + '</td><td class="num">' + esc(s.mobile || '—') + (s.mobile2 ? '<br>' + esc(s.mobile2) : '') + '</td><td>' + (s.dob ? esc(dmy(s.dob)) : '—') + '</td><td>' + (s.active ? 'Active' : 'Left') + '</td><td style="white-space:nowrap">' +
+    return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.cls) + '</td><td>' + esc(s.section || '—') + '</td><td>' + esc(s.gender || '—') + '</td><td>' + esc(s.father || '—') + '</td><td>' + esc(s.mother || '—') + '</td><td>' + (s.school ? esc(s.school) : '—') + '</td><td class="num">' + esc(s.mobile || '—') + (s.mobile2 ? '<br>' + esc(s.mobile2) : '') + '</td><td>' + (s.dob ? esc(dmy(s.dob)) : '—') + '</td><td>' + (s.active ? 'Active' : 'Left') + '</td><td style="white-space:nowrap">' +
       '<button class="btn ghost small" data-sedit="' + esc(s.id) + '" type="button">Edit</button> ' +
       '<button class="btn ghost small" data-stoggle="' + esc(s.id) + '" type="button">' + (s.active ? 'Remove' : 'Restore') + '</button>' +
       (s.mobile ? ' <button class="btn ghost small" data-preset="' + esc(s.mobile) + '" type="button">Reset parent password</button>' : '') + (s.mobile2 ? ' <button class="btn ghost small" data-preset="' + esc(s.mobile2) + '" type="button">Reset password (2nd no.)</button>' : '') + '</td></tr>';
   }).join('');
   var edit = ed ? '<form class="card" id="stuEditForm"><h2>Edit student</h2><div class="row"><div><label for="eName">Name</label><input id="eName" value="' + esc(ed.name) +
-    '"></div><div><label for="eCls">Class</label><select id="eCls">' + classOptions(ed.cls) + '</select></div><div><label for="eMob">Mobile number</label><input id="eMob" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile || '') + '"></div><div><label for="eMob2">Additional mobile</label><input id="eMob2" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile2 || '') + '"></div><div><label for="eDob">Date of birth</label><input id="eDob" type="date" value="' + esc(ed.dob || '') + '"></div><div><label for="eSch">School</label><select id="eSch">' + schoolOptions(ed.school) + '</select></div><div><label for="eGen">Gender</label><select id="eGen"><option value="">Not set</option><option' + (ed.gender === 'Male' ? ' selected' : '') + '>Male</option><option' + (ed.gender === 'Female' ? ' selected' : '') + '>Female</option></select></div><div><label for="eFa">Father\'s name</label><input id="eFa" maxlength="60" value="' + esc(ed.father || '') + '"></div><div><label for="eMom">Mother\'s name</label><input id="eMom" maxlength="60" value="' + esc(ed.mother || '') + '"></div></div><p class="msg bad" id="eMsg"></p>' +
+    '"></div><div><label for="eCls">Class</label><select id="eCls">' + classOptions(ed.cls) + '</select></div><div><label for="eMob">Mobile number</label><input id="eMob" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile || '') + '"></div><div><label for="eMob2">Additional mobile</label><input id="eMob2" inputmode="numeric" maxlength="15" value="' + esc(ed.mobile2 || '') + '"></div><div><label for="eDob">Date of birth</label><input id="eDob" type="date" value="' + esc(ed.dob || '') + '"></div><div><label for="eSch">School</label><select id="eSch">' + schoolOptions(ed.school) + '</select></div><div><label for="eGen">Gender</label><select id="eGen"><option value="">Not set</option><option' + (ed.gender === 'Male' ? ' selected' : '') + '>Male</option><option' + (ed.gender === 'Female' ? ' selected' : '') + '>Female</option></select></div><div><label for="eSec">Section</label><input id="eSec" maxlength="10" value="' + esc(ed.section || '') + '"></div><div><label for="eFa">Father\'s name</label><input id="eFa" maxlength="60" value="' + esc(ed.father || '') + '"></div><div><label for="eMom">Mother\'s name</label><input id="eMom" maxlength="60" value="' + esc(ed.mother || '') + '"></div></div><p class="msg bad" id="eMsg"></p>' +
     '<div class="row"><button class="btn primary" type="submit">Save</button><button class="btn ghost" id="eCancel" type="button">Cancel</button></div></form>' : '';
-  return edit + promoHtml() +
+  return edit + missHtml(list) + promoHtml() +
     '<form class="card" id="stuAddForm"><h2>Add students</h2><div class="row"><div><label for="addCls">Class</label><select id="addCls">' + classOptions(A.addCls || CLASSES[0]) + '</select></div><div><label for="addSch">School</label><select id="addSch">' + schoolOptions(A.addSch || '') + '</select></div></div>' +
+    '<div class="row"><div><label for="addSec">Section (optional, for all students added)</label><input id="addSec" maxlength="10" placeholder="e.g. A" value="' + esc(A.addSec || '') + '"></div></div>' +
     '<label for="addNames">Students (one per line; mobile, date of birth, gender, father\'s and mother\'s name are optional)</label><textarea id="addNames" rows="6" placeholder="Aarav Sharma, 9876543210, 14/03/2021, Male, Rajesh Sharma, Sunita Sharma&#10;Diya Meena, 9123456780, 02/11/2020, Female, Kavita Meena"></textarea>' +
-    '<p class="hint">Write the mobile number, date of birth (DD/MM/YYYY), gender (Male / Female), father\'s name and mother\'s name after the name, separated by commas. With two plain names, the first is the father and the second the mother. To give only one, write it as F: Rajesh Sharma or M: Sunita Sharma. Up to 150 students at a time.</p><p class="msg bad" id="addMsg"></p>' +
+    '<p class="hint">Write the mobile number, date of birth (DD/MM/YYYY), gender (Male / Female), father\'s name and mother\'s name after the name, separated by commas. With two plain names, the first is the father and the second the mother. To give only one, write it as F: Rajesh Sharma or M: Sunita Sharma. A section can be written as S: A. Up to 150 students at a time.</p><p class="msg bad" id="addMsg"></p>' +
     '<button class="btn primary" type="submit">Add students</button></form>' +
     '<form class="card" id="impForm"><h2>Import students (all classes)</h2>' +
     '<label for="impFile">Choose a CSV file</label><input id="impFile" type="file" accept=".csv,.txt,text/csv,text/plain">' +
-    '<label for="impText">or paste lines: Name, Class, Mobile, Date of birth, Gender, Father name, Mother name</label><textarea id="impText" rows="5" placeholder="Aarav Sharma, Nursery, 9876543210, 14/03/2021, Male, Rajesh Sharma, Sunita Sharma"></textarea>' +
+    '<label for="impText">or paste lines: Name, Class, Mobile, Date of birth, Gender, Father name, Mother name (add S: A for a section)</label><textarea id="impText" rows="5" placeholder="Aarav Sharma, Nursery, 9876543210, 14/03/2021, Male, Rajesh Sharma, Sunita Sharma"></textarea>' +
     '<p class="hint">Class can be PreNursery (or P.G.), Nursery, LKG, UKG, First, Second, Third, Fourth, Fifth. Mobile and date of birth are optional. Students already in the same class are skipped (a birthday is added if it was missing), so importing twice is safe.</p>' +
     '<p class="msg bad" id="impMsg"></p><button class="btn primary" type="submit">Import students</button></form>' +
+    '<form class="card" id="secBulk"><h2>Set section for a whole class</h2><p class="hint" style="margin-top:0">Choose a class and a section; every active student of that class gets it.</p><div class="row"><div><label for="sbCls">Class</label><select id="sbCls">' + classOptions(A.sbCls || CLASSES[0]) + '</select></div><div><label for="sbSec">Section</label><input id="sbSec" maxlength="10" placeholder="e.g. A"></div></div>' +
+    '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sbOnly" checked style="width:auto"> Only students with no section yet</label><p class="msg bad" id="sbMsg"></p><button class="btn ghost" type="submit">Set section</button></form>' +
     '<form class="card" id="schBulk"><h2>Mark school for a whole class</h2><p class="hint" style="margin-top:0">Choose a class and the school; every active student of that class is marked. Tick the box to leave students that are already marked.</p>' +
     '<div class="row"><div><label for="bCls">Class</label><select id="bCls">' + classOptions(A.bCls || CLASSES[0]) + '</select></div><div><label for="bSch">School</label><select id="bSch">' + schoolOptions('Primary', true) + '</select></div></div>' +
     '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="bOnly" checked style="width:auto"> Only students with no school marked yet</label><button class="btn primary" type="submit">Mark class</button></form>' +
     '<div class="card"><div class="row"><div><label for="fcls" style="margin-top:0">Show class</label><select id="fcls"><option value="">All classes</option>' + classOptions(f) + '</select></div><div><label for="fsch" style="margin-top:0">Show school</label><select id="fsch"><option value="">All schools</option><option value="Primary"' + (fs === 'Primary' ? ' selected' : '') + '>Primary</option><option value="Play"' + (fs === 'Play' ? ' selected' : '') + '>Play</option><option value="None"' + (fs === 'None' ? ' selected' : '') + '>Not marked</option></select></div></div>' +
     '<button class="btn ghost small" id="stuCsv" type="button" style="margin-top:8px">Download student list (CSV)</button>' +
     '<p class="hint">' + shown.length + ' students shown. "Remove" keeps old attendance records but hides the student from new attendance.</p></div>' +
-    '<div class="card tablewrap"><table><thead><tr><th>Name</th><th>Class</th><th>Gender</th><th>Father</th><th>Mother</th><th>School</th><th>Mobile</th><th>Date of birth</th><th>Status</th><th></th></tr></thead><tbody>' +
+    '<div class="card tablewrap"><table><thead><tr><th>Name</th><th>Class</th><th>Section</th><th>Gender</th><th>Father</th><th>Mother</th><th>School</th><th>Mobile</th><th>Date of birth</th><th>Status</th><th></th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="9">No students yet.</td></tr>') + '</tbody></table></div>';
 }
 function bindManage() {
   var A = S.admin, shown = A.stu.students.filter(function (s) { return (!A.fcls || s.cls === A.fcls) && (!A.fsch || (A.fsch === 'None' ? !s.school : s.school === A.fsch)); });
   bindPromo();
+  var mo = $('missOpen'); if (mo) mo.addEventListener('click', function () { A.showMiss = true; renderAdmin(); });
+  var mc = $('missClose'); if (mc) mc.addEventListener('click', function () { A.showMiss = false; renderAdmin(); });
+  var mcs = $('missCls'); if (mcs) mcs.addEventListener('change', function () { A.mcls = mcs.value; renderAdmin(); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-mf]'), function (b) { b.addEventListener('click', function () { A.mfield = b.getAttribute('data-mf'); renderAdmin(); }); });
+  var mcv = $('missCsv'); if (mcv) mcv.addEventListener('click', function () {
+    var lines = [['ID', 'Name', 'Class', 'Section', 'Father name', 'Mother name', 'Primary mobile', 'Date of birth', 'Gender', 'Missing'].map(csvCell).join(',')].concat(missList(A.stu.students).map(function (x) {
+      var q = x.s; return [q.id, q.name, q.cls, q.section || '', q.father || '', q.mother || '', q.mobile || '', q.dob || '', q.gender || '', x.miss.map(function (f) { return f[1]; }).join('; ')].map(csvCell).join(',');
+    }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'missing-details.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('secBulk').addEventListener('submit', function (e) {
+    e.preventDefault(); A.sbCls = $('sbCls').value; var sec = $('sbSec').value.trim();
+    if (!sec) { $('sbMsg').textContent = 'Type the section, for example A.'; return; }
+    if (!confirm('Set section ' + sec.toUpperCase() + ' for ' + ($('sbOnly').checked ? 'students of ' + A.sbCls + ' that have no section yet' : 'ALL students of ' + A.sbCls) + '?')) return;
+    api('adminSetSection', { adminPin: A.pin, cls: A.sbCls, section: sec, overwrite: !$('sbOnly').checked }).then(function (r) {
+      if (!r.ok) { $('sbMsg').textContent = adminErr(r); return; }
+      toast(r.updated + ' student' + (r.updated === 1 ? '' : 's') + ' updated' + (r.skipped ? ', ' + r.skipped + ' already had a section' : '')); A.stu = null; renderAdmin();
+    });
+  });
   Array.prototype.forEach.call(app.querySelectorAll('[data-preset]'), function (b) {
     b.addEventListener('click', function () {
       if (!confirm('Reset this parent\'s password back to the school default (els20)? They will have to choose a new one.')) return;
@@ -5039,12 +5090,12 @@ function bindManage() {
   });
   $('stuAddForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    A.addCls = $('addCls').value; A.addSch = $('addSch').value;
+    A.addCls = $('addCls').value; A.addSch = $('addSch').value; A.addSec = $('addSec').value.trim();
     var badDate = '';
     var rows = $('addNames').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (ln) {
       var c = ln.split(/\t|,/).map(function (x) { return x.trim(); }), ex = stuExtra(c.slice(1));
       if (ex.bad && !badDate) badDate = c[0] + ': "' + ex.bad + '"';
-      return { name: c[0], cls: A.addCls, mobile: ex.mobile, dob: ex.dob, school: A.addSch, gender: ex.gender, mother: ex.mother, father: ex.father };
+      return { name: c[0], cls: A.addCls, mobile: ex.mobile, dob: ex.dob, school: A.addSch, gender: ex.gender, mother: ex.mother, father: ex.father, section: ex.section || A.addSec };
     });
     if (!rows.length) { $('addMsg').textContent = 'Enter at least one name.'; return; }
     if (badDate) { $('addMsg').textContent = 'Date of birth not recognised for ' + badDate + '. Use DD/MM/YYYY.'; return; }
@@ -5087,8 +5138,8 @@ function bindManage() {
     });
   });
   $('stuCsv').addEventListener('click', function () {
-    var lines = [['ID', 'Name', 'Class', 'Gender', 'Father name', 'Mother name', 'School', 'Status', 'Mobile', 'Mobile 2', 'Date of birth'].map(csvCell).join(',')].concat(shown.map(function (s) {
-      return [s.id, s.name, s.cls, s.gender || '', s.father || '', s.mother || '', s.school ? SCHOOL_LBL[s.school] : '', s.active ? 'Active' : 'Left', s.mobile, s.mobile2, s.dob].map(csvCell).join(',');
+    var lines = [['ID', 'Name', 'Class', 'Section', 'Gender', 'Father name', 'Mother name', 'School', 'Status', 'Mobile', 'Mobile 2', 'Date of birth'].map(csvCell).join(',')].concat(shown.map(function (s) {
+      return [s.id, s.name, s.cls, s.section || '', s.gender || '', s.father || '', s.mother || '', s.school ? SCHOOL_LBL[s.school] : '', s.active ? 'Active' : 'Left', s.mobile, s.mobile2, s.dob].map(csvCell).join(',');
     }));
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'students.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
@@ -5108,7 +5159,7 @@ function bindManage() {
   if (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault(); $('eMsg').textContent = 'Saving…';
-      api('adminUpdateStudent', { adminPin: A.pin, id: A.editStu, name: $('eName').value, cls: $('eCls').value, mobile: $('eMob').value, mobile2: $('eMob2').value, dob: $('eDob').value, school: $('eSch').value, gender: $('eGen').value, mother: $('eMom').value, father: $('eFa').value }).then(function (r) {
+      api('adminUpdateStudent', { adminPin: A.pin, id: A.editStu, name: $('eName').value, cls: $('eCls').value, mobile: $('eMob').value, mobile2: $('eMob2').value, dob: $('eDob').value, school: $('eSch').value, gender: $('eGen').value, mother: $('eMom').value, father: $('eFa').value, section: $('eSec').value }).then(function (r) {
         if (!r.ok) { $('eMsg').textContent = adminErr(r); return; }
         A.editStu = null; toast('Student saved'); A.stu = null; renderAdmin();
       });
