@@ -3753,7 +3753,7 @@ function spCtxAdmin() { var A = S.admin; A.sp = A.sp || spNew(); return { st: A.
 function spCtxOffice() { var O = S.of; O.sp = O.sp || spNew(); return { st: O.sp, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'sop'; } }; }
 /* ---------- monthly planner ---------- */
 var MP_DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-function mpNew() { return { month: thisMonth(), cls: 'All', plan: undefined, have: {}, canEdit: false, view: 'list', edit: false, busy: false, seq: 0 }; }
+function mpNew() { return { month: thisMonth(), filter: [], plans: undefined, canEdit: false, open: null, view: 'list', edit: false, form: null, busy: false, seq: 0 }; }
 function mpShift(m, d) { var y = +m.slice(0, 4), mo = +m.slice(5) - 1 + d; var x = new Date(y, mo, 1); return x.getFullYear() + '-' + pad2(x.getMonth() + 1); }
 function mpDays(m) { var y = +m.slice(0, 4), mo = +m.slice(5), n = new Date(y, mo, 0).getDate(), o = []; for (var d = 1; d <= n; d++) o.push(m + '-' + pad2(d)); return o; }
 function mpDow(d) { return (new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)).getDay() + 6) % 7; }   // Monday = 0
@@ -3765,9 +3765,11 @@ function mpWeeks(m) {
 }
 function mpErr(r) {
   var e = r && r.error;
-  return e === 'unauthorized' ? 'Only Office or Admin can change the planner.' : e === 'too_big' ? 'The planner has too much text. Shorten some lines.' : e === 'not_found' ? 'This planner was already removed.' : (e === 'bad_login' || e === 'locked') ? 'Wrong login.' : 'Could not save. Try again.';
+  return e === 'unauthorized' ? 'Only Office or Admin can change the planner.' : e === 'too_big' ? 'The planner has too much text. Shorten some lines.' : e === 'not_found' ? 'This planner was removed. Go back and refresh.' :
+    e === 'exists' ? 'A planner for exactly these classes already exists this month. Open it from the list instead.' : e === 'bad_class' ? 'Choose the classes for this planner.' : (e === 'bad_login' || e === 'locked') ? 'Wrong login.' : 'Could not save. Try again.';
 }
-function mpClsName(c) { return c === 'All' ? 'All classes' : c; }
+function mpClsName(c) { return !c || c === 'All' ? 'All classes' : String(c).split(',').join(', '); }
+function mpMatches(plan, filter) { return !filter.length || plan.classes === 'All' || plan.classes.split(',').some(function (c) { return filter.indexOf(c) >= 0; }); }
 
 /* the printed A4 sheet, laid out like the planner template */
 function mpSheetHtml(pl) {
@@ -3786,29 +3788,41 @@ function mpSheetHtml(pl) {
   }).join('');
   var nrows = function (arr, n, fmt) { var o = ''; for (var i = 0; i < n; i++) o += fmt(arr[i] || '', i); return o; };
   return '<div class="mp"><div class="mhd">' + (typeof LOGO !== 'undefined' ? '<img src="' + LOGO + '" alt="" height="46" style="height:46px;width:auto">' : '') + '<div><div class="mtt">MONTHLY SCHOOL PLANNER</div><div class="msub">Elevator School · Kishangarh</div></div></div>' +
-    '<div class="mbar"><span>MONTH: <b>' + esc(monthTitle(pl.month)) + '</b></span><span>GRADE / CLASS: <b>' + esc(mpClsName(pl.cls)) + '</b></span><span>TEACHER: <b style="min-width:120px">' + esc(pl.teacher || '') + '</b></span></div>' +
+    '<div class="mbar"><span>MONTH: <b>' + esc(monthTitle(pl.month)) + '</b></span><span>GRADE / CLASS: <b' + (mpClsName(pl.classes).length > 26 ? ' style="font-size:10px;max-width:250px"' : ' style="max-width:250px"') + '>' + esc(mpClsName(pl.classes)) + '</b></span><span>TEACHER: <b style="min-width:120px">' + esc(pl.teacher || '') + '</b></span></div>' +
     '<table class="mg"><thead><tr>' + ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT / SUN'].map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="m2"><div class="mbx"><h4>IMPORTANT DATES &amp; EVENTS</h4>' + nrows(D.dates || [], 5, function (t) { return '<div class="mrow">' + esc(t) + '</div>'; }) + '</div>' +
     '<div class="mbx mnt"><h4>NOTES &amp; OBSERVATIONS</h4><div class="mnb">' + esc(D.notes || '') + '</div></div></div></div>';
 }
 
 /* screen */
+function mpTicks(attr, sel, withAll) {
+  return '<div class="plcls">' + (withAll ? '<label><input type="checkbox" id="mpAllC"' + (sel.length ? '' : ' checked') + '> All classes</label>' : '') +
+    CLASSES.map(function (c) { return '<label><input type="checkbox" data-' + attr + '="' + c + '"' + (sel.indexOf(c) >= 0 ? ' checked' : '') + '> ' + esc(c) + '</label>'; }).join('') + '</div>';
+}
 function mpHtml(ctx) {
   var st = ctx.st;
   if (st.edit) return mpEditHtml(ctx);
-  var sel = '<select id="mpCls" style="margin:0">' + ['All'].concat(CLASSES).map(function (c) { return '<option value="' + c + '"' + (c === st.cls ? ' selected' : '') + '>' + esc(mpClsName(c)) + (st.have[c] ? ' ✓' : '') + '</option>'; }).join('') + '</select>';
-  var h = '<div class="card" id="mpHost"><h2 style="margin:0 0 4px">🗓 Monthly planner</h2><p class="hint" style="margin:0 0 8px">' + (st.canEdit ? 'Prepare the month for each class. Staff see it when you publish it.' : 'The plan for the month, prepared by the office.') + '</p>' +
-    '<div class="mnav"><button class="btn ghost small" id="mpPrev" type="button">‹</button><b>' + esc(monthTitle(st.month)) + '</b><button class="btn ghost small" id="mpNext" type="button">›</button></div>' + sel + '</div>';
-  if (st.plan === undefined) return h + '<div class="card"><p class="hint" style="margin:0">Loading…</p></div>';
-  var pl = st.plan;
-  if (!pl) return h + '<div class="card"><p class="hint" style="margin:0 0 ' + (st.canEdit ? 10 : 0) + 'px">' + (st.canEdit ? 'No planner for ' + esc(mpClsName(st.cls)) + ' in ' + esc(monthTitle(st.month)) + ' yet.' : 'No planner has been published for ' + esc(mpClsName(st.cls)) + ' in ' + esc(monthTitle(st.month)) + ' yet.' + (st.cls !== 'All' ? ' Try “All classes”.' : '')) + '</p>' +
-    (st.canEdit ? '<button class="btn primary" id="mpEdit" type="button" style="margin:0">Prepare this month</button>' : '') + '</div>';
-  var bar = '<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="pltag' + (pl.published ? ' ok' : ' now') + '" style="margin:0">' + (pl.published ? 'Published' : 'Draft, staff cannot see it') + '</span>' +
+  var top = '<div class="card" id="mpHost"><h2 style="margin:0 0 4px">🗓 Monthly planner</h2><p class="hint" style="margin:0 0 8px">' + (st.canEdit ? 'Prepare the month for one class or several. Staff see it when you publish it.' : 'The plan for the month, prepared by the office.') + '</p>' +
+    '<div class="mnav"><button class="btn ghost small" id="mpPrev" type="button">‹</button><b>' + esc(monthTitle(st.month)) + '</b><button class="btn ghost small" id="mpNext" type="button">›</button></div></div>';
+  if (st.open) return top + mpOpenHtml(ctx);
+  var h = top + '<div class="card"><h3 class="plmon" style="margin-bottom:6px">Show planners for</h3>' + mpTicks('mpf', st.filter, false) + '<p class="hint" style="margin:6px 0 0">Tick one or more classes. Nothing ticked shows every planner of the month.</p></div>';
+  if (st.plans === undefined) return h + '<div class="card"><p class="hint" style="margin:0">Loading…</p></div>';
+  var list = st.plans.filter(function (p) { return mpMatches(p, st.filter); });
+  h += list.length ? list.map(function (p) {
+    return '<div class="card"><div class="pltitle">' + esc(mpClsName(p.classes)) + '</div><div class="plmeta"><span class="pltag' + (p.published ? ' ok' : ' now') + '" style="margin:0">' + (p.published ? 'Published' : 'Draft, staff cannot see it') + '</span>' + (p.teacher ? ' <span class="mut">Teacher: ' + esc(p.teacher) + '</span>' : '') + '</div>' +
+      '<div class="plmeta mut">Updated ' + esc(spWhen(p.at)) + (p.by ? ' · ' + esc(p.by) : '') + '</div><button class="btn ghost small" type="button" data-mpo="' + esc(p.classes) + '" style="margin:8px 0 0">Open</button></div>';
+  }).join('') : '<div class="card"><p class="hint" style="margin:0">' + (st.plans.length ? 'No planner matches these classes.' : (st.canEdit ? 'No planner for ' + esc(monthTitle(st.month)) + ' yet.' : 'No planner has been published for ' + esc(monthTitle(st.month)) + ' yet.')) + '</p></div>';
+  if (st.canEdit) h += '<div class="card"><button class="btn primary" id="mpNew" type="button" style="margin:0">+ New planner</button></div>';
+  return h;
+}
+function mpOpenHtml(ctx) {
+  var st = ctx.st, pl = st.open;
+  var bar = '<div class="card"><button class="btn ghost small" id="mpBack" type="button" style="margin:0 0 8px">‹ All planners</button><div class="pltitle">' + esc(mpClsName(pl.classes)) + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px"><span class="pltag' + (pl.published ? ' ok' : ' now') + '" style="margin:0">' + (pl.published ? 'Published' : 'Draft, staff cannot see it') + '</span>' +
     '<span class="hint" style="margin:0">Updated ' + esc(spWhen(pl.at)) + (pl.by ? ' · ' + esc(pl.by) : '') + '</span></div>' +
     '<div class="plbar" style="margin-top:8px"><button class="btn ' + (st.view === 'list' ? 'primary' : 'ghost') + ' small" id="mpVList" type="button" style="margin:0">List</button><button class="btn ' + (st.view === 'sheet' ? 'primary' : 'ghost') + ' small" id="mpVSheet" type="button" style="margin:0">Planner sheet</button></div>' +
     (st.canEdit ? '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost small" id="mpEdit" type="button" style="margin:0;flex:1">Edit</button><button class="btn primary small" id="mpPrint" type="button" style="margin:0;flex:1">🖨 Print (A4)</button></div>' : '') + '</div>';
-  if (st.view === 'sheet') return h + bar + '<div class="msbox" id="mpBox">' + mpSheetHtml(pl) + '</div>';
-  return h + bar + mpListHtml(pl);
+  return st.view === 'sheet' ? bar + '<div class="msbox" id="mpBox">' + mpSheetHtml(pl) + '</div>' : bar + mpListHtml(pl);
 }
 function mpListHtml(pl) {
   var D = pl.data, days = Object.keys(D.days || {}).sort(), dh = '', dates = (D.dates || []).filter(Boolean);
@@ -3821,14 +3835,15 @@ function mpListHtml(pl) {
   return out || '<div class="card"><p class="hint" style="margin:0">This planner is empty.</p></div>';
 }
 function mpEditHtml(ctx) {
-  var st = ctx.st, pl = st.plan, D = pl ? pl.data : { days: {}, dates: [], notes: '' };
+  var st = ctx.st, pl = st.form, D = pl ? pl.data : { days: {}, dates: [], notes: '' }, sel = !pl || pl.classes === 'All' ? [] : pl.classes.split(',');
   var inputs = function (id, arr, n, label) { var o = ''; for (var i = 0; i < n; i++) o += '<input data-' + id + '="' + i + '" maxlength="80" value="' + esc(arr[i] || '') + '" placeholder="' + label + (i + 1) + '" style="margin:0 0 6px">'; return o; };
   var weeks = mpWeeks(st.month), wd = weeks.map(function (w, wi) {
     return '<div class="mpwk"><b>Week ' + (wi + 1) + '</b>' + w.filter(Boolean).map(function (d) {
       return '<div class="mpday"><label for="mpd' + d + '">' + MP_DOW[mpDow(d)] + ' ' + (+d.slice(8)) + '</label><textarea id="mpd' + d + '" data-mpd="' + d + '" rows="3" maxlength="250" placeholder="Up to 6 short lines">' + esc((D.days[d] || []).join('\n')) + '</textarea></div>';
     }).join('') + '</div>';
   }).join('');
-  return '<div class="card"><h2 style="margin:0 0 4px">Prepare planner</h2><p class="hint" style="margin:0">' + esc(monthTitle(st.month)) + ' · ' + esc(mpClsName(st.cls)) + '</p>' +
+  return '<div class="card"><h2 style="margin:0 0 4px">Prepare planner</h2><p class="hint" style="margin:0">' + esc(monthTitle(st.month)) + '</p>' +
+    '<label>Classes (tick one or more)</label>' + mpTicks('mpc', sel, true) +
     '<label for="mpTeacher">Teacher (optional)</label><input id="mpTeacher" maxlength="60" value="' + esc(pl ? pl.teacher : '') + '">' +
     '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="mpPub" style="width:auto;margin:0"' + (pl && pl.published ? ' checked' : '') + '> Show to staff (publish)</label></div>' +
     '<div class="card"><h3 class="plmon">Days</h3><p class="hint" style="margin:0 0 8px">Keep each line short (about 25 letters). Each day box on the printed sheet holds up to 6 lines.</p>' +
@@ -3839,12 +3854,26 @@ function mpEditHtml(ctx) {
     (pl ? '<button class="btn ghost" id="mpDel" type="button" style="color:var(--bad)">Delete this planner</button>' : '') + '</div>';
 }
 function mpLoad(ctx) {
-  var st = ctx.st, my = ++st.seq, month = st.month, cls = st.cls; st.busy = true;
-  ctx.call('mplGet', { month: month, cls: cls }).then(function (r) {
+  var st = ctx.st, my = ++st.seq, month = st.month; st.busy = true;
+  ctx.call('mplList', { month: month }).then(function (r) {
     if (my !== st.seq) return; st.busy = false; if (!ctx.alive()) return;
-    if (!r.ok) { st.plan = null; var h = $('mpHost'); if (h) h.insertAdjacentHTML('beforeend', '<p class="msg bad">' + esc(mpErr(r)) + '</p>'); return; }
-    st.plan = r.plan; st.have = r.have; st.canEdit = !!r.edit; ctx.redraw();
+    if (!r.ok) { st.plans = []; var h = $('mpHost'); if (h) h.insertAdjacentHTML('beforeend', '<p class="msg bad">' + esc(mpErr(r)) + '</p>'); return; }
+    st.plans = r.plans; st.canEdit = !!r.edit; ctx.redraw();
   });
+}
+function mpOpen(ctx, classes, thenEdit) {
+  ctx.call('mplGet', { month: ctx.st.month, classes: classes }).then(function (r) {
+    if (!ctx.alive()) return;
+    if (!r.ok) { toast(mpErr(r)); ctx.st.plans = undefined; ctx.st.busy = false; ctx.redraw(); return; }
+    ctx.st.open = r.plan; ctx.st.canEdit = !!r.edit; ctx.st.view = 'list';
+    if (thenEdit) { ctx.st.form = r.plan; ctx.st.edit = true; }
+    ctx.redraw(); window.scrollTo(0, 0);
+  });
+}
+function mpPicked() {
+  if ($('mpAllC').checked) return ['All'];
+  var l = Array.prototype.filter.call(document.querySelectorAll('[data-mpc]'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-mpc'); });
+  return l.length ? l : ['All'];
 }
 function mpGather() {
   var days = {}, g = function (attr) { return Array.prototype.map.call(document.querySelectorAll('[data-' + attr + ']'), function (x) { return x.value.trim(); }); };
@@ -3854,40 +3883,52 @@ function mpGather() {
 function mpBind(ctx) {
   var st = ctx.st;
   if (st.edit) {
-    $('mpCancel').addEventListener('click', function () { st.edit = false; ctx.redraw(); });
+    var all = $('mpAllC'), each = document.querySelectorAll('[data-mpc]');
+    all.addEventListener('change', function () { if (all.checked) Array.prototype.forEach.call(each, function (x) { x.checked = false; }); });
+    Array.prototype.forEach.call(each, function (x) { x.addEventListener('change', function () { if (x.checked) all.checked = false; else if (!Array.prototype.some.call(each, function (y) { return y.checked; })) all.checked = true; }); });
+    var back = function () { st.edit = false; st.form = null; ctx.redraw(); };
+    $('mpCancel').addEventListener('click', back);
     $('mpFill').addEventListener('click', function () {
       $('mpFill').disabled = true; $('mpFillMsg').textContent = 'Looking…';
-      ctx.call('mplFill', { month: st.month, cls: st.cls }).then(function (r) {
+      ctx.call('mplFill', { month: st.month, classes: mpPicked() }).then(function (r) {
         $('mpFill').disabled = false;
         if (!r.ok) { $('mpFillMsg').textContent = mpErr(r); return; }
         var n = 0, skipped = 0;
         Object.keys(r.days).forEach(function (d) { var ta = document.querySelector('[data-mpd="' + d + '"]'); if (!ta) return; if (ta.value.trim()) { skipped++; return; } ta.value = r.days[d].join('\n'); n++; });
-        $('mpFillMsg').textContent = n ? 'Filled ' + n + ' day' + (n === 1 ? '' : 's') + '. Check and change anything you like.' + (skipped ? ' ' + skipped + ' day' + (skipped === 1 ? ' already had' : 's already had') + ' text and was left as it is.' : '') + (r.cut ? ' Some days had more than 6 items; only 6 fit.' : '') : (skipped ? 'Days with items already have text.' : 'Nothing found in the Activity plan or Events for this month.');
+        $('mpFillMsg').textContent = n ? 'Filled ' + n + ' day' + (n === 1 ? '' : 's') + '. Check and change anything you like.' + (skipped ? ' ' + skipped + ' day' + (skipped === 1 ? ' already had' : 's already had') + ' text and was left as it is.' : '') + (r.cut ? ' Some days had more than 6 items; only 6 fit.' : '') : (skipped ? 'Days with items already have text.' : 'Nothing found in the Activity plan or Events for this month and these classes.');
       });
     });
     $('mpSave').addEventListener('click', function () {
       $('mpSave').disabled = true; $('mpMsg').textContent = t('saving');
-      ctx.call('mplSave', { month: st.month, cls: st.cls, teacher: $('mpTeacher').value.trim(), published: $('mpPub').checked, data: mpGather() }).then(function (r) {
+      ctx.call('mplSave', { month: st.month, classes: mpPicked(), oldClasses: st.form ? st.form.classes : '', teacher: $('mpTeacher').value.trim(), published: $('mpPub').checked, data: mpGather() }).then(function (r) {
         if (!r.ok) { $('mpSave').disabled = false; $('mpMsg').textContent = mpErr(r); return; }
-        toast('Saved'); st.edit = false; st.plan = undefined; ctx.redraw();
+        toast('Saved'); st.edit = false; st.form = null; st.open = null; st.plans = undefined; st.busy = false; ctx.redraw();
       });
     });
     if ($('mpDel')) $('mpDel').addEventListener('click', function () {
-      if (!confirm('Delete this planner for ' + mpClsName(st.cls) + '?')) return;
-      ctx.call('mplDelete', { month: st.month, cls: st.cls }).then(function (r) { if (!r.ok) { $('mpMsg').textContent = mpErr(r); return; } toast('Deleted'); st.edit = false; st.plan = undefined; ctx.redraw(); });
+      if (!confirm('Delete the planner for ' + mpClsName(st.form.classes) + '?')) return;
+      ctx.call('mplDelete', { month: st.month, classes: st.form.classes }).then(function (r) { if (!r.ok) { $('mpMsg').textContent = mpErr(r); return; } toast('Deleted'); st.edit = false; st.form = null; st.open = null; st.plans = undefined; st.busy = false; ctx.redraw(); });
     });
     return;
   }
-  // the month and class controls work even while a month is still loading
-  var go = function (d) { st.month = mpShift(st.month, d); st.plan = undefined; st.busy = false; ctx.redraw(); };
+  // the month buttons and class ticks work even while a month is still loading
+  var go = function (d) { st.month = mpShift(st.month, d); st.plans = undefined; st.open = null; st.busy = false; ctx.redraw(); };
   $('mpPrev').addEventListener('click', function () { go(-1); }); $('mpNext').addEventListener('click', function () { go(1); });
-  $('mpCls').addEventListener('change', function () { st.cls = $('mpCls').value; st.plan = undefined; st.busy = false; ctx.redraw(); });
-  if (st.plan === undefined) { if (!st.busy) mpLoad(ctx); return; }
-  if ($('mpEdit')) $('mpEdit').addEventListener('click', function () { st.edit = true; ctx.redraw(); window.scrollTo(0, 0); });
-  if ($('mpVList')) $('mpVList').addEventListener('click', function () { st.view = 'list'; ctx.redraw(); });
-  if ($('mpVSheet')) $('mpVSheet').addEventListener('click', function () { st.view = 'sheet'; ctx.redraw(); });
-  if ($('mpPrint')) $('mpPrint').addEventListener('click', function () { msPrint(mpSheetHtml(st.plan)); });
-  if ($('mpBox')) msFit($('mpBox'));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mpf]'), function (x) {
+    x.addEventListener('change', function () { var c = x.getAttribute('data-mpf'); st.filter = st.filter.filter(function (y) { return y !== c; }); if (x.checked) st.filter.push(c); ctx.redraw(); });
+  });
+  if (st.open) {
+    $('mpBack').addEventListener('click', function () { st.open = null; ctx.redraw(); });
+    $('mpEdit') && $('mpEdit').addEventListener('click', function () { st.form = st.open; st.edit = true; ctx.redraw(); window.scrollTo(0, 0); });
+    $('mpVList').addEventListener('click', function () { st.view = 'list'; ctx.redraw(); });
+    $('mpVSheet').addEventListener('click', function () { st.view = 'sheet'; ctx.redraw(); });
+    if ($('mpPrint')) $('mpPrint').addEventListener('click', function () { msPrint(mpSheetHtml(st.open)); });
+    if ($('mpBox')) msFit($('mpBox'));
+    return;
+  }
+  if (st.plans === undefined) { if (!st.busy) mpLoad(ctx); return; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mpo]'), function (b) { b.addEventListener('click', function () { mpOpen(ctx, b.getAttribute('data-mpo'), false); }); });
+  if ($('mpNew')) $('mpNew').addEventListener('click', function () { st.form = null; st.edit = true; ctx.redraw(); window.scrollTo(0, 0); });
 }
 function mpCtxStaff() { var U = S.user; return { st: S.mp, call: function (a, x) { return api(a, Object.assign({ id: U.id, pin: U.pin }, x || {})); }, redraw: render, alive: function () { return S.screen === 'mplan' && S.user === U; } }; }
 function renderMplan() {
