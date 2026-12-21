@@ -75,11 +75,11 @@ table.rc{border-collapse:collapse;width:100%;font-size:.78rem}table.rc th,table.
 .mp .mbar{border:1.5px solid #7d99b3;border-radius:12px;background:#fff;padding:6px 14px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}.mp .mbar b{font-weight:400;border-bottom:1px solid #2f4d6b;display:inline-block;min-width:80px;padding:0 4px;max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:bottom}
 .mp table.mg{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid #7d99b3;border-radius:12px;overflow:hidden;background:#fff;table-layout:fixed}.mp .mg th{background:#cfe5f3;font-size:12px;padding:5px 2px;border-right:1px solid #7d99b3;height:24px}.mp .mg th:last-child,.mp .mg td:last-child{border-right:0}
 .mp .mg td{border-top:1px solid #7d99b3;border-right:1px solid #7d99b3;vertical-align:top;padding:3px 4px;overflow:hidden}.mp .mg td.mx{background:#f3f7fa}
-.mp .mdn{display:flex;align-items:center;gap:4px}.mp .mdc{flex:0 0 17px;width:17px;height:17px;border:1px dashed #6f8aa3;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}.mp .mds{font-size:8px;color:#5d7690;white-space:nowrap}
-.mp .mdl{border-bottom:1px solid #b9c9d6;height:14px;font-size:8.5px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp .mcl{overflow:hidden}.mp .mdn{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:1px}.mp .mdc{flex:0 0 17px;width:17px;height:17px;border:1px dashed #6f8aa3;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}.mp .mds{font-size:8px;color:#5d7690;white-space:nowrap}
+.mp .mdl{border-bottom:1px solid #b9c9d6;min-height:16px;font-size:9.5px;line-height:16px;overflow:hidden;overflow-wrap:anywhere}
 .mp .m2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mp .mbx{border:1.5px solid #7d99b3;border-radius:12px;background:#fff;padding:7px 12px;overflow:hidden}.mp .mbx h4{margin:0 0 3px;font-size:12px;font-weight:800;letter-spacing:.3px}.mp .mwk{padding:0}.mp .mwk .mh{background:#cfe5f3;margin:0;padding:7px 12px;border-bottom:1px solid #7d99b3}.mp .mwk .mrow{padding:0 12px;border-bottom:1px solid #7d99b3;line-height:20px;min-height:21px}.mp .mwk .mrow:last-child{border-bottom:0}
 .mp .mrow{border-bottom:1px solid #b9c9d6;font-size:11px;min-height:19px;line-height:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mp .mck{display:inline-block;width:10px;height:10px;border:1px solid #6f8aa3;border-radius:2px;margin-right:6px}
-.mp .mnt{flex:1;min-height:70px}.mp .mnb{font-size:11px;line-height:19px;white-space:pre-wrap;overflow:hidden;background:repeating-linear-gradient(transparent 0,transparent 18px,#b9c9d6 18px,#b9c9d6 19px);min-height:60px}
+.mp .mnt{min-height:70px}.mp .mnb{font-size:11px;line-height:19px;white-space:pre-wrap;overflow:hidden;background:repeating-linear-gradient(transparent 0,transparent 18px,#b9c9d6 18px,#b9c9d6 19px);height:95px}
 .mpwk{margin-bottom:8px}.mpday{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:start;margin:4px 0}.mpday label{margin:6px 0 0;font-size:.9rem}.mpday textarea{margin:0;font-size:.9rem}
 @media print{#print .mp{page-break-after:always;margin:0}#print .mp:last-child{page-break-after:avoid}}
 .msbox .mp{transform-origin:0 0}
@@ -3771,27 +3771,25 @@ function mpClsName(c) { return c === 'All' ? 'All classes' : c; }
 
 /* the printed A4 sheet, laid out like the planner template */
 function mpSheetHtml(pl) {
-  var D = pl.data, weeks = mpWeeks(pl.month), rowH = Math.floor((540 - 24) / weeks.length), days = D.days || {};
-  var line = function (t, cls) { return '<div class="mdl' + (cls ? ' ' + cls : '') + '">' + esc(t || '') + '</div>'; };
+  var D = pl.data, weeks = mpWeeks(pl.month), rowH = Math.floor((830 - 24) / weeks.length), days = D.days || {};
+  var line = function (t) { return '<div class="mdl">' + esc(t || '') + '</div>'; };
   var cell = function (d, sun) {
     if (!d) return '<td class="mx"></td>';
-    var L = (days[d] || []).slice(), sd = sun && days[sun] ? days[sun] : [];
+    var L = (days[d] || []).slice(), sd = sun && days[sun] ? days[sun] : [], out = '';
     sd.forEach(function (t) { L.push('Sun: ' + t); });
-    return '<td><div class="mdn"><span class="mdc">' + (+d.slice(8)) + '</span><div class="mdl" style="flex:1">' + esc(L[0] || '') + '</div>' + (sun ? '<span class="mds">Sun ' + (+sun.slice(8)) + '</span>' : '') + '</div>' + line(L[1]) + line(L[2]) + '</td>';
+    L = L.slice(0, 6);
+    for (var i = 0; i < Math.max(5, L.length); i++) out += line(L[i]);
+    return '<td><div class="mcl" style="height:' + (rowH - 8) + 'px"><div class="mdn"><span class="mdc">' + (+d.slice(8)) + '</span>' + (sun ? '<span class="mds">Sun ' + (+sun.slice(8)) + '</span>' : '') + '</div>' + out + '</div></td>';
   };
   var rows = weeks.map(function (w) {
     return '<tr style="height:' + rowH + 'px">' + [0, 1, 2, 3, 4].map(function (i) { return cell(w[i], null); }).join('') + (w[5] || w[6] ? cell(w[5] || w[6], w[5] && w[6] ? w[6] : null) : '<td class="mx"></td>') + '</tr>';
   }).join('');
   var nrows = function (arr, n, fmt) { var o = ''; for (var i = 0; i < n; i++) o += fmt(arr[i] || '', i); return o; };
-  var wk = D.weeks || [], showW5 = !!wk[4];
   return '<div class="mp"><div class="mhd">' + (typeof LOGO !== 'undefined' ? '<img src="' + LOGO + '" alt="" height="46" style="height:46px;width:auto">' : '') + '<div><div class="mtt">MONTHLY SCHOOL PLANNER</div><div class="msub">Elevator School · Kishangarh</div></div></div>' +
     '<div class="mbar"><span>MONTH: <b>' + esc(monthTitle(pl.month)) + '</b></span><span>GRADE / CLASS: <b>' + esc(mpClsName(pl.cls)) + '</b></span><span>TEACHER: <b style="min-width:120px">' + esc(pl.teacher || '') + '</b></span></div>' +
     '<table class="mg"><thead><tr>' + ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT / SUN'].map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<div class="m2"><div class="mbx"><h4>MONTHLY GOALS &amp; PRIORITIES</h4>' + nrows(D.goals || [], 5, function (t, i) { return '<div class="mrow">' + (i + 1) + '. ' + esc(t) + '</div>'; }) + '</div>' +
-    '<div class="mbx mwk"><h4 class="mh">WEEKLY FOCUS &amp; THEMES</h4>' + nrows(wk, showW5 ? 5 : 4, function (t, i) { return '<div class="mrow">Week ' + (i + 1) + ': ' + esc(t) + '</div>'; }) + '</div></div>' +
     '<div class="m2"><div class="mbx"><h4>IMPORTANT DATES &amp; EVENTS</h4>' + nrows(D.dates || [], 5, function (t) { return '<div class="mrow">' + esc(t) + '</div>'; }) + '</div>' +
-    '<div class="mbx"><h4>TO-DO / REMINDERS</h4>' + nrows(D.todo || [], 5, function (t) { return '<div class="mrow"><span class="mck"></span>' + esc(t) + '</div>'; }) + '</div></div>' +
-    '<div class="mbx mnt"><h4>NOTES &amp; OBSERVATIONS</h4><div class="mnb">' + esc(D.notes || '') + '</div></div></div>';
+    '<div class="mbx mnt"><h4>NOTES &amp; OBSERVATIONS</h4><div class="mnb">' + esc(D.notes || '') + '</div></div></div></div>';
 }
 
 /* screen */
@@ -3813,36 +3811,29 @@ function mpHtml(ctx) {
   return h + bar + mpListHtml(pl);
 }
 function mpListHtml(pl) {
-  var D = pl.data, sec = function (title, items, numbered) {
-    var l = items.filter(Boolean); if (!l.length) return '';
-    return '<div class="card"><h3 class="plmon">' + title + '</h3>' + l.map(function (t, i) { return '<div class="plnote" style="margin:3px 0">' + (numbered ? (i + 1) + '. ' : '• ') + esc(t) + '</div>'; }).join('') + '</div>';
-  };
-  var days = Object.keys(D.days || {}).sort(), dh = '';
+  var D = pl.data, days = Object.keys(D.days || {}).sort(), dh = '', dates = (D.dates || []).filter(Boolean);
   if (days.length) dh = '<div class="card"><h3 class="plmon">Day by day</h3>' + days.map(function (d) {
     return '<div class="plrow" style="display:block;padding:7px 0"><div class="plwhen">' + MP_DOW[mpDow(d)] + ', ' + (+d.slice(8)) + ' ' + PL_MON[+d.slice(5, 7) - 1] + '</div>' + D.days[d].map(function (t) { return '<div class="pltitle" style="font-weight:600">' + esc(t) + '</div>'; }).join('') + '</div>';
   }).join('') + '</div>';
-  var wk = (D.weeks || []).map(function (t, i) { return t ? 'Week ' + (i + 1) + ': ' + t : ''; });
-  var out = (pl.teacher ? '<div class="card"><p style="margin:0"><b>Teacher:</b> ' + esc(pl.teacher) + '</p></div>' : '') + sec('Monthly goals & priorities', D.goals || [], true) + sec('Weekly focus & themes', wk, false) + dh + sec('Important dates & events', D.dates || [], false) + sec('To-do / reminders', D.todo || [], false) +
+  var out = (pl.teacher ? '<div class="card"><p style="margin:0"><b>Teacher:</b> ' + esc(pl.teacher) + '</p></div>' : '') + dh +
+    (dates.length ? '<div class="card"><h3 class="plmon">Important dates & events</h3>' + dates.map(function (t) { return '<div class="plnote" style="margin:3px 0">• ' + esc(t) + '</div>'; }).join('') + '</div>' : '') +
     (D.notes ? '<div class="card"><h3 class="plmon">Notes & observations</h3><div class="plnote" style="white-space:pre-wrap">' + esc(D.notes) + '</div></div>' : '');
   return out || '<div class="card"><p class="hint" style="margin:0">This planner is empty.</p></div>';
 }
 function mpEditHtml(ctx) {
-  var st = ctx.st, pl = st.plan, D = pl ? pl.data : { days: {}, goals: [], weeks: [], dates: [], todo: [], notes: '' };
+  var st = ctx.st, pl = st.plan, D = pl ? pl.data : { days: {}, dates: [], notes: '' };
   var inputs = function (id, arr, n, label) { var o = ''; for (var i = 0; i < n; i++) o += '<input data-' + id + '="' + i + '" maxlength="80" value="' + esc(arr[i] || '') + '" placeholder="' + label + (i + 1) + '" style="margin:0 0 6px">'; return o; };
   var weeks = mpWeeks(st.month), wd = weeks.map(function (w, wi) {
     return '<div class="mpwk"><b>Week ' + (wi + 1) + '</b>' + w.filter(Boolean).map(function (d) {
-      return '<div class="mpday"><label for="mpd' + d + '">' + MP_DOW[mpDow(d)] + ' ' + (+d.slice(8)) + '</label><textarea id="mpd' + d + '" data-mpd="' + d + '" rows="2" maxlength="130" placeholder="Up to 3 short lines">' + esc((D.days[d] || []).join('\n')) + '</textarea></div>';
+      return '<div class="mpday"><label for="mpd' + d + '">' + MP_DOW[mpDow(d)] + ' ' + (+d.slice(8)) + '</label><textarea id="mpd' + d + '" data-mpd="' + d + '" rows="3" maxlength="250" placeholder="Up to 6 short lines">' + esc((D.days[d] || []).join('\n')) + '</textarea></div>';
     }).join('') + '</div>';
   }).join('');
   return '<div class="card"><h2 style="margin:0 0 4px">Prepare planner</h2><p class="hint" style="margin:0">' + esc(monthTitle(st.month)) + ' · ' + esc(mpClsName(st.cls)) + '</p>' +
     '<label for="mpTeacher">Teacher (optional)</label><input id="mpTeacher" maxlength="60" value="' + esc(pl ? pl.teacher : '') + '">' +
     '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="mpPub" style="width:auto;margin:0"' + (pl && pl.published ? ' checked' : '') + '> Show to staff (publish)</label></div>' +
-    '<div class="card"><h3 class="plmon">Days</h3><p class="hint" style="margin:0 0 8px">Short lines only (about 30 letters). Each day shows up to 3 lines on the printed sheet.</p>' +
+    '<div class="card"><h3 class="plmon">Days</h3><p class="hint" style="margin:0 0 8px">Keep each line short (about 25 letters). Each day box on the printed sheet holds up to 6 lines.</p>' +
     '<button class="btn ghost" id="mpFill" type="button" style="margin:0 0 10px">Fill from Activity plan and Events</button><div id="mpFillMsg" class="hint" style="margin:0 0 8px"></div>' + wd + '</div>' +
-    '<div class="card"><h3 class="plmon">Monthly goals &amp; priorities</h3>' + inputs('mpg', D.goals || [], 5, 'Goal ') + '</div>' +
-    '<div class="card"><h3 class="plmon">Weekly focus &amp; themes</h3>' + inputs('mpw', D.weeks || [], 5, 'Week ') + '</div>' +
     '<div class="card"><h3 class="plmon">Important dates &amp; events</h3>' + inputs('mpt', D.dates || [], 5, 'Line ') + '</div>' +
-    '<div class="card"><h3 class="plmon">To-do / reminders</h3>' + inputs('mpo', D.todo || [], 5, 'To-do ') + '</div>' +
     '<div class="card"><h3 class="plmon">Notes &amp; observations</h3><textarea id="mpNotes" rows="4" maxlength="400">' + esc(D.notes || '') + '</textarea>' +
     '<p class="msg bad" id="mpMsg"></p><button class="btn primary" id="mpSave" type="button">Save planner</button><button class="btn ghost" id="mpCancel" type="button">Cancel</button>' +
     (pl ? '<button class="btn ghost" id="mpDel" type="button" style="color:var(--bad)">Delete this planner</button>' : '') + '</div>';
@@ -3857,8 +3848,8 @@ function mpLoad(ctx) {
 }
 function mpGather() {
   var days = {}, g = function (attr) { return Array.prototype.map.call(document.querySelectorAll('[data-' + attr + ']'), function (x) { return x.value.trim(); }); };
-  Array.prototype.forEach.call(document.querySelectorAll('[data-mpd]'), function (x) { var l = x.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3); if (l.length) days[x.getAttribute('data-mpd')] = l; });
-  return { days: days, goals: g('mpg'), weeks: g('mpw'), dates: g('mpt'), todo: g('mpo'), notes: $('mpNotes').value.trim() };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mpd]'), function (x) { var l = x.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6); if (l.length) days[x.getAttribute('data-mpd')] = l; });
+  return { days: days, dates: g('mpt'), notes: $('mpNotes').value.trim() };
 }
 function mpBind(ctx) {
   var st = ctx.st;
@@ -3871,7 +3862,7 @@ function mpBind(ctx) {
         if (!r.ok) { $('mpFillMsg').textContent = mpErr(r); return; }
         var n = 0, skipped = 0;
         Object.keys(r.days).forEach(function (d) { var ta = document.querySelector('[data-mpd="' + d + '"]'); if (!ta) return; if (ta.value.trim()) { skipped++; return; } ta.value = r.days[d].join('\n'); n++; });
-        $('mpFillMsg').textContent = n ? 'Filled ' + n + ' day' + (n === 1 ? '' : 's') + '. Check and change anything you like.' + (skipped ? ' ' + skipped + ' day' + (skipped === 1 ? ' already had' : 's already had') + ' text and was left as it is.' : '') + (r.cut ? ' Some days had more than 3 items; only 3 fit.' : '') : (skipped ? 'Days with items already have text.' : 'Nothing found in the Activity plan or Events for this month.');
+        $('mpFillMsg').textContent = n ? 'Filled ' + n + ' day' + (n === 1 ? '' : 's') + '. Check and change anything you like.' + (skipped ? ' ' + skipped + ' day' + (skipped === 1 ? ' already had' : 's already had') + ' text and was left as it is.' : '') + (r.cut ? ' Some days had more than 6 items; only 6 fit.' : '') : (skipped ? 'Days with items already have text.' : 'Nothing found in the Activity plan or Events for this month.');
       });
     });
     $('mpSave').addEventListener('click', function () {
