@@ -65,8 +65,35 @@ table.rc{border-collapse:collapse;width:100%;font-size:.78rem}table.rc th,table.
 .ms .mgs .t{font-size:10px;margin-bottom:8px}.ms .mgs .g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);row-gap:5px}
 .ms.dense .msub td{padding:2px 4px}.ms.dense .msk td{padding:1px 4px}.ms.dense .mnotes{height:50px}.ms.dense .mac{margin:14px 0 10px}
 .msbox{width:100%;overflow:hidden;border:1px solid var(--line);background:#fff;border-radius:8px;margin:8px 0}.msbox .ms{transform-origin:0 0}
-.msgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.msgrid .full{grid-column:1/-1}
+.msgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.msgrid .full{grid-column:1/-1}.msgrid>*{min-width:0}.msgrid input,.msgrid select{min-width:0;max-width:100%;box-sizing:border-box}
 @media print{#print .ms{page-break-after:always;margin:0}#print .ms:last-child{page-break-after:avoid}}
+.sctabs{display:flex;gap:6px}.sctab{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font:inherit;font-weight:700;font-size:.82rem;color:var(--navy);cursor:pointer}.sctab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scchk{display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:600}.scchk input{width:auto;margin:0;flex:none}.scchk small{display:block;font-weight:400;color:var(--muted)}
+.scidrow{display:grid;grid-template-columns:1fr 96px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.scidrow input,.scidrow select{margin:0;padding:8px 6px;font-size:.9rem}
+.cpg{width:210mm;height:297mm;position:relative;box-sizing:border-box;background:#fff;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cfr{position:absolute;inset:11mm;border:1.1mm solid #1a1a1a;outline:1.1mm solid #9a9a9a;outline-offset:0;padding:14mm 11mm}
+.cwm{position:absolute;left:50%;top:52%;width:118mm;transform:translate(-50%,-50%);opacity:.09;mix-blend-mode:multiply}
+.chd{position:relative;display:flex;align-items:center;gap:6mm}.clg{width:32mm;flex:none;mix-blend-mode:multiply}.cnm{flex:1;min-width:0;text-align:center}
+.csn{font-family:'Cinzel','Times New Roman',serif;font-weight:800;font-size:23pt;line-height:1.15;color:#1f3a6e;white-space:nowrap}.cpl{font-family:Arial,'Liberation Sans',sans-serif;font-weight:700;font-size:18pt;color:#1f3d7a;margin-top:2mm}
+.cti{position:relative;text-align:center;font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:38pt;margin:15mm 0 10mm;color:#111}
+.cbd{position:relative;font-family:Arial,'Liberation Sans',sans-serif;font-style:italic;font-size:14pt;line-height:1.75;color:#111;text-align:left}.cbd p{margin:0 0 6mm}.cbd b{font-weight:700}
+.cft{position:absolute;left:15mm;right:15mm;bottom:38mm;display:flex;justify-content:space-between;font-family:Arial,'Liberation Sans',sans-serif;font-style:italic;font-size:13pt;color:#111}.csg{text-align:left;line-height:1.7}
+.idsheet{display:grid;grid-template-columns:repeat(3,54mm);grid-auto-rows:86mm;gap:8mm;justify-content:center;align-content:start;padding-top:11mm}
+.idc{position:relative;width:204px;height:325px;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #0D2B6D inset;font-family:'Montserrat',Arial,sans-serif;color:#0D2B6D}
+.idc *{box-sizing:border-box}.idbg{position:absolute;left:0;top:0;width:204px;height:325px}
+.idslot{position:absolute;left:78px;top:6px;width:48px;height:9px;border-radius:5px;background:#A6A6A6;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.idlg{position:absolute;left:10px;top:24px;width:46px;height:auto;mix-blend-mode:multiply}
+.idtt{position:absolute;left:60px;top:26px;width:100px}.idtt b{display:block;font-weight:800;font-size:16.5px;line-height:1.02;letter-spacing:.2px;color:#0D2B6D}
+.idtg{margin-top:3px;font-size:4.9px;font-weight:600;color:#FF8A00;white-space:nowrap;display:flex;align-items:center;gap:2px}.idtg u{display:block;width:6px;height:1px;background:#FF8A00;flex:none}
+.idbn{position:absolute;right:7px;top:0;width:34px;height:64px;background:#FFC107;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-bottom:6px}.idbn span{font-size:5.2px;font-weight:800;line-height:1.15}
+.idph{position:absolute;left:55px;top:84px;width:94px;height:100px;border-radius:9px;border:2.5px solid #fff;background:#8FCDF1;overflow:hidden;box-shadow:0 1px 4px rgba(13,43,109,.35)}.idph img,.idph svg{width:100%;height:100%;object-fit:cover;display:block}
+.idss{position:absolute;right:5px;top:122px;width:56px;height:56px;border-radius:50%;background:#0D2B6D;box-shadow:0 0 0 2px #00AEEF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}.idss small{font-size:4.6px;font-weight:700;line-height:1.2}.idss b{font-size:8.6px;font-weight:800;color:#FFC107;margin-top:2px}
+.idnm{position:absolute;left:20px;right:20px;top:184px;height:24px;background:#FFC107;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:0 14px;overflow:hidden}.idnm span{white-space:nowrap;font-weight:800;color:#0D2B6D;letter-spacing:.3px}
+.idst{position:absolute;left:62px;width:80px;top:209px;height:14px;background:#0D2B6D;color:#fff;font-size:7.4px;font-weight:700;letter-spacing:.6px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.idrows{position:absolute;left:12px;top:230px;width:140px}.idr{display:flex;align-items:center;gap:4px;height:13.4px;font-size:6.2px;white-space:nowrap}.idr svg{flex:none}.idr b{font-weight:600;width:64px;flex:none}.idr i{font-style:normal;flex:none}.idr span{font-weight:700;overflow:hidden;text-overflow:clip}
+.idqr{position:absolute;right:10px;top:233px;width:44px;text-align:center}.idqr svg{width:44px;height:44px;display:block;border:1px solid #0D2B6D;border-radius:3px}.idqr small{display:block;font-size:4.4px;font-weight:600;margin-top:2px}
+.idft{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;justify-content:space-between;padding:6px 9px 0;color:#fff;font-size:5.4px;font-weight:600}.idft span{display:flex;align-items:center;gap:3px;white-space:nowrap}
+@media print{#print .cpg{page-break-after:always;margin:0}#print .cpg:last-child{page-break-after:avoid}}
 .plbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plmon{margin:0 0 6px;font-size:1.05rem}.plrow{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.plrow.done{opacity:.62}.plrow.done .pltitle{text-decoration:line-through}.plth{flex:0 0 96px;display:block}.plth img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block;background:var(--sky)}.plmain{flex:1;min-width:0}.plwhen{font-size:.85rem;color:var(--muted);font-weight:600}.pltitle{font-weight:700;overflow-wrap:anywhere}.plmeta{font-size:.85rem;margin-top:2px}.pltag{display:inline-block;background:var(--sky);color:var(--navy);border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}.pltag.now{background:var(--warnbg);color:var(--warn)}.pltag.ok{background:var(--okbg);color:var(--ok);margin-left:4px}.plnote{font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}.plact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plcls{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:8px}.plcls label{display:flex;gap:6px;align-items:center;font-size:.95rem}.plcls input{width:auto;margin:0}
 .glgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gltile{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}.gltile img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--sky)}.glcap{display:block;font-size:.78rem;padding:4px 6px;line-height:1.25;max-height:2.6em;overflow:hidden}.glprev{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.glp{position:relative}.glp img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}.glp button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;padding:0;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
 .spframe{width:100%;height:60vh;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -200,7 +227,7 @@ a.btn{text-decoration:none;text-align:center}
 .camBtns .btn{margin-top:10px}
 #modal{position:fixed;inset:0;background:rgba(10,20,36,.7);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .box{background:#fff;border-radius:16px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto}
-#modal img{width:100%;border-radius:10px;display:block}
+#modal img{width:100%;border-radius:10px;display:block}#modal .cpg img,#modal .idc img{border-radius:0}#modal .cpg img.clg{width:32mm}#modal .cpg img.cwm{width:118mm}#modal .idc img.idlg{width:46px}#modal .idc .idph img{width:100%;border-radius:0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 
 /* Office (fee collection) */
@@ -323,7 +350,7 @@ var T = {
     exTitle:'Exam results', exHint:'Enter marks for FA1, FA2, FA3, SA1, SA2 and see class results and report cards.', openEx:'Open exam results', parResults:'Results', parResultsHint:'Report card from the school. It appears here after the school publishes it.', parViewRc:'View report card', parNoRc:'No results have been published yet.',
     editNumbers:'Edit numbers', mob1L:'Mobile number', mob2L:'Additional mobile number (optional)', numsSaved:'Numbers saved', badMobile:'Enter a 10 digit mobile number, or leave it blank.', needPrimary:'Enter the main mobile number first.', addNumL:'Additional', saveNums:'Save numbers',
     leaveTitle:'Leave', leaveHint:'Apply for leave and see whether it is approved.', openLeave:'Open leave', ntTitle:'Notice board', ntHint:'School notices for staff.', openNt:'Open notices',
-    parNotices:'Notices', parNoNotices:'No notices right now.', parFees:'Fees', parFeeDue:'Balance due', parFeeClear:'No balance due', parFeeCharges:'Fees charged', parFeePaid:'Payments received', parNoFees:'No fee details yet.', parReceipt:'Receipt', remarkL:'Teacher\'s remark',
+    fbTitle:'Message to the school', fbHint:'Write your feedback, suggestion or complaint. The school will reply here.', fbWrite:'✍ Write to the school', fbChild:'For which child', fbType:'Type', fbAbout:'About', fbMsg:'Your message', fbSend:'Send', fbSentOk:'Sent to the school', fbShort:'Please write a little more.', fbMany:'You have sent many messages today. Please try again tomorrow.', fbNone:'You have not sent any message yet.', fbStNew:'Sent', fbStProg:'Being looked at', fbStDone:'Resolved', fbReplyL:'Reply from the school', fbStaffNote:'What you write about a staff member goes only to the principal.', parNotices:'Notices', parNoNotices:'No notices right now.', parFees:'Fees', parFeeDue:'Balance due', parFeeClear:'No balance due', parFeeCharges:'Fees charged', parFeePaid:'Payments received', parNoFees:'No fee details yet.', parReceipt:'Receipt', remarkL:'Teacher\'s remark',
     bdTitle:'Birthdays', bdHint:'See which students have a birthday in any month.', openBd:'Open birthdays',
     snTitle:'Student notes', snHint:'Write notes about a student for parent-teacher meetings. All staff can read them; you can edit or delete only your own.', openSn:'Open student notes',
     snSearch:'Search student name', snChooseClass:'Choose class', snNoStu:'No students found.', snCount:'{n} notes', snNone:'No notes for this student yet.', snAdd:'Add a note', snCat:'Type', snNoteL:'Note',
@@ -392,7 +419,7 @@ var T = {
     exTitle:'परीक्षा परिणाम', exHint:'FA1, FA2, FA3, SA1, SA2 के अंक भरें और कक्षा का परिणाम व रिपोर्ट कार्ड देखें।', openEx:'परीक्षा परिणाम खोलें', parResults:'परिणाम', parResultsHint:'स्कूल की रिपोर्ट कार्ड। स्कूल द्वारा प्रकाशित करने के बाद यहाँ दिखेगी।', parViewRc:'रिपोर्ट कार्ड देखें', parNoRc:'अभी कोई परिणाम प्रकाशित नहीं हुआ है।',
     editNumbers:'नंबर बदलें', mob1L:'मोबाइल नंबर', mob2L:'अतिरिक्त मोबाइल नंबर (वैकल्पिक)', numsSaved:'नंबर सेव हुए', badMobile:'10 अंकों का मोबाइल नंबर लिखें, या खाली छोड़ें।', needPrimary:'पहले मुख्य मोबाइल नंबर लिखें।', addNumL:'अतिरिक्त', saveNums:'नंबर सेव करें',
     leaveTitle:'छुट्टी', leaveHint:'छुट्टी के लिए आवेदन करें और देखें कि मंज़ूर हुई या नहीं।', openLeave:'छुट्टी खोलें', ntTitle:'सूचना पट', ntHint:'स्टाफ के लिए स्कूल की सूचनाएँ।', openNt:'सूचनाएँ खोलें',
-    parNotices:'सूचनाएँ', parNoNotices:'अभी कोई सूचना नहीं है।', parFees:'फीस', parFeeDue:'बकाया राशि', parFeeClear:'कोई बकाया नहीं', parFeeCharges:'फीस लगी', parFeePaid:'प्राप्त भुगतान', parNoFees:'अभी फीस की जानकारी नहीं है।', parReceipt:'रसीद', remarkL:'शिक्षक की टिप्पणी',
+    fbTitle:'स्कूल को संदेश', fbHint:'अपनी प्रतिक्रिया, सुझाव या शिकायत लिखिए। स्कूल आपको यहीं जवाब देगा।', fbWrite:'✍ स्कूल को लिखें', fbChild:'किस बच्चे के लिए', fbType:'प्रकार', fbAbout:'किस बारे में', fbMsg:'आपका संदेश', fbSend:'भेजें', fbSentOk:'स्कूल को भेज दिया गया', fbShort:'कृपया थोड़ा और लिखिए।', fbMany:'आपने आज बहुत संदेश भेज दिए हैं। कृपया कल फिर कोशिश करें।', fbNone:'आपने अभी तक कोई संदेश नहीं भेजा है।', fbStNew:'भेजा गया', fbStProg:'देखा जा रहा है', fbStDone:'हल हो गया', fbReplyL:'स्कूल का जवाब', fbStaffNote:'स्टाफ सदस्य के बारे में जो आप लिखेंगे वह सिर्फ प्रधानाचार्य तक जाएगा।', parNotices:'सूचनाएँ', parNoNotices:'अभी कोई सूचना नहीं है।', parFees:'फीस', parFeeDue:'बकाया राशि', parFeeClear:'कोई बकाया नहीं', parFeeCharges:'फीस लगी', parFeePaid:'प्राप्त भुगतान', parNoFees:'अभी फीस की जानकारी नहीं है।', parReceipt:'रसीद', remarkL:'शिक्षक की टिप्पणी',
     bdTitle:'जन्मदिन', bdHint:'किसी भी महीने के विद्यार्थियों के जन्मदिन देखें।', openBd:'जन्मदिन खोलें',
     snTitle:'विद्यार्थी नोट्स', snHint:'पैरेंट-टीचर मीटिंग के लिए विद्यार्थी के बारे में नोट लिखें। सभी स्टाफ इन्हें पढ़ सकते हैं; आप केवल अपने नोट बदल या हटा सकते हैं।', openSn:'विद्यार्थी नोट्स खोलें',
     snSearch:'विद्यार्थी का नाम खोजें', snChooseClass:'कक्षा चुनें', snNoStu:'कोई विद्यार्थी नहीं मिला।', snCount:'{n} नोट', snNone:'इस विद्यार्थी के अभी कोई नोट नहीं हैं।', snAdd:'नोट जोड़ें', snCat:'प्रकार', snNoteL:'नोट',
@@ -525,6 +552,7 @@ function render() {
   else if (S.screen === 'plan') renderPlan();
   else if (S.screen === 'gallery') renderGallery();
   else if (S.screen === 'sop') renderSop();
+  else if (S.screen === 'epaper') renderEpaper();
   else if (S.screen === 'mplan') renderMplan();
   else if (S.screen === 'mySal') renderMySal();
   else if (S.screen === 'leave') renderLeave();
@@ -723,6 +751,8 @@ function renderHome() {
     '<button class="btn ghost" id="mplBtn" type="button">Open monthly planner</button></div>' +
     '<div class="card"><h2>📘 SOPs</h2><p class="hint" style="margin:0">Read the school&#39;s standard operating procedures.</p>' +
     '<button class="btn ghost" id="sopBtn" type="button">Open SOPs</button></div>' +
+    '<div class="card"><h2>📝 Exam papers</h2><p class="hint" style="margin:0">Upload your question paper as PDF or Word.</p>' +
+    '<button class="btn ghost" id="epBtn" type="button">Open exam papers</button></div>' +
     '<div class="card"><h2>📏 Height &amp; weight</h2><p class="hint" style="margin:0">Enter each student&#39;s height in inches and weight in KG. Shown on the marksheet.</p>' +
     '<button class="btn ghost" id="bodyBtn" type="button">Open height &amp; weight</button></div>' +
     '<div class="card"><h2>' + t('myPeriods') + '</h2><p class="hint" style="margin:0">' + t('myPeriodsHint') + '</p>' +
@@ -773,6 +803,7 @@ function renderHome() {
   $('phBtn').addEventListener('click', function () { S.ph = null; S.screen = 'photos'; render(); });
   $('mplBtn').addEventListener('click', function () { S.mp = null; S.screen = 'mplan'; render(); });
   $('sopBtn').addEventListener('click', function () { S.sp = null; S.screen = 'sop'; render(); });
+  $('epBtn').addEventListener('click', function () { S.ep = null; S.screen = 'epaper'; render(); });
   $('galBtn').addEventListener('click', function () { S.gl = null; S.screen = 'gallery'; render(); });
   $('planBtn').addEventListener('click', function () { S.pl = null; S.screen = 'plan'; render(); });
   if ($('todayActBtn')) $('todayActBtn').addEventListener('click', function () { S.pl = null; S.screen = 'plan'; render(); });
@@ -1834,6 +1865,7 @@ function renderParent() {
         return '<div class="pcard"><div class="psub">' + (n.pinned ? '📌 ' : '') + esc(n.title) + '</div><div class="hint">' + esc(shortDate(n.date)) + '</div>' + (n.text ? '<div style="white-space:pre-wrap;margin-top:4px">' + esc(n.text) + '</div>' : '') + '</div>';
       }).join('') : '<p class="hint">' + t('parNoNotices') + '</p>') + '</div>' + parentFeesHtml(d.fees) +
       '<div class="card"><h2 style="margin-top:0">' + t('parResults') + '</h2>' + (P.rc ? (P.rc.exams.length ? '<div id="rcBox">' + reportHtml(P.rc, true) + '</div><button class="btn ghost" id="rcPrint" type="button">🖨 Print / Save as PDF</button>' : '<p class="hint">' + t('parNoRc') + '</p>') : '<p class="hint">' + t('parResultsHint') + '</p><button class="btn primary" id="rcBtn" type="button">' + t('parViewRc') + '</button>') + '</div>' +
+      parentFbHtml(P) +
       '<div class="card"><h2 style="margin-top:0">' + t('hwTitle') + '</h2>' + (d.homework.length ? d.homework.map(function (h) {
         return '<div class="hwrow"><div class="evd">' + esc(shortDate(h.date)) + '</div><div><span class="hwt">' + esc(hwTypeLabel(h.type)) + '</span></div><div class="hwx">' + esc(h.text) + '</div></div>';
       }).join('') : '<p class="hint">' + t('noHw') + '</p>') + '</div>' +
@@ -1857,6 +1889,8 @@ function renderParent() {
     Array.prototype.forEach.call(app.querySelectorAll('[data-rcpt]'), function (b) { b.addEventListener('click', function () {
       var p = d.fees.payments.filter(function (x) { return x.id === b.getAttribute('data-rcpt'); })[0]; if (p) printSlip(receiptHtml(d.fees.school, d.child, p, d.fees.balance)); }); });
     var rp = $('rcPrint'); if (rp) rp.addEventListener('click', function () { printReport(); });
+    if ($('fbWrite')) $('fbWrite').addEventListener('click', function () { parentFbForm(P); });
+    if (P.fb === undefined) { P.fb = null; api('fbMine', { mobile: P.mobile, pin: P.pin }).then(function (r) { P.fb = r.ok ? r.items : []; if (S.screen === 'parent' && S.par === P) renderParent(); }); }
     var pv = $('mPrev'), nx = $('mNext');
     pv.addEventListener('click', function () { P.month = monthShift(P.month, -1); P.data = null; renderParent(); });
     nx.addEventListener('click', function () { if (P.month < thisMonth()) { P.month = monthShift(P.month, 1); P.data = null; renderParent(); } });
@@ -3751,6 +3785,678 @@ function renderSop() {
 }
 function spCtxAdmin() { var A = S.admin; A.sp = A.sp || spNew(); return { st: A.sp, call: function (a, x) { return api(a, Object.assign({ adminPin: A.pin }, x || {})); }, redraw: renderAdmin, alive: function () { return S.screen === 'admin' && S.admin === A && A.tab === 'sop'; } }; }
 function spCtxOffice() { var O = S.of; O.sp = O.sp || spNew(); return { st: O.sp, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'sop'; } }; }
+/* ---------- backup and recent changes (Admin) ---------- */
+var AUD_LBL = { certIssue: 'Issued a certificate', idInfoSave: 'Saved ID card details', certSettingsSave: 'Changed the ID card footer', adminUpdateStudent: 'Edited a student', adminAddStudents: 'Added students', adminSetSection: 'Set section for a class', adminSetSchool: 'Changed a student school', adminPromote: 'Promoted classes', adminUndoPromote: 'Undid a promotion', adminSaveStaff: 'Changed a staff member', adminSaveConfig: 'Changed school settings', adminResetParent: 'Reset a parent password', adminDeleteEvent: 'Deleted an event', docDelete: 'Deleted a student document', galleryDelete: 'Deleted a gallery photo', sopDelete: 'Deleted an SOP', sopSave: 'Saved an SOP', epDelete: 'Deleted an exam paper', mplDelete: 'Deleted a monthly planner', planDelete: 'Deleted an activity', hwDelete: 'Deleted homework', fbReply: 'Replied to a parent', fbDelete: 'Deleted parent feedback', adminBackupSet: 'Changed weekly backup', adminBackupNow: 'Backed up now', adminSendAlert: 'Sent an urgent alert', adminSaveMarquee: 'Changed the scrolling message' };
+function bkHtml() {
+  var A = S.admin, b = A.bk || (A.bk = { st: null, au: null, busy: false });
+  var h = '<div class="card"><h2 style="margin:0 0 4px">💾 Backup</h2><p class="hint" style="margin:0 0 8px">A full copy of all school data is saved in your Google Drive. If something is deleted by mistake, open the latest backup and copy the data back.</p>';
+  if (!b.st) h += '<p class="hint">Loading…</p>';
+  else if (b.st.err) h += '<p class="msg bad">Could not load. Check the internet and try again.</p><button class="btn ghost" id="bkRetry" type="button">Try again</button>';
+  else {
+    var st = b.st;
+    h += '<div class="chip ' + (st.enabled ? 'ok' : 'wait') + '">' + (st.enabled ? 'Weekly backup is ON (every Sunday night)' : st.trigErr ? 'Weekly backup: Google needs your permission first' : 'Weekly backup is OFF') + '</div>' +
+      '<p class="hint" style="margin:8px 0 0">' + (st.last ? 'Last backup: <b>' + esc(spWhen(st.last.at)) + ' ' + esc(String(st.last.at).slice(11)) + '</b>.' : 'No backup has been made yet.') + ' The newest ' + st.keep + ' are kept.</p>' +
+      (st.error ? '<p class="msg bad">The last automatic backup failed: ' + esc(st.error) + '</p>' : '') +
+      '<div class="row" style="margin-top:8px"><button class="btn primary" id="bkNow" type="button">Back up now</button><button class="btn ghost" id="bkSet" type="button">' + (st.enabled ? 'Turn off weekly backup' : 'Turn on weekly backup') + '</button></div>' +
+      '<p class="msg bad" id="bkMsg"></p>' +
+      (st.list.length ? '<h3 style="margin:12px 0 4px">Saved backups</h3>' + st.list.map(function (x) { return '<div class="plmeta">' + esc(spWhen(x.at)) + ' ' + esc(String(x.at).slice(11)) + ' · ' + esc(x.name) + '</div>'; }).join('') : '') +
+      (st.folderUrl ? '<p style="margin:10px 0 0"><a class="btn ghost small" href="' + esc(st.folderUrl) + '" target="_blank" rel="noopener noreferrer">Open the backup folder in Drive</a></p>' : '');
+  }
+  h += '</div><div class="card"><h2 style="margin:0 0 4px">🧾 Recent changes</h2><p class="hint" style="margin:0 0 8px">Who changed what (the last 60 important changes). PINs and file contents are never stored here.</p>';
+  if (!b.au) h += '<p class="hint">Loading…</p>';
+  else if (!b.au.length) h += '<p class="hint">Nothing yet.</p>';
+  else h += b.au.map(function (x) {
+    return '<div class="plrow" style="display:block"><div class="pltitle">' + esc(AUD_LBL[x.action] || x.action) + (x.result !== 'ok' ? ' <span class="pltag" style="color:var(--bad)">' + esc(x.result) + '</span>' : '') + '</div><div class="plmeta">' + esc(x.who) + (x.target ? ' · ' + esc(x.target) : '') + ' · ' + esc(spWhen(x.at)) + ' ' + esc(String(x.at).slice(11, 16)) + '</div></div>';
+  }).join('');
+  return h + '</div>';
+}
+function bkBind() {
+  var A = S.admin, b = A.bk;
+  var load = function () {
+    if (b.busy) return; b.busy = true; b.st = null; b.au = null;
+    Promise.all([api('adminBackupStatus', { adminPin: A.pin }), api('adminAuditList', { adminPin: A.pin })]).then(function (rs) {
+      b.busy = false; if (S.screen !== 'admin' || A.tab !== 'backup') return;
+      b.st = rs[0].ok ? rs[0] : { err: true }; b.au = rs[1].ok ? rs[1].items : []; renderAdmin();
+    });
+  };
+  if (!b.st && !b.au) { load(); return; }
+  if ($('bkRetry')) $('bkRetry').addEventListener('click', load);
+  var perm = 'Google needs your permission once. Open the Apps Script project, choose any function (for example doGet) and press Run, click Review permissions and Allow. Then try again here.';
+  var fail = function (r) { $('bkMsg').textContent = r.error === 'need_permission' ? perm : r.error === 'bad_login' ? 'Wrong admin PIN.' : 'Could not do that. Try again.'; };
+  if ($('bkNow')) $('bkNow').addEventListener('click', function () {
+    $('bkNow').disabled = true; $('bkMsg').textContent = 'Backing up… this can take a few seconds.';
+    api('adminBackupNow', { adminPin: A.pin }).then(function (r) { if (!r.ok) { $('bkNow').disabled = false; fail(r); return; } b.st = r; b.au = null; toast('Backup saved in Drive'); renderAdmin(); });
+  });
+  if ($('bkSet')) $('bkSet').addEventListener('click', function () {
+    $('bkSet').disabled = true;
+    api('adminBackupSet', { adminPin: A.pin, enable: !b.st.enabled }).then(function (r) { if (!r.ok) { $('bkSet').disabled = false; fail(r); return; } b.st = r; b.au = null; toast(r.enabled ? 'Weekly backup is on' : 'Weekly backup is off'); renderAdmin(); });
+  });
+}
+
+/* ---------- parent feedback and complaints (Admin and Office read and reply) ---------- */
+var FB_ST_HI = { 'New': 'New', 'In progress': 'In progress', 'Resolved': 'Resolved' };
+function fbNew() { return { items: null, role: 'office', types: [], statuses: [], f: 'All', busy: false }; }
+function fbErr(r) {
+  var e = r && r.error;
+  return e === 'not_found' ? 'This message is not available. Refresh.' : e === 'unauthorized' ? 'Only the Admin can do that.' : (e === 'bad_login' || e === 'locked') ? 'Wrong login.' : 'Could not save. Try again.';
+}
+function fbHtml(ctx) {
+  var st = ctx.st;
+  var h = '<div class="card" id="fbHost"><h2 style="margin:0 0 4px">💬 Parent feedback</h2><p class="hint" style="margin:0">What parents write from their login: feedback, suggestions and complaints.' + (st.role === 'admin' ? ' Messages about a staff member are shown to the Admin only.' : '') + '</p></div>';
+  if (!st.items) return h + '<div class="card"><p class="hint" style="margin:0">Loading…</p></div>';
+  var cnt = { All: st.items.length }; st.statuses.forEach(function (x) { cnt[x] = st.items.filter(function (y) { return y.status === x; }).length; });
+  h += '<div class="card"><div class="plbar" style="flex-wrap:wrap;gap:6px">' + ['All'].concat(st.statuses).map(function (x) {
+    return '<button class="btn ' + (st.f === x ? 'primary' : 'ghost') + ' small" type="button" data-fbf="' + esc(x) + '" style="margin:0">' + esc(x) + ' (' + cnt[x] + ')</button>';
+  }).join('') + '</div>';
+  var list = st.items.filter(function (x) { return st.f === 'All' || x.status === st.f; });
+  if (!list.length) return h + '<p class="hint" style="margin:10px 0 0">' + (st.items.length ? 'Nothing in this list.' : 'No parent has written yet.') + '</p></div>';
+  h += list.map(function (x) {
+    return '<div class="plrow" style="display:block"><div class="pltitle">' + esc(x.child) + ' <span class="pltag">' + esc(x.cls) + '</span> <span class="pltag">' + esc(x.type) + '</span> <span class="pltag">' + esc(x.about) + '</span></div>' +
+      '<div class="plmeta">' + esc(spWhen(x.at)) + ' ' + esc(String(x.at).slice(11)) + ' · <a href="tel:' + esc(x.mobile) + '">' + esc(x.mobile) + '</a></div>' +
+      '<div class="plnote" style="white-space:pre-wrap;color:var(--ink)">' + esc(x.message) + '</div>' +
+      (x.reply ? '<div class="plmeta mut">Last reply by ' + esc(x.repliedBy) + ' on ' + esc(spWhen(x.repliedAt)) + '</div>' : '') +
+      '<label for="fbR' + esc(x.id) + '" style="margin-top:8px">Reply to the parent</label><textarea id="fbR' + esc(x.id) + '" rows="2" maxlength="600" data-fbr="' + esc(x.id) + '">' + esc(x.reply) + '</textarea>' +
+      '<div class="row" style="align-items:center;gap:8px;margin-top:6px"><select data-fbs="' + esc(x.id) + '" style="margin:0;max-width:150px">' + st.statuses.map(function (o) { return '<option' + (o === x.status ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' +
+      '<button class="btn primary small" type="button" data-fbsave="' + esc(x.id) + '" style="margin:0">Save</button>' + (x.canDelete ? '<button class="btn ghost small" type="button" data-fbx="' + esc(x.id) + '" style="margin:0;color:var(--bad)">Delete</button>' : '') + '</div></div>';
+  }).join('') + '</div>';
+  return h;
+}
+function fbBind(ctx) {
+  var st = ctx.st;
+  if (!st.items) {
+    if (st.busy) return; st.busy = true;
+    ctx.call('fbList', {}).then(function (r) {
+      st.busy = false; if (!ctx.alive()) return;
+      if (!r.ok) { var h = $('fbHost'); if (h) h.insertAdjacentHTML('beforeend', '<p class="msg bad">' + esc(fbErr(r)) + '</p>'); return; }
+      st.items = r.items; st.role = r.role; st.types = r.types; st.statuses = r.statuses; ctx.redraw();
+    });
+    return;
+  }
+  var apply = function (r) { st.items = r.items; if (ctx.after) ctx.after(); ctx.redraw(); };
+  Array.prototype.forEach.call(app.querySelectorAll('[data-fbf]'), function (b) { b.addEventListener('click', function () { st.f = b.getAttribute('data-fbf'); ctx.redraw(); }); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-fbsave]'), function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-fbsave'), sel = app.querySelector('[data-fbs="' + id + '"]'), tx = app.querySelector('[data-fbr="' + id + '"]');
+      b.disabled = true;
+      ctx.call('fbReply', { fbId: id, status: sel.value, reply: tx.value.trim() }).then(function (r) { if (!r.ok) { b.disabled = false; toast(fbErr(r)); return; } toast('Saved'); apply(r); });
+    });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-fbx]'), function (b) {
+    b.addEventListener('click', function () {
+      if (!confirm('Delete this message from the parent? This cannot be undone.')) return;
+      ctx.call('fbDelete', { fbId: b.getAttribute('data-fbx') }).then(function (r) { if (!r.ok) { toast(fbErr(r)); return; } toast('Deleted'); apply(r); });
+    });
+  });
+}
+function fbCtxAdmin() { var A = S.admin; A.fb = A.fb || fbNew(); return { st: A.fb, call: function (a, x) { return api(a, Object.assign({ adminPin: A.pin }, x || {})); }, redraw: renderAdmin, after: function () { A.data.fbNew = A.fb.items.filter(function (y) { return y.status === 'New'; }).length; }, alive: function () { return S.screen === 'admin' && S.admin === A && A.tab === 'feedback'; } }; }
+function fbCtxOffice() { var O = S.of; O.fb = O.fb || fbNew(); return { st: O.fb, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'feedback'; } }; }
+
+/* ---------- parent: write to the school ---------- */
+var FB_LBL = {
+  Feedback: { en: 'Feedback', hi: 'प्रतिक्रिया' }, Complaint: { en: 'Complaint', hi: 'शिकायत' }, Suggestion: { en: 'Suggestion', hi: 'सुझाव' },
+  Teaching: { en: 'Teaching', hi: 'पढ़ाई' }, Fees: { en: 'Fees', hi: 'फीस' }, Safety: { en: 'Safety', hi: 'सुरक्षा' }, 'Staff member': { en: 'A staff member', hi: 'स्टाफ सदस्य' }, Other: { en: 'Other', hi: 'अन्य' }
+};
+function fbLbl(k) { return FB_LBL[k] ? FB_LBL[k][S.lang === 'hi' ? 'hi' : 'en'] : k; }
+function parentFbHtml(P) {
+  var h = '<div class="card"><h2 style="margin-top:0">💬 ' + t('fbTitle') + '</h2><p class="hint" style="margin-top:0">' + t('fbHint') + '</p><button class="btn primary" id="fbWrite" type="button">' + t('fbWrite') + '</button>';
+  if (P.fb === undefined || P.fb === null) return h + '</div>';
+  if (!P.fb.length) return h + '<p class="hint" style="margin:10px 0 0">' + t('fbNone') + '</p></div>';
+  return h + P.fb.map(function (x) {
+    var stl = x.status === 'Resolved' ? ['ok', t('fbStDone')] : x.status === 'In progress' ? ['late', t('fbStProg')] : ['none', t('fbStNew')];
+    return '<div class="pcard" style="margin-top:10px"><div class="psub">' + esc(fbLbl(x.type)) + ' · ' + esc(fbLbl(x.about)) + ' <span class="pill ' + (stl[0] === 'ok' ? 'in' : stl[0]) + '">' + stl[1] + '</span></div>' +
+      '<div class="hint">' + esc(x.child) + ' · ' + esc(shortDate(x.at.slice(0, 10))) + '</div><div style="white-space:pre-wrap;margin-top:4px">' + esc(x.message) + '</div>' +
+      (x.reply ? '<div style="margin-top:8px;padding:8px 10px;border-left:4px solid var(--brand,#1b2f5b);background:rgba(27,47,91,.07);border-radius:8px"><div class="hint" style="margin:0">' + t('fbReplyL') + '</div><div style="white-space:pre-wrap">' + esc(x.reply) + '</div></div>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function parentFbForm(P) {
+  var kids = P.kids, cur = P.kids[P.kid];
+  ofModal('<h2 style="margin-top:0">' + t('fbWrite') + '</h2>' +
+    (kids.length > 1 ? '<label for="fbCh">' + t('fbChild') + '</label><select id="fbCh">' + kids.map(function (k, i) { return '<option value="' + esc(k.id) + '"' + (i === P.kid ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select>' : '') +
+    '<label for="fbTy">' + t('fbType') + '</label><select id="fbTy">' + ['Feedback', 'Suggestion', 'Complaint'].map(function (k) { return '<option value="' + k + '">' + esc(fbLbl(k)) + '</option>'; }).join('') + '</select>' +
+    '<label for="fbAb">' + t('fbAbout') + '</label><select id="fbAb">' + ['Teaching', 'Fees', 'Safety', 'Staff member', 'Other'].map(function (k) { return '<option value="' + k + '">' + esc(fbLbl(k)) + '</option>'; }).join('') + '</select>' +
+    '<p class="hint" id="fbNote" style="margin:4px 0 0" hidden>' + t('fbStaffNote') + '</p>' +
+    '<label for="fbMsg">' + t('fbMsg') + '</label><textarea id="fbMsg" rows="5" maxlength="1000"></textarea>' +
+    '<p class="msg bad" id="fbMsgE"></p><button class="btn primary" id="fbSend" type="button">' + t('fbSend') + '</button>');
+  $('fbAb').addEventListener('change', function () { $('fbNote').hidden = $('fbAb').value !== 'Staff member'; });
+  $('fbSend').addEventListener('click', function () {
+    var m = $('fbMsg').value.trim();
+    if (m.length < 5) { $('fbMsgE').textContent = t('fbShort'); return; }
+    $('fbSend').disabled = true; $('fbMsgE').textContent = t('saving');
+    api('fbSubmit', { mobile: P.mobile, pin: P.pin, childId: $('fbCh') ? $('fbCh').value : cur.id, type: $('fbTy').value, about: $('fbAb').value, message: m }).then(function (r) {
+      if (!r.ok) { $('fbSend').disabled = false; $('fbMsgE').textContent = r.error === 'too_many' ? t('fbMany') : errText(r); return; }
+      P.fb = r.items; ofClose(); toast(t('fbSentOk')); if (S.screen === 'parent') renderParent();
+    });
+  });
+}
+
+/* ---------- exam papers ---------- */
+var EP_MIME = { 'application/pdf': 'PDF', 'application/msword': 'Word', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'Word' };
+function epNew() { return { items: null, role: 'staff', exams: [], classes: [], exam: 'All', cls: 'All', q: '', busy: false }; }
+function epErr(r) {
+  var e = r && r.error;
+  return e === 'bad_file' ? 'Choose a PDF or Word (.doc, .docx) file.' : e === 'too_big' ? 'That file is over 6 MB. Make it smaller and try again.' : e === 'bad_request' ? 'Write the subject.' : e === 'bad_class' ? 'Choose the class.' :
+    e === 'unauthorized' ? 'You can delete only the papers you uploaded.' : e === 'not_found' ? 'This paper was already removed. Refresh.' : (e === 'bad_login' || e === 'locked') ? 'Wrong login.' : 'Could not save. Try again.';
+}
+function epMime(f) {
+  var n = String(f.name || '').toLowerCase();
+  if (EP_MIME[f.type]) return f.type;
+  if (/\.pdf$/.test(n)) return 'application/pdf';
+  if (/\.docx$/.test(n)) return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  if (/\.doc$/.test(n)) return 'application/msword';
+  return '';
+}
+function epHtml(ctx) {
+  var st = ctx.st, canPrint = st.role !== 'staff';
+  var h = '<div class="card" id="epHost"><h2 style="margin:0 0 4px">📝 Exam papers</h2><p class="hint" style="margin:0 0 8px">' +
+    (canPrint ? 'Question papers uploaded by teachers and the office. You can open, download or print any of them.' : 'Upload your question paper as PDF or Word. Only you and the school office can see it.') + '</p>' +
+    (st.items ? '<div class="plbar"><select id="epEx" style="margin:0"><option value="All">All exams</option>' + st.exams.map(function (c) { return '<option' + (c === st.exam ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
+      '<select id="epCl" style="margin:0"><option value="All">All classes</option>' + st.classes.map(function (c) { return '<option' + (c === st.cls ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
+      '<input id="epQ" type="search" placeholder="Search subject" value="' + esc(st.q) + '" maxlength="60" style="margin:8px 0 0">' : '') +
+    '<button class="btn primary" id="epAdd" type="button" style="margin:10px 0 0">+ Upload paper</button></div>';
+  if (!st.items) return h + '<div class="card"><p class="hint" style="margin:0">Loading…</p></div>';
+  var q = st.q.toLowerCase(), list = st.items.filter(function (x) { return (st.exam === 'All' || x.exam === st.exam) && (st.cls === 'All' || x.cls === st.cls) && (!q || (x.subject + ' ' + x.note).toLowerCase().indexOf(q) >= 0); });
+  if (!list.length) return h + '<div class="card"><p class="hint" style="margin:0">' + (st.items.length ? 'No paper matches.' : 'No exam paper has been uploaded yet. Tap “Upload paper”.') + '</p></div>';
+  h += '<div class="card"><h3 class="plmon">' + list.length + ' paper' + (list.length === 1 ? '' : 's') + '</h3>' + list.map(function (x) {
+    return '<div class="plrow" style="display:block"><div class="pltitle">' + esc(x.subject) + ' <span class="pltag">' + esc(x.exam) + '</span> <span class="pltag">' + (x.ext === 'pdf' ? 'PDF' : 'Word') + '</span></div>' +
+      '<div class="plmeta">' + esc(x.cls) + ' · ' + esc(x.session) + '</div>' + (x.note ? '<div class="plnote">' + esc(x.note) + '</div>' : '') +
+      '<div class="plmeta mut">' + esc(spWhen(x.at)) + (canPrint && x.by ? ' · ' + esc(x.by) : '') + '</div>' +
+      '<div class="plact">' + (x.ext === 'pdf' ? '<button class="btn ghost small" type="button" data-epv="' + esc(x.id) + '" style="margin:0">👁 View</button>' : '') +
+      '<button class="btn ghost small" type="button" data-epd="' + esc(x.id) + '" style="margin:0">⬇ Download</button>' +
+      (canPrint && x.ext === 'pdf' ? '<button class="btn ghost small" type="button" data-epp="' + esc(x.id) + '" style="margin:0">🖨 Print</button>' : '') +
+      (x.canDelete ? '<button class="btn ghost small" type="button" data-epx="' + esc(x.id) + '" style="margin:0;color:var(--bad)">Delete</button>' : '') + '</div></div>';
+  }).join('') + '</div>';
+  return h;
+}
+var EP_URL = '';
+function epFetch(ctx, x) {
+  return ctx.call('epGet', { paperId: x.id }).then(function (r) {
+    if (!r.ok) return null;
+    if (EP_URL) { try { URL.revokeObjectURL(EP_URL); } catch (e) { /* ignore */ } }
+    EP_URL = URL.createObjectURL(spB64Blob(r.data, r.mime)); return { url: EP_URL, mime: r.mime, name: r.name };
+  });
+}
+function epDownload(f) { var a = document.createElement('a'); a.href = f.url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+function epForm(ctx) {
+  var st = ctx.st;
+  ofModal('<h2 style="margin-top:0">Upload exam paper</h2>' +
+    '<label for="epE">Exam</label><select id="epE">' + st.exams.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
+    '<label for="epC">Class</label><select id="epC"><option value="">Choose class</option>' + st.classes.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
+    '<label for="epS">Subject</label><input id="epS" maxlength="60" placeholder="e.g. English">' +
+    '<label for="epN">Note (optional)</label><textarea id="epN" rows="2" maxlength="200" placeholder="e.g. Unit 1 to 3, 40 marks"></textarea>' +
+    '<label for="epF">File (PDF or Word, up to 6 MB)</label><input id="epF" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">' +
+    '<p class="msg bad" id="epMsg"></p><button class="btn primary" id="epSave" type="button">Upload</button>');
+  $('epSave').addEventListener('click', function () {
+    var f = $('epF').files && $('epF').files[0], mime = f ? epMime(f) : '';
+    if (!$('epC').value) { $('epMsg').textContent = 'Choose the class.'; return; }
+    if (!$('epS').value.trim()) { $('epMsg').textContent = 'Write the subject.'; return; }
+    if (!f) { $('epMsg').textContent = 'Choose the file to upload.'; return; }
+    if (!mime) { $('epMsg').textContent = 'Choose a PDF or Word (.doc, .docx) file.'; return; }
+    if (f.size > 6 * 1024 * 1024) { $('epMsg').textContent = 'That file is over 6 MB. Make it smaller and try again.'; return; }
+    $('epSave').disabled = true; $('epMsg').textContent = 'Uploading…';
+    var rd = new FileReader();
+    rd.onerror = function () { $('epSave').disabled = false; $('epMsg').textContent = 'Could not read that file.'; };
+    rd.onload = function () {
+      ctx.call('epSave', { exam: $('epE').value, cls: $('epC').value, subject: $('epS').value.trim(), note: $('epN').value.trim(), mime: mime, data: String(rd.result).split(',')[1] }).then(function (r) {
+        if (!r.ok) { $('epSave').disabled = false; $('epMsg').textContent = epErr(r); return; }
+        st.items = r.items; ofClose(); toast('Uploaded'); if (ctx.alive()) ctx.redraw();
+      });
+    };
+    rd.readAsDataURL(f);
+  });
+}
+function epBind(ctx) {
+  var st = ctx.st;
+  if (!st.items) {
+    $('epAdd').disabled = true;
+    if (st.busy) return; st.busy = true;
+    ctx.call('epList', {}).then(function (r) {
+      st.busy = false; if (!ctx.alive()) return;
+      if (!r.ok) { var h = $('epHost'); if (h) h.insertAdjacentHTML('beforeend', '<p class="msg bad">' + esc(epErr(r)) + '</p>'); return; }
+      st.items = r.items; st.role = r.role; st.exams = r.exams; st.classes = r.classes; ctx.redraw();
+    });
+    return;
+  }
+  var by = function (id) { return st.items.filter(function (y) { return y.id === id; })[0]; };
+  $('epAdd').addEventListener('click', function () { epForm(ctx); });
+  $('epEx').addEventListener('change', function () { st.exam = $('epEx').value; ctx.redraw(); });
+  $('epCl').addEventListener('change', function () { st.cls = $('epCl').value; ctx.redraw(); });
+  $('epQ').addEventListener('change', function () { st.q = $('epQ').value.trim(); ctx.redraw(); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-epv]'), function (b) {
+    b.addEventListener('click', function () {
+      var x = by(b.getAttribute('data-epv')); if (!x) return;
+      ofModal('<h2 style="margin:0 0 4px;overflow-wrap:anywhere">' + esc(x.subject) + '</h2><p class="hint" style="margin:0 0 8px">' + esc(x.exam) + ' · ' + esc(x.cls) + ' · ' + esc(x.session) + '</p><div id="epBody"><p class="hint">Loading…</p></div><div id="epAct"></div>');
+      epFetch(ctx, x).then(function (f) {
+        if (!$('epBody')) return;
+        if (!f) { $('epBody').innerHTML = '<p class="msg bad">Could not open this paper. Try again.</p>'; return; }
+        $('epBody').innerHTML = '<iframe class="spframe" title="' + esc(x.subject) + '" src="' + f.url + '"></iframe>';
+        $('epAct').innerHTML = '<a class="btn ghost" href="' + f.url + '" target="_blank" rel="noopener noreferrer" style="margin-top:10px">Open in a new tab</a>' + (st.role !== 'staff' ? '<button class="btn primary" id="epPrint" type="button">🖨 Print</button>' : '');
+        if ($('epPrint')) $('epPrint').addEventListener('click', function () { spPrintFile(f); });
+      });
+    });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-epd]'), function (b) {
+    b.addEventListener('click', function () { var x = by(b.getAttribute('data-epd')); if (!x) return; toast('Getting the file…'); epFetch(ctx, x).then(function (f) { if (!f) { toast('Could not open this paper.'); return; } epDownload(f); }); });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-epp]'), function (b) {
+    b.addEventListener('click', function () { var x = by(b.getAttribute('data-epp')); if (!x) return; toast('Getting the file…'); epFetch(ctx, x).then(function (f) { if (!f) { toast('Could not open this paper.'); return; } spPrintFile(f); }); });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-epx]'), function (b) {
+    b.addEventListener('click', function () {
+      var x = by(b.getAttribute('data-epx')); if (!x) return;
+      if (!confirm('Delete the ' + x.exam + ' ' + x.subject + ' paper of ' + x.cls + '? The file is removed too.')) return;
+      ctx.call('epDelete', { paperId: x.id }).then(function (r) { if (!r.ok) { toast(epErr(r)); return; } st.items = r.items; toast('Deleted'); if (ctx.alive()) ctx.redraw(); });
+    });
+  });
+}
+function epCtxStaff() { var U = S.user; return { st: S.ep, call: function (a, x) { return api(a, Object.assign({ id: U.id, pin: U.pin }, x || {})); }, redraw: render, alive: function () { return S.screen === 'epaper' && S.user === U; } }; }
+function renderEpaper() {
+  S.ep = S.ep || epNew(); var ctx = epCtxStaff();
+  app.innerHTML = epHtml(ctx) + '<p class="foot"><button class="link" id="epHome" type="button">‹ Back</button></p>';
+  epBind(ctx);
+  $('epHome').addEventListener('click', function () { S.ep = null; S.screen = 'home'; render(); });
+}
+function epCtxAdmin() { var A = S.admin; A.ep = A.ep || epNew(); return { st: A.ep, call: function (a, x) { return api(a, Object.assign({ adminPin: A.pin }, x || {})); }, redraw: renderAdmin, alive: function () { return S.screen === 'admin' && S.admin === A && A.tab === 'epaper'; } }; }
+function epCtxOffice() { var O = S.of; O.ep = O.ep || epNew(); return { st: O.ep, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'epaper'; } }; }
+/* ---------- QR code (byte mode, error correction M, versions 1-10) ---------- */
+function qrMake(text, forceMask) {
+  var bytes = unescape(encodeURIComponent(String(text))).split('').map(function (c) { return c.charCodeAt(0); });
+  var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
+  function dataCw(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLK[v]; }
+  var v = 1;
+  for (; v <= 10; v++) if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= dataCw(v) * 8) break;
+  if (v > 10) return null;
+  var bits = [], i, j;
+  function put(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
+  put(4, 4); put(bytes.length, v <= 9 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
+  var cap = dataCw(v) * 8;
+  put(0, Math.min(4, cap - bits.length)); while (bits.length % 8) bits.push(0);
+  for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  var data = [];
+  for (i = 0; i < bits.length; i += 8) { var by = 0; for (j = 0; j < 8; j++) by = (by << 1) | bits[i + j]; data.push(by); }
+  function gfMul(x, y) { var z = 0; for (var k = 7; k >= 0; k--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> k) & 1) * x; } return z; }
+  function rsDiv(deg) { var r = [], k, m; for (k = 0; k < deg - 1; k++) r.push(0); r.push(1); var root = 1; for (k = 0; k < deg; k++) { for (m = 0; m < r.length; m++) { r[m] = gfMul(r[m], root); if (m + 1 < r.length) r[m] ^= r[m + 1]; } root = gfMul(root, 2); } return r; }
+  function rsRem(dat, div) { var r = div.map(function () { return 0; }); dat.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, k) { r[k] ^= gfMul(c, f); }); }); return r; }
+  var nb = BLK[v], raw = Math.floor(rawModules(v) / 8), nShort = nb - (raw % nb), shortLen = Math.floor(raw / nb) - ECC[v], div = rsDiv(ECC[v]), blocks = [], k0 = 0;
+  for (i = 0; i < nb; i++) {
+    var dat = data.slice(k0, k0 + shortLen + (i < nShort ? 0 : 1)); k0 += dat.length;
+    var ecc = rsRem(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(ecc));
+  }
+  var all = [];
+  for (i = 0; i < blocks[0].length; i++) for (j = 0; j < nb; j++) if (i !== shortLen || j >= nShort) all.push(blocks[j][i]);
+  var size = v * 4 + 17, mod = [], fn = [];
+  for (i = 0; i < size; i++) { mod.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+  function setFn(x, y, d) { mod[y][x] = d; fn[y][x] = true; }
+  for (i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+  function finder(cx, cy) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) setFn(x, y, d !== 2 && d !== 4); } }
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  var pos = [];
+  if (v > 1) { var na = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2; pos = [6]; for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p); }
+  for (i = 0; i < pos.length; i++) for (j = 0; j < pos.length; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === pos.length - 1) || (i === pos.length - 1 && j === 0)) continue;
+    for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) setFn(pos[i] + ax, pos[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+  }
+  function bit(x, n) { return ((x >>> n) & 1) !== 0; }
+  function drawFormat(mask) {
+    var d = mask, rem = d, k; for (k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    var b = ((d << 10) | rem) ^ 0x5412;
+    for (k = 0; k <= 5; k++) setFn(8, k, bit(b, k)); setFn(8, 7, bit(b, 6)); setFn(8, 8, bit(b, 7)); setFn(7, 8, bit(b, 8));
+    for (k = 9; k < 15; k++) setFn(14 - k, 8, bit(b, k));
+    for (k = 0; k < 8; k++) setFn(size - 1 - k, 8, bit(b, k));
+    for (k = 8; k < 15; k++) setFn(8, size - 15 + k, bit(b, k));
+    setFn(8, size - 8, true);
+  }
+  drawFormat(0);
+  if (v >= 7) { var vr = v; for (i = 0; i < 12; i++) vr = (vr << 1) ^ ((vr >>> 11) * 0x1F25); var vb = (v << 12) | vr; for (i = 0; i < 18; i++) { var a = size - 11 + (i % 3), bb = Math.floor(i / 3); setFn(a, bb, bit(vb, i)); setFn(bb, a, bit(vb, i)); } }
+  var n = 0, total = all.length * 8;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+      var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+      if (!fn[y][x] && n < total) { mod[y][x] = bit(all[n >>> 3], 7 - (n & 7)); n++; }
+    }
+  }
+  function applyMask(m) {
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var inv = m === 0 ? (x + y) % 2 === 0 : m === 1 ? y % 2 === 0 : m === 2 ? x % 3 === 0 : m === 3 ? (x + y) % 3 === 0 : m === 4 ? (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0 :
+        m === 5 ? (x * y) % 2 + (x * y) % 3 === 0 : m === 6 ? ((x * y) % 2 + (x * y) % 3) % 2 === 0 : ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+      if (!fn[y][x] && inv) mod[y][x] = !mod[y][x];
+    }
+  }
+  function penalty() {
+    var s = 0, y, x, run, c, dark = 0;
+    for (var pass = 0; pass < 2; pass++) for (y = 0; y < size; y++) {
+      run = 1; for (x = 1; x < size; x++) { var a = pass ? mod[x][y] : mod[y][x], b = pass ? mod[x - 1][y] : mod[y][x - 1]; if (a === b) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; }
+    }
+    for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) { c = mod[y][x]; if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) s += 3; }
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (mod[y][x]) dark++;
+    s += (Math.ceil(Math.abs(dark * 20 - size * size * 10) / (size * size)) - 1) * 10;
+    return s;
+  }
+  var best = 0, bestP = 1e9;
+  if (typeof forceMask === 'number') best = forceMask;
+  else for (var m = 0; m < 8; m++) { applyMask(m); drawFormat(m); var pe = penalty(); if (pe < bestP) { bestP = pe; best = m; } applyMask(m); }
+  applyMask(best); drawFormat(best);
+  return { size: size, version: v, mask: best, get: function (x, y) { return mod[y][x]; } };
+}
+function qrSvg(text, color) {
+  var q = qrMake(text); if (!q) return '';
+  var d = '', x, y;
+  for (y = 0; y < q.size; y++) for (x = 0; x < q.size; x++) if (q.get(x, y)) d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z';
+  var s = q.size + 4;
+  return '<svg viewBox="0 0 ' + s + ' ' + s + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="' + (color || '#000') + '"/></svg>';
+}
+/* ---------- TC, Bonafide certificate and ID card ---------- */
+var SC_CLS = ['PreNursery', 'Nursery', 'LKG', 'UKG', 'First', 'Second', 'Third', 'Fourth', 'Fifth'];
+var SC_ROMAN = { PreNursery: 'PN', Nursery: 'NUR', LKG: 'LKG', UKG: 'UKG', First: 'I', Second: 'II', Third: 'III', Fourth: 'IV', Fifth: 'V' };
+var SC_FONTS = false;
+function scFonts() {   // the certificate fonts are only fetched when this screen is opened
+  if (SC_FONTS) return; SC_FONTS = true;
+  var l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@600;700&family=Montserrat:wght@600;700;800&display=swap';
+  document.head.appendChild(l);
+}
+function scNew() { return { tab: 'tc', cls: '', q: '', left: false, list: null, more: false, busy: false, settings: null, issued: null, edit: {}, sel: {}, err: '' }; }
+function scErr(r) {
+  var e = r && r.error;
+  return e === 'short' ? 'Type at least 2 letters.' : e === 'bad_class' ? 'Choose a class.' : e === 'bad_gender' ? 'Choose He or She.' : e === 'bad_name' ? 'Write the student name.' :
+    e === 'not_found' ? 'This student was not found.' : e === 'bad_login' || e === 'not_admin' ? 'Please log in again.' : e === 'locked' ? 'Too many wrong PINs. Try again later.' : 'Could not do that. Try again.';
+}
+function scDmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function scIso(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : ''; }
+function scLongSession(s) { var m = /^(\d{4})-(\d{2})$/.exec(String(s || '')); return m ? m[1] + '-' + String(Number(m[1].slice(0, 2) + m[2])) : String(s || ''); }
+function scPro(g) { return g === 'F' ? { He: 'She', His: 'Her', his: 'her', son: 'daughter' } : { He: 'He', His: 'His', his: 'his', son: 'son' }; }
+
+/* --- the certificate page (A4 portrait) --- */
+function scCertHtml(type, f) {
+  var p = scPro(f.gender), b = function (x) { return '<b>' + esc(x) + '</b>'; }, school = f.school || 'Elevator Play School';
+  var who = b(f.name) + (f.father ? ' ' + p.son + ' of ' + b(f.father) : '') + (f.mother ? (f.father ? ' and ' : ' ') + 'Mother name is ' + b(f.mother) : '');
+  var dobSr = (f.sr ? p.His + ' SR. number in our records is ' + b(f.sr) + ' and date of birth' : p.His + ' date of birth') + ', according to the admission Register, is ' + esc(scDmy(f.dob)) + '.';
+  var body, title;
+  if (type === 'TC') {
+    title = 'Transfer Certificate';
+    var per = f.from && f.to ? ' from ' + b(scDmy(f.from)) + ' to ' + b(scDmy(f.to)) : f.to ? ' till ' + b(scDmy(f.to)) : '';
+    body = '<p>This is to certify that ' + who + ' has been a student of ' + b(school) + per + '. ' + p.He + (f.result === 'studying' ? ' was studying in ' : ' has passed ') + b(f.cls) + ' class in session ' + esc(f.session) + '. ' + dobSr + '</p>' +
+      '<p>During ' + p.his + ' tenure, the child has shown ' + esc(f.progress || 'satisfactory') + ' progress and has exhibited ' + esc(f.behaviour || 'good') + ' behaviour.</p>' +
+      '<p>We hereby grant ' + p.his + ' transfer certificate to pursue further studies in any school of ' + p.his + ' choice.</p>';
+  } else {
+    title = 'Bonafide Certificate';
+    body = '<p>This is to certify that ' + who + ' is a bonafide student of ' + b(school) + ', studying in ' + b(f.cls) + ' class during the session ' + b(f.session) + '.</p>' +
+      '<p>' + dobSr + '</p>' +
+      '<p>This certificate is issued at the request of the parent for ' + (f.purpose ? esc(f.purpose) : 'whatever purpose it may be required') + '.</p>';
+  }
+  return '<div class="cpg"><div class="cfr"><img class="cwm" src="' + LOGO + '" alt="">' +
+    '<div class="chd"><img class="clg" src="' + LOGO + '" alt=""><div class="cnm"><div class="csn" style="font-size:' + (school.length <= 20 ? 23 : 20) + 'pt">' + esc(school.toUpperCase()) + '</div><div class="cpl">Kishangarh</div></div></div>' +
+    '<div class="cti">' + title + '</div><div class="cbd">' + body + '</div>' +
+    '<div class="cft"><div class="cdt">Date: ' + esc(scDmy(f.date)) + '</div><div class="csg">Principal&#8217;s Signature:<br>' + esc(school.toUpperCase()) + '</div></div></div></div>';
+}
+
+/* --- the ID card (front side, 54 x 86 mm) --- */
+function scIco(n) {
+  var s = '<svg viewBox="0 0 12 12" width="12" height="12"><circle cx="6" cy="6" r="6" fill="#0D2B6D"/>';
+  if (n === 'user') s += '<circle cx="6" cy="4.4" r="1.7" fill="#fff"/><path d="M2.8 9.2c.3-1.6 1.6-2.4 3.2-2.4s2.9.8 3.2 2.4z" fill="#fff"/>';
+  else if (n === 'cal') s += '<rect x="2.8" y="3.4" width="6.4" height="5.6" rx=".8" fill="#fff"/><rect x="2.8" y="3.4" width="6.4" height="1.6" fill="#00AEEF"/><rect x="4" y="2.4" width=".8" height="1.8" fill="#fff"/><rect x="7.2" y="2.4" width=".8" height="1.8" fill="#fff"/>';
+  else if (n === 'id') s += '<rect x="2.4" y="3.2" width="7.2" height="5.6" rx=".8" fill="#fff"/><circle cx="4.6" cy="5.4" r=".9" fill="#0D2B6D"/><rect x="6.2" y="4.6" width="2.4" height=".7" fill="#0D2B6D"/><rect x="6.2" y="6.2" width="2.4" height=".7" fill="#0D2B6D"/><rect x="3.4" y="7" width="2.4" height=".6" fill="#0D2B6D"/>';
+  else if (n === 'ph') s += '<path d="M4 2.8l1 1.6-.7.9c.5 1 1.3 1.8 2.3 2.3l.9-.7 1.6 1c.1 1.1-.7 1.8-1.5 1.8-2.7-.2-5-2.5-5.2-5.2 0-.8.7-1.6 1.6-1.7z" fill="#fff"/>';
+  else s += '<path d="M6 2.2c1.5 1.9 2.6 3.1 2.6 4.4a2.6 2.6 0 0 1-5.2 0C3.4 5.3 4.5 4.1 6 2.2z" fill="#fff"/>';
+  return s + '</svg>';
+}
+function scIdCard(m, o) {
+  var nm = String(m.name || '').toUpperCase(), fs = nm.length <= 13 ? 12.5 : nm.length <= 17 ? 10.5 : nm.length <= 21 ? 9 : nm.length <= 26 ? 7.6 : 6.6;
+  var dob = scDmy(m.dob).replace(/\//g, '-'), mob = String(m.mobile || '').replace(/\D/g, '').slice(-10); if (mob.length === 10) mob = mob.slice(0, 5) + ' ' + mob.slice(5);
+  var qr = qrSvg(['ELEVATOR SCHOOL', nm, m.cls, m.roll, String(m.mobile || '').replace(/\D/g, '').slice(-10)].filter(Boolean).join('|'), '#0D2B6D');
+  var row = function (ic, lab, val) { return '<div class="idr">' + scIco(ic) + '<b>' + lab + '</b><i>:</i><span>' + esc(val || '—') + '</span></div>'; };
+  return '<div class="idc"><svg class="idbg" viewBox="0 0 204 325" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M0 118C34 124 70 146 100 184L0 184Z" fill="#0D2B6D"/>' +
+    '<path d="M0 108C38 112 76 134 106 172C72 144 38 130 0 126Z" fill="#FFC107"/>' +
+    '<path d="M0 100C40 102 80 124 112 164C78 134 40 118 0 116Z" fill="#00AEEF"/>' +
+    '<path d="M204 84C176 98 150 122 130 190L204 206Z" fill="#0D2B6D"/>' +
+    '<path d="M204 74C172 90 146 118 124 188" fill="none" stroke="#FFC107" stroke-width="3.5"/>' +
+    '<path d="M204 66C168 84 140 114 118 184" fill="none" stroke="#00AEEF" stroke-width="2.2"/>' +
+    '<path d="M0 300C40 292 80 304 120 298C160 292 184 296 204 298L204 325 0 325Z" fill="#0D2B6D"/>' +
+    '<path d="M0 306C40 298 80 310 120 304C160 298 184 302 204 304" fill="none" stroke="#00AEEF" stroke-width="1.6"/></svg>' +
+    '<div class="idslot"></div>' +
+    '<img class="idlg" src="' + LOGO + '" alt=""><div class="idtt"><b>ELEVATOR</b><b>SCHOOL</b><div class="idtg"><u></u>Building Strong Foundation<u></u></div></div>' +
+    '<div class="idbn"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M5 .6l1.3 2.9 3.1.3-2.3 2.1.7 3.1L5 7.4 2.2 9l.7-3.1L.6 3.8l3.1-.3z" fill="#0D2B6D"/></svg><span>LEARN</span><span>EXPLORE</span><span>GROW</span></div>' +
+    '<div class="idph">' + (m.photo ? '<img src="' + m.photo + '" alt="">' : '<svg viewBox="0 0 60 70"><circle cx="30" cy="24" r="12" fill="#fff" opacity=".9"/><path d="M6 70c2-18 12-26 24-26s22 8 24 26z" fill="#fff" opacity=".9"/></svg>') + '</div>' +
+    '<div class="idss"><small>ACADEMIC<br>SESSION</small><b>' + esc(o.session || '') + '</b></div>' +
+    '<div class="idnm"><span style="font-size:' + fs + 'px' + (nm.length > 26 ? ';white-space:normal;text-align:center;line-height:1.08' : '') + '">' + esc(nm) + '</span></div><div class="idst">STUDENT</div>' +
+    '<div class="idrows">' + row('user', 'Class', m.cls) + row('cal', 'Date of Birth', dob) + row('id', 'Roll No.', m.roll) + row('ph', 'Parents Number', mob) + '</div>' +
+    '<div class="idqr">' + qr + '<small>Scan for Details</small></div>' +
+    '<div class="idft"><span><svg viewBox="0 0 10 12" width="7" height="8"><path d="M5 0a4 4 0 0 0-4 4c0 3 4 8 4 8s4-5 4-8a4 4 0 0 0-4-4zm0 5.6A1.6 1.6 0 1 1 5 2.4a1.6 1.6 0 0 1 0 3.200z" fill="#fff"/></svg>' + esc(o.address || '') + '</span><span class="idph2"><svg viewBox="0 0 12 12" width="8" height="8"><circle cx="6" cy="6" r="6" fill="#fff"/><path d="M4 2.8l1 1.6-.7.9c.5 1 1.3 1.8 2.3 2.3l.9-.7 1.6 1c.1 1.1-.7 1.8-1.5 1.8-2.7-.2-5-2.5-5.2-5.2 0-.8.7-1.6 1.6-1.7z" fill="#0D2B6D"/></svg>' + esc(o.phone || '') + '</span></div></div>';
+}
+
+/* --- screen --- */
+function scHtml(ctx) {
+  var st = ctx.st, tabs = [['tc', 'Transfer Certificate'], ['bn', 'Bonafide'], ['id', 'ID cards']];
+  scFonts();
+  var h = '<div class="card"><h2 style="margin:0 0 4px">🎓 School certificates</h2><p class="hint" style="margin:0 0 10px">Transfer Certificate, Bonafide certificate and student ID card. Print on A4.</p>' +
+    '<div class="sctabs">' + tabs.map(function (x) { return '<button class="sctab' + (st.tab === x[0] ? ' on' : '') + '" data-sct="' + x[0] + '" type="button">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  h += st.tab === 'id' ? scIdHtml(ctx) : scDocHtml(ctx);
+  if (ctx.admin) h += scSettingsHtml(ctx);
+  return h;
+}
+function scClsOpts(cur) { return '<option value="">Choose class</option>' + SC_CLS.map(function (c) { return '<option' + (c === cur ? ' selected' : '') + '>' + c + '</option>'; }).join(''); }
+function scDocHtml(ctx) {
+  var st = ctx.st, tp = st.tab === 'tc' ? 'TC' : 'Bonafide';
+  var h = '<div class="card"><label for="scQ" style="margin-top:0">Find the student</label><input id="scQ" type="search" placeholder="Name, father&#39;s name or ID" value="' + esc(st.q) + '" maxlength="40" autocomplete="off">' +
+    '<label class="scchk"><input type="checkbox" id="scLeft"' + (st.left ? ' checked' : '') + '><span>Also show students who have left</span></label>' +
+    '<label for="scCl">Or choose a class</label><select id="scCl">' + scClsOpts(st.cls) + '</select>';
+  if (st.err) h += '<p class="msg bad">' + esc(st.err) + '</p>';
+  if (st.busy) return h + '<p class="hint">Loading…</p></div>';
+  if (st.list) {
+    h += st.list.length ? '<div style="margin-top:8px">' + st.list.map(function (s) {
+      return '<button class="ofstu" data-scs="' + esc(s.id) + '" type="button"><div><b>' + esc(s.name) + (s.active ? '' : ' <span class="tag" style="background:#fde3e1;color:#b3261e;border-radius:8px;padding:1px 7px;font-size:.72rem">left</span>') + '</b><span>' +
+        esc([s.cls, s.father ? 'Father: ' + s.father : '', 'ID ' + s.id].filter(Boolean).join(' · ')) + '</span></div><em class="mut">›</em></button>';
+    }).join('') + (st.more ? '<p class="hint">Showing the first 150. Type more of the name to narrow down.</p>' : '') + '</div>' : '<p class="hint">No student found.</p>';
+  } else h += '<p class="hint">Search a student, or choose a class, then tap the student.</p>';
+  h += '</div><div class="card"><h2 style="margin:0 0 6px;font-size:1.05rem">Issued earlier</h2>';
+  if (!st.issued) h += '<p class="hint" style="margin:0">Loading…</p>';
+  else {
+    var rows = st.issued.filter(function (x) { return x.type === tp; });
+    h += rows.length ? rows.map(function (x) {
+      return '<div class="plrow"><div style="flex:1;min-width:0"><b>' + esc(x.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc(x.id) + ' · ' + esc(x.cls) + (x.sr ? ' · SR ' + esc(x.sr) : '') + ' · ' + esc(scDmy(x.on)) + ' · ' + esc(x.by) + '</div></div>' +
+        '<button class="btn ghost small" data-scr="' + esc(x.id) + '" type="button">Print again</button></div>';
+    }).join('') : '<p class="hint" style="margin:0">Nothing issued yet.</p>';
+  }
+  return h + '</div>';
+}
+function scIdHtml(ctx) {
+  var st = ctx.st;
+  var h = '<div class="card"><label for="scCl" style="margin-top:0">Class</label><select id="scCl">' + scClsOpts(st.cls) + '</select>';
+  if (st.err) h += '<p class="msg bad">' + esc(st.err) + '</p>';
+  if (st.busy) return h + '<p class="hint">Loading…</p></div>';
+  if (!st.list) return h + '<p class="hint">Choose a class. Then tick the students, fill the roll number, and print.</p></div>';
+  if (!st.list.length) return h + '<p class="hint">No students in this class.</p></div>';
+  var n = st.list.filter(function (s) { return st.sel[s.id]; }).length, noPh = st.list.filter(function (s) { return !s.hasPhoto; }).length;
+  h += '<div class="plbar" style="margin-top:8px"><button class="btn ghost small" id="scAll" type="button">Select all</button><button class="btn ghost small" id="scNone" type="button">Select none</button></div>' +
+    '<button class="btn ghost small" id="scAuto" type="button" style="margin-top:8px">Auto-fill roll numbers</button>' +
+    (noPh ? '<p class="hint">' + noPh + ' student' + (noPh === 1 ? ' has' : 's have') + ' no photo yet. Add photos in Student photos. The card prints with a blank picture.</p>' : '') +
+    '<div style="margin-top:6px">' + st.list.map(function (s) {
+      var e = st.edit[s.id] || { roll: s.roll, blood: s.blood };
+      return '<div class="scidrow"><label class="scchk" style="margin:0"><input type="checkbox" data-scsel="' + esc(s.id) + '"' + (st.sel[s.id] ? ' checked' : '') + '><span><b>' + esc(s.name) + '</b><small>' + (s.hasPhoto ? '📷 photo' : 'no photo') + (s.mobile ? '' : ' · no mobile') + (s.dob ? '' : ' · no birth date') + '</small></span></label>' +
+        '<input data-scroll="' + esc(s.id) + '" value="' + esc(e.roll) + '" maxlength="14" placeholder="Roll no." aria-label="Roll number of ' + esc(s.name) + '"></div>';
+    }).join('') + '</div>' +
+    '<button class="btn ghost" id="scSaveId" type="button" style="margin-top:10px">Save roll numbers</button>' +
+    '<button class="btn primary" id="scPrintId" type="button">Preview and print ID cards (' + n + ')</button></div>';
+  return h;
+}
+function scSettingsHtml(ctx) {
+  var s = ctx.st.settings;
+  return '<div class="card"><h2 style="margin:0 0 4px;font-size:1.05rem">ID card footer</h2><p class="hint" style="margin:0 0 6px">Shown at the bottom of every ID card.</p>' +
+    (s ? '<label for="scAd">Address</label><input id="scAd" value="' + esc(s.address) + '" maxlength="80"><label for="scPh">Phone number</label><input id="scPh" value="' + esc(s.phone) + '" maxlength="20" inputmode="tel"><button class="btn ghost" id="scSet" type="button">Save</button>' : '<p class="hint" style="margin:0">Loading…</p>') + '</div>';
+}
+
+/* --- behaviour --- */
+function scBind(ctx) {
+  var st = ctx.st;
+  if (!st.issued && !st.issuedBusy) {
+    st.issuedBusy = true;
+    ctx.call('certList', {}).then(function (r) { st.issuedBusy = false; if (!ctx.alive()) return; if (r.ok) { st.issued = r.items; ctx.redraw(); } });
+  }
+  if (!st.settings && !st.setBusy) {
+    st.setBusy = true;
+    ctx.call('certSettings', {}).then(function (r) { st.setBusy = false; if (!ctx.alive()) return; if (r.ok) { st.settings = r.settings; ctx.redraw(); } });
+  }
+  Array.prototype.forEach.call(app.querySelectorAll('[data-sct]'), function (b) { b.addEventListener('click', function () { st.tab = b.getAttribute('data-sct'); st.list = null; st.q = ''; st.err = ''; ctx.redraw(); }); });
+  var load = function (p) {
+    st.busy = true; st.err = ''; ctx.redraw();
+    ctx.call('certStudents', p).then(function (r) {
+      st.busy = false; if (!ctx.alive()) return;
+      if (!r.ok) { st.list = null; st.err = scErr(r); ctx.redraw(); return; }
+      st.list = r.students; st.more = r.more; st.session = r.session; st.settings = r.settings; st.edit = {}; st.sel = {};
+      ctx.redraw();
+    });
+  };
+  if ($('scCl')) $('scCl').addEventListener('change', function () { st.cls = $('scCl').value; st.q = ''; if (!st.cls) { st.list = null; ctx.redraw(); return; } load({ cls: st.cls }); });
+  if ($('scQ')) {
+    var go = function () { var q = $('scQ').value.trim(); st.q = q; if (!q) return; st.cls = ''; load({ q: q, left: st.left }); };
+    $('scQ').addEventListener('change', go);
+    $('scLeft').addEventListener('change', function () { st.left = $('scLeft').checked; if ($('scQ').value.trim()) go(); });
+  }
+  Array.prototype.forEach.call(app.querySelectorAll('[data-scs]'), function (b) {
+    b.addEventListener('click', function () { var s = st.list.filter(function (x) { return x.id === b.getAttribute('data-scs'); })[0]; if (s) scOpenForm(ctx, s.id); });
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-scr]'), function (b) {
+    b.addEventListener('click', function () {
+      var x = st.issued.filter(function (y) { return y.id === b.getAttribute('data-scr'); })[0]; if (!x) return;
+      scPreview(ctx, x.type, x.data, x.sid, null);
+    });
+  });
+  if ($('scSet')) $('scSet').addEventListener('click', function () {
+    $('scSet').disabled = true;
+    ctx.call('certSettingsSave', { address: $('scAd').value.trim(), phone: $('scPh').value.trim() }).then(function (r) {
+      if (!ctx.alive()) return; if (!r.ok) { toast(scErr(r)); ctx.redraw(); return; } st.settings = r.settings; toast('Saved'); ctx.redraw();
+    });
+  });
+  if (st.tab === 'id' && st.list) scBindId(ctx);
+}
+function scBindId(ctx) {
+  var st = ctx.st, byId = function (id) { return st.list.filter(function (s) { return s.id === id; })[0]; };
+  var ed = function (id) { var s = byId(id); return st.edit[id] = st.edit[id] || { roll: s.roll, blood: s.blood }; };
+  Array.prototype.forEach.call(app.querySelectorAll('[data-scsel]'), function (b) { b.addEventListener('change', function () { st.sel[b.getAttribute('data-scsel')] = b.checked; ctx.redraw(); }); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-scroll]'), function (b) { b.addEventListener('input', function () { ed(b.getAttribute('data-scroll')).roll = b.value.trim(); }); });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-scbl]'), function (b) { b.addEventListener('change', function () { ed(b.getAttribute('data-scbl')).blood = b.value; }); });
+  $('scAll').addEventListener('click', function () { st.list.forEach(function (s) { st.sel[s.id] = true; }); ctx.redraw(); });
+  $('scNone').addEventListener('click', function () { st.sel = {}; ctx.redraw(); });
+  $('scAuto').addEventListener('click', function () {
+    var pre = SC_ROMAN[st.cls] || st.cls, n = 0;
+    st.list.forEach(function (s) { n++; ed(s.id).roll = pre + '-' + ('00' + n).slice(-3); });
+    toast('Roll numbers filled in order of names. Change any you like, then Save.'); ctx.redraw();
+  });
+  var save = function (ids) {
+    var items = ids.map(function (id) { var e = ed(id); return { id: id, roll: e.roll, blood: e.blood }; });
+    return ctx.call('idInfoSave', { items: items }).then(function (r) {
+      if (r.ok) ids.forEach(function (id) { var s = byId(id), e = st.edit[id]; if (s && e) { s.roll = e.roll; s.blood = e.blood; } });
+      return r;
+    });
+  };
+  $('scSaveId').addEventListener('click', function () {
+    $('scSaveId').disabled = true;
+    save(st.list.map(function (s) { return s.id; })).then(function (r) { if (!ctx.alive()) return; toast(r.ok ? 'Saved' : scErr(r)); ctx.redraw(); });
+  });
+  $('scPrintId').addEventListener('click', function () {
+    var ids = st.list.filter(function (s) { return st.sel[s.id]; }).map(function (s) { return s.id; });
+    if (!ids.length) { toast('Tick the students first.'); return; }
+    var noRoll = ids.filter(function (id) { return !ed(id).roll; }).length;
+    if (noRoll && !confirm(noRoll + ' student' + (noRoll === 1 ? ' has' : 's have') + ' no roll number. Print anyway?')) return;
+    $('scPrintId').disabled = true; $('scPrintId').textContent = 'Getting photos…';
+    save(ids).then(function () { return scPhotos(ctx, ids); }).then(function (ph) { if (ctx.alive()) { ctx.redraw(); scIdPreview(ctx, ids, ph); } });
+  });
+}
+function scPhotos(ctx, ids) {   // full photos, a few at a time, kept for the rest of the session
+  var out = {}, i = 0;
+  var one = function (id) {
+    if (MS_PH[id]) { out[id] = MS_PH[id]; return Promise.resolve(); }
+    return ctx.call('stuPhotoGet', { studentId: id }).then(function (r) {
+      if (r && r.ok && r.data) { MS_PH[id] = 'data:' + (r.mime || 'image/jpeg') + ';base64,' + r.data; out[id] = MS_PH[id]; }
+    }, function () {});
+  };
+  var worker = function () { if (i >= ids.length) return Promise.resolve(); var id = ids[i++]; return one(id).then(worker); };
+  return Promise.all([worker(), worker(), worker()]).then(function () { return out; });
+}
+function scIdPreview(ctx, ids, ph) {
+  var st = ctx.st, o = { session: st.session, phone: (st.settings || {}).phone, address: (st.settings || {}).address };
+  var cards = ids.map(function (id) {
+    var s = st.list.filter(function (x) { return x.id === id; })[0], e = st.edit[id] || { roll: s.roll, blood: s.blood };
+    return scIdCard({ name: s.name, cls: s.cls, dob: s.dob, roll: e.roll, blood: e.blood, mobile: s.mobile, photo: ph[id] || '' }, o);
+  }), pages = [];
+  for (var i = 0; i < cards.length; i += 9) pages.push('<div class="cpg idsheet">' + cards.slice(i, i + 9).join('') + '</div>');
+  var missing = ids.filter(function (id) { return !ph[id]; }).length;
+  ofModal('<h2 style="margin:0 0 4px">ID cards</h2><p class="hint" style="margin:0 0 6px">' + cards.length + ' card' + (cards.length === 1 ? '' : 's') + ' · ' + pages.length + ' A4 page' + (pages.length === 1 ? '' : 's') + ' (9 on a page). ' + (missing ? missing + ' without a photo. ' : '') + 'Print on thick paper or card, then cut along the edges.</p>' +
+    '<div class="msbox" id="scBox">' + pages[0] + '</div><button class="btn primary" id="scGo" type="button">Print A4</button><button class="btn ghost" id="scX" type="button">Close</button>');
+  scFit($('scBox'));
+  $('scX').addEventListener('click', ofClose);
+  $('scGo').addEventListener('click', function () { scPrint(pages.join('')); });
+}
+function scFit(box) { var pg = box && box.firstElementChild; if (!pg) return; var k = Math.min(1, (box.clientWidth || 793) / 794); pg.style.transform = 'scale(' + k + ')'; pg.style.transformOrigin = '0 0'; box.style.height = Math.round(1123 * k + 2) + 'px'; }
+function scPrint(html) {
+  var go = function () { msPrint(html); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+}
+
+/* --- TC / Bonafide form --- */
+function scOpenForm(ctx, sid) {
+  var st = ctx.st, type = st.tab === 'tc' ? 'TC' : 'Bonafide';
+  ofModal('<p class="hint">Loading…</p>');
+  ctx.call('certPrefill', { studentId: sid }).then(function (r) {
+    if (!r.ok) { ofModal('<p class="msg bad">' + esc(scErr(r)) + '</p><button class="btn ghost" id="scX" type="button">Close</button>'); $('scX').addEventListener('click', ofClose); return; }
+    var s = r.student;
+    var f = { name: s.name, father: s.father, mother: s.mother, gender: s.gender === 'Female' ? 'F' : s.gender === 'Male' ? 'M' : '', school: s.schoolName, from: r.from, to: s.active ? r.today : '', result: 'passed',
+      cls: s.cls, session: type === 'TC' ? scLongSession(r.session) : r.session, sr: r.lastSr, dob: scIso(s.dob), progress: 'satisfactory', behaviour: 'good', purpose: '', date: r.today };
+    scForm(ctx, type, f, sid, r);
+  });
+}
+function scForm(ctx, type, f, sid, r) {
+  var tc = type === 'TC', sel = function (id, label, opts, cur) { return '<div><label for="' + id + '">' + label + '</label><select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
+  var inp = function (id, label, v, extra) { return '<div><label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(v) + '" maxlength="120" ' + (extra || '') + '></div>'; };
+  var sr = r.lastIssued ? '<p class="hint" style="margin:2px 0 0">Last SR number issued: <b>' + esc(r.lastIssued.sr || '—') + '</b> (' + esc(r.lastIssued.name) + ')</p>' : '';
+  ofModal('<h2 style="margin:0 0 2px">' + (tc ? 'Transfer Certificate' : 'Bonafide Certificate') + '</h2><p class="hint" style="margin:0 0 6px">Check every detail. You can change anything before printing.</p>' +
+    '<div class="msgrid">' + '<div class="full">' + inp('cfN', 'Student name', f.name) + '</div>' + inp('cfF', 'Father&#39;s name', f.father) + inp('cfM', 'Mother&#39;s name', f.mother) +
+    sel('cfG', 'He or She', [['', 'Choose'], ['M', 'He (son)'], ['F', 'She (daughter)']], f.gender) + inp('cfD', 'Date of birth', f.dob, 'type="date"') +
+    '<div class="full">' + inp('cfS', 'School name on the certificate', f.school) + '</div>' +
+    '<div class="full">' + inp('cfR', 'SR number (as in your register)', f.sr, 'inputmode="text"') + sr + '</div>' +
+    (tc ? inp('cfFr', 'Joined on', f.from, 'type="date"') + inp('cfTo', 'Last day in school', f.to, 'type="date"') +
+      sel('cfRs', 'Result', [['passed', 'has passed'], ['studying', 'was studying in']], f.result) : '') +
+    sel('cfC', 'Class', SC_CLS.map(function (c) { return [c, c]; }), f.cls) + inp('cfSe', 'Session', f.session) +
+    (tc ? sel('cfPr', 'Progress', [['satisfactory', 'satisfactory'], ['good', 'good'], ['very good', 'very good'], ['excellent', 'excellent']], f.progress) + sel('cfBe', 'Behaviour', [['good', 'good'], ['very good', 'very good'], ['excellent', 'excellent']], f.behaviour) : '') +
+    (tc ? '' : '<div class="full">' + inp('cfPu', 'Purpose (optional)', f.purpose, 'placeholder="for example bank account opening"') + '</div>') +
+    '<div class="full">' + inp('cfDt', 'Date of issue', f.date, 'type="date"') + '</div></div>' +
+    '<button class="btn primary" id="cfGo" type="button">Preview</button><button class="btn ghost" id="cfX" type="button">Cancel</button>');
+  $('cfX').addEventListener('click', ofClose);
+  $('cfGo').addEventListener('click', function () {
+    var v = function (id) { return $(id) ? $(id).value.trim() : ''; };
+    var g = { name: v('cfN'), father: v('cfF'), mother: v('cfM'), gender: v('cfG'), dob: v('cfD'), school: v('cfS'), sr: v('cfR'), from: v('cfFr'), to: v('cfTo'), result: v('cfRs') || 'passed', cls: v('cfC'), session: v('cfSe'),
+      progress: v('cfPr') || 'satisfactory', behaviour: v('cfBe') || 'good', purpose: v('cfPu'), date: v('cfDt') };
+    if (!g.name) { toast('Write the student name.'); return; }
+    if (!g.father) { toast('Write the father\'s name.'); return; }
+    if (!g.gender) { toast('Choose He or She.'); return; }
+    if (!g.dob) { toast('Choose the date of birth.'); return; }
+    if (!g.school || !g.session) { toast('School name and session are needed.'); return; }
+    if (tc && !g.to) { toast('Choose the last day in school.'); return; }
+    scPreview(ctx, type, g, sid, function () { scForm(ctx, type, g, sid, r); });
+  });
+}
+function scPreview(ctx, type, g, sid, back) {
+  var st = ctx.st, again = !back;   // a reprint of something already issued is not written down a second time
+  ofModal('<h2 style="margin:0 0 4px">' + (type === 'TC' ? 'Transfer Certificate' : 'Bonafide Certificate') + '</h2><p class="hint" style="margin:0 0 6px">' + (again ? 'This was issued before. It will not be recorded again.' : 'Printing records this certificate and the SR number.') + '</p>' +
+    '<div class="msbox" id="scBox">' + scCertHtml(type, g) + '</div>' + (back ? '<button class="btn ghost" id="scBack" type="button">‹ Edit</button>' : '') +
+    '<button class="btn primary" id="scGo" type="button">' + (again ? 'Print A4' : 'Save and print A4') + '</button><button class="btn ghost" id="scX" type="button">Close</button>');
+  scFit($('scBox'));
+  $('scX').addEventListener('click', ofClose);
+  if (back) $('scBack').addEventListener('click', back);
+  $('scGo').addEventListener('click', function () {
+    if (again) { scPrint(scCertHtml(type, g)); return; }
+    $('scGo').disabled = true;
+    ctx.call('certIssue', { type: type, studentId: sid, sr: g.sr, data: g }).then(function (r) {
+      if (!r.ok) { $('scGo').disabled = false; toast(scErr(r)); return; }
+      st.issued = null; if (ctx.alive()) ctx.redraw();
+      ofClose(); toast('Saved as ' + r.id); scPrint(scCertHtml(type, g));
+    });
+  });
+}
+function scCtxAdmin() { var A = S.admin; A.sc = A.sc || scNew(); return { st: A.sc, admin: true, call: function (a, x) { return api(a, Object.assign({ adminPin: A.pin }, x || {})); }, redraw: renderAdmin, alive: function () { return S.screen === 'admin' && S.admin === A && A.tab === 'scert'; } }; }
+function scCtxOffice() { var O = S.of; O.sc = O.sc || scNew(); return { st: O.sc, admin: !!O.admin, call: function (a, x) { return ofApi(a, x); }, redraw: renderOffice, alive: function () { return S.of === O && O.view === 'scert'; } }; }
 /* ---------- monthly planner ---------- */
 var MP_DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 function mpNew() { return { month: thisMonth(), filter: [], plans: undefined, canEdit: false, open: null, view: 'list', edit: false, form: null, busy: false, seq: 0 }; }
@@ -4138,31 +4844,35 @@ function admStudentHtml(ctx) {
   var r = ctx.st.rec;
   if (ctx.staff) return '';
   if (r.sid) return '<div class="card" style="padding:12px 18px">✅ Student created · ID <b>' + esc(r.sid) + '</b></div>';
-  return '<div class="card" style="padding:12px 18px"><button class="btn primary" id="admMake" type="button" style="margin:0">Create student from this admission</button><p class="mut" style="margin:6px 0 0;font-size:.85rem">Adds the student to the school list with class, mobile, birthday, gender and mother\'s name filled from this form.</p></div>';
+  var nxt = r.next === undefined ? ((ctx.st.list || []).filter(function (x) { return x.key === ctx.st.key; })[0] || {}).next : r.next;
+  return '<div class="card" style="padding:12px 18px">' + (nxt ? '<div class="chip" style="background:#e4ddff;color:#4a2fb0;margin:0 0 10px;white-space:normal">This admission belongs to the next session (' + esc((r.f && r.f.session) || '') + ').</div>' : '') + '<button class="btn primary" id="admMake" type="button" style="margin:0">Create student from this admission</button><p class="mut" style="margin:6px 0 0;font-size:.85rem">Adds the student to the school list with class, mobile, birthday, gender and mother\'s name filled from this form.</p></div>';
 }
 function admMakeModal(ctx) {
   var st = ctx.st;
   ctx.call('admissionStudent', { key: st.key, preview: true }).then(function (r) {
     if (!r.ok) { toast(r.error === 'already' ? 'A student was already created (' + r.id + ').' : admErr(r)); return; }
     var d = r.student;
+    var nx = r.session && r.session.next;
     ofModal('<h2 style="margin-top:0">Create student</h2><p class="mut" style="margin:0">Check the details, then Create.</p>' +
+      (nx ? '<div class="chip" style="background:var(--warnbg);color:var(--warn);margin-top:10px;white-space:normal">⚠ This admission is for the <b>next session (' + esc(r.session.form) + ')</b>. The current session is ' + esc(r.session.current) + '. Create the student now, or wait until the new session starts?</div>' : '') +
       '<label for="mkName">Name</label><input id="mkName" type="text" value="' + esc(d.name) + '">' +
       '<label for="mkCls">Class</label><select id="mkCls"><option value="">— choose —</option>' + r.classes.map(function (c) { return '<option' + (c === d.cls ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
       '<label for="mkSch">School</label><select id="mkSch"><option value="">Not marked</option><option value="Primary"' + (d.school === 'Primary' ? ' selected' : '') + '>Elevator Primary School</option><option value="Play"' + (d.school === 'Play' ? ' selected' : '') + '>Elevator Play School</option></select>' +
       '<label for="mkMob">Mobile</label><input id="mkMob" type="tel" inputmode="tel" value="' + esc(d.mobile) + '" placeholder="10 digit number">' +
       '<label for="mkMob2">Mobile 2 (optional)</label><input id="mkMob2" type="tel" inputmode="tel" value="' + esc(d.mobile2) + '">' +
       (d.dob ? '<p class="mut" style="margin:8px 0 0">Birthday: ' + esc(admDmy(d.dob)) + '</p>' : '') +
-      '<div id="mkWarn"></div><button class="btn primary" id="mkGo" type="button">Create student</button>');
+      '<div id="mkWarn"></div><button class="btn primary" id="mkGo" type="button">' + (nx ? 'Create now anyway' : 'Create student') + '</button>' + (nx ? '<button class="btn ghost" id="mkWait" type="button">Wait for next session</button>' : ''));
+    if (nx) $('mkWait').addEventListener('click', function () { ofClose(); toast('Okay. Create this student when the new session starts.'); });
     var send = function (link) {
       $('mkGo').disabled = true;
-      ctx.call('admissionStudent', { key: st.key, name: $('mkName').value, cls: $('mkCls').value, mobile: $('mkMob').value, mobile2: $('mkMob2').value, school: $('mkSch').value, link: !!link }).then(function (x) {
+      ctx.call('admissionStudent', { key: st.key, name: $('mkName').value, cls: $('mkCls').value, mobile: $('mkMob').value, mobile2: $('mkMob2').value, school: $('mkSch').value, link: !!link, confirmNext: !!nx }).then(function (x) {
         $('mkGo').disabled = false;
         if (x.ok) { ofClose(); toast(x.created ? 'Student created: ' + x.id : 'Linked to ' + x.id); st.list = null; if (st.rec) st.rec.sid = x.id; if (ctx.alive()) ctx.redraw(); return; }
         if (x.error === 'exists') {
           $('mkWarn').innerHTML = '<div class="chip" style="background:var(--warnbg);color:var(--warn);margin-top:10px">A student with this name is already in this class (' + esc(x.id) + '). Link this admission to that student instead?</div><button class="btn ghost" id="mkLink" type="button">Yes, link to ' + esc(x.id) + '</button>';
           $('mkLink').addEventListener('click', function () { send(true); }); return;
         }
-        toast(x.error === 'bad_class' ? 'Choose the class.' : x.error === 'bad_mobile' ? 'Mobile number must be 10 digits.' : x.error === 'bad_name' ? 'Enter the name.' : x.error === 'already' ? 'Already created (' + x.id + ').' : admErr(x));
+        toast(x.error === 'bad_class' ? 'Choose the class.' : x.error === 'bad_mobile' ? 'Mobile number must be 10 digits.' : x.error === 'bad_name' ? 'Enter the name.' : x.error === 'already' ? 'Already created (' + x.id + ').' : x.error === 'next_session' ? 'This admission is for the next session. Tap Create now anyway to confirm.' : admErr(x));
       });
     };
     $('mkGo').addEventListener('click', function () { send(false); });
@@ -4205,7 +4915,7 @@ function admHtml(ctx) {
   h += '<div class="card"><input id="admQ" type="search" placeholder="Search name, father or mobile" value="' + esc(st.q) + '" autocomplete="off" style="margin-bottom:6px">' +
     '<div class="mut" style="font-size:.85rem;margin:4px 0 6px">' + st.list.length + ' form' + (st.list.length === 1 ? '' : 's') + ' submitted</div>' +
     (rows.length ? rows.map(function (r) {
-      return '<button class="ofstu" data-adk="' + esc(r.key) + '" type="button"><div><b>' + esc(r.name || '(no name)') + (r.edited ? ' <span class="tag" style="background:#fff3cd;color:#8a5a00;border-radius:8px;padding:1px 7px;font-size:.72rem">edited</span>' : '') + (r.sid ? ' <span class="tag" style="background:#dcf5e3;color:#16703a;border-radius:8px;padding:1px 7px;font-size:.72rem">student ' + esc(r.sid) + '</span>' : '') + '</b>' +
+      return '<button class="ofstu" data-adk="' + esc(r.key) + '" type="button"><div><b>' + esc(r.name || '(no name)') + (r.edited ? ' <span class="tag" style="background:#fff3cd;color:#8a5a00;border-radius:8px;padding:1px 7px;font-size:.72rem">edited</span>' : '') + (r.sid ? ' <span class="tag" style="background:#dcf5e3;color:#16703a;border-radius:8px;padding:1px 7px;font-size:.72rem">student ' + esc(r.sid) + '</span>' : '') + (r.next ? ' <span class="tag" style="background:#e4ddff;color:#4a2fb0;border-radius:8px;padding:1px 7px;font-size:.72rem">next session ' + esc(r.session || '') + '</span>' : '') + '</b>' +
         '<span>' + esc([r.cls, r.adate ? admDmy(r.adate) : '', r.father ? 'Father: ' + r.father : '', r.fmobile ? admPhone(r.fmobile) : ''].filter(Boolean).join(' · ')) + '</span></div><em class="mut">›</em></button>';
     }).join('') : '<p class="mut" style="margin:6px 0 0">' + (st.list.length ? 'No match.' : 'No forms submitted yet.') + '</p>') + '</div>';
   if (ctx.admin && st.unmapped && st.unmapped.length) h += '<div class="chip" style="background:var(--warnbg);color:var(--warn)">These form questions are not used in the admission form: ' + esc(st.unmapped.join(' · ')) + '</div>';
@@ -4440,6 +5150,9 @@ function renderOffice() {
   else if (v === 'plan') body = ofTop('Activity plan') + plHtml(plCtxOffice());
   else if (v === 'gallery') body = ofTop('Photo gallery') + glHtml(glCtxOffice());
   else if (v === 'sop') body = ofTop('SOPs') + spHtml(spCtxOffice());
+  else if (v === 'epaper') body = ofTop('Exam papers') + epHtml(epCtxOffice());
+  else if (v === 'scert') body = ofTop('School certificates') + scHtml(scCtxOffice());
+  else if (v === 'feedback') body = ofTop('Parent feedback') + fbHtml(fbCtxOffice());
   else if (v === 'mplan') body = ofTop('Monthly planner') + mpHtml(mpCtxOffice());
   else if (v === 'receipts') body = ofReceiptsHtml();
   else if (v === 'approvals') body = ofApprovalsHtml();
@@ -4475,6 +5188,9 @@ function renderOffice() {
   else if (v === 'plan') plBind(plCtxOffice());
   else if (v === 'gallery') glBind(glCtxOffice());
   else if (v === 'sop') spBind(spCtxOffice());
+  else if (v === 'epaper') epBind(epCtxOffice());
+  else if (v === 'scert') scBind(scCtxOffice());
+  else if (v === 'feedback') fbBind(fbCtxOffice());
   else if (v === 'mplan') mpBind(mpCtxOffice());
   else if (v === 'receipts') ofBindReceipts();
   else if (v === 'approvals') ofBindApprovals();
@@ -5127,7 +5843,7 @@ function ofMoreHtml() {
   var O = S.of, n = O.home ? O.home.approvalsPending : 0;
   var item = function (go, t, s) { return '<button class="ofstu" data-go="' + go + '" type="button"><div><b>' + t + '</b><span>' + s + '</span></div><em class="mut">›</em></button>'; };
   return ofTop('More') + '<div class="card">' + item('pending', 'Pending fees', 'Who owes fees, promises, reminders') + item('leftfees', 'Left students: pending fees', 'Fees owed by students who left') + item('receipts', 'Receipts &amp; day report', 'Daily collection, print or download') +
-    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('agecalc', 'Age &amp; class check', 'Date of birth → eligible class') + item('plan', 'Activity plan', 'Plan the year with YouTube or Instagram links') + item('gallery', 'Photo gallery', 'Keep good photos to use again') + item('sop', 'SOPs', 'View and print the school procedures') + item('mplan', 'Monthly planner', 'Prepare the month for each class') + item('leaves', 'Staff leaves', 'Who applied for leave and the status') + item('certs', 'Certificates', 'Print participation certificates (A4)') + item('photos', 'Student photos', 'Take or upload photos for marksheets') + item('students', 'Students by class', 'Browse every class') + '</div>' +
+    item('approvals', 'Discount requests' + (n ? ' (' + n + ' waiting)' : ''), O.admin ? 'Approve or reject' : 'See what the Admin decided') + item('expenses', 'Expenses', 'Add a bill, mark it paid') + item('admissions', 'Admissions', 'Admission form link, view and edit forms') + item('agecalc', 'Age &amp; class check', 'Date of birth → eligible class') + item('plan', 'Activity plan', 'Plan the year with YouTube or Instagram links') + item('gallery', 'Photo gallery', 'Keep good photos to use again') + item('sop', 'SOPs', 'View and print the school procedures') + item('epaper', 'Exam papers', 'See, download and print question papers') + item('feedback', 'Parent feedback', 'Read and reply to parents') + item('mplan', 'Monthly planner', 'Prepare the month for each class') + item('leaves', 'Staff leaves', 'Who applied for leave and the status') + item('certs', 'Certificates', 'Print participation certificates (A4)') + item('scert', 'School certificates', 'Transfer Certificate, Bonafide and ID card') + item('photos', 'Student photos', 'Take or upload photos for marksheets') + item('students', 'Students by class', 'Browse every class') + '</div>' +
     '<div class="card"><button class="btn ghost" id="mFee" type="button" style="margin-top:0">+ Add a fee</button><button class="btn ghost" id="mPlan" type="button">+ Monthly fee plan</button></div>' +
     '<button class="btn primary" id="mOut" type="button">' + (O.fromAdmin ? 'Back to Admin' : 'Sign out') + '</button>';
 }
@@ -5278,7 +5994,7 @@ function adminLoad(pin, date, tab) {
 function renderAdmin() {
   var A = S.admin; if (!A) { S.screen = 'adminLogin'; return render(); }
   var needStu = false, needEv = false, needPer = false, needFh = false;
-  var tabs = [['dash', 'Student dashboard'], ['today', 'Staff today'], ['students', 'Manage students'], ['admissions', 'Admissions'], ['photos', 'Student photos'], ['body', 'Height & weight'], ['pdash', 'Period dashboard'], ['periods', 'Periods'], ['preport', 'Period report'], ['exams', 'Exam results'], ['notes', 'Notes'], ['salary', 'Salary'], ['bday', 'Birthdays'], ['leaves', 'Leaves'], ['fees', 'Fees'], ['office', 'Office'], ['notices', 'Notices'], ['events', 'Events'], ['plan', 'Activity plan'], ['gallery', 'Photo gallery'], ['sop', 'SOPs'], ['mplan', 'Monthly planner'], ['staff', 'Staff'], ['settings', 'School settings'], ['export', 'Export']];
+  var tabs = [['dash', 'Student dashboard'], ['today', 'Staff today'], ['students', 'Manage students'], ['admissions', 'Admissions'], ['photos', 'Student photos'], ['body', 'Height & weight'], ['pdash', 'Period dashboard'], ['periods', 'Periods'], ['preport', 'Period report'], ['exams', 'Exam results'], ['notes', 'Notes'], ['salary', 'Salary'], ['bday', 'Birthdays'], ['leaves', 'Leaves'], ['fees', 'Fees'], ['office', 'Office'], ['notices', 'Notices'], ['events', 'Events'], ['plan', 'Activity plan'], ['gallery', 'Photo gallery'], ['sop', 'SOPs'], ['epaper', 'Exam papers'], ['scert', 'TC · Bonafide · ID card'], ['feedback', 'Parent feedback' + (A.data && A.data.fbNew ? ' (' + A.data.fbNew + ')' : '')], ['mplan', 'Monthly planner'], ['staff', 'Staff'], ['settings', 'School settings'], ['export', 'Export'], ['backup', 'Backup']];
   var h = '<div class="tabs" role="tablist">' + tabs.map(function (x) {
     return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (A.tab === x[0]) + '" type="button">' + x[1] + '</button>';
   }).join('') + '</div>';
@@ -5304,6 +6020,10 @@ function renderAdmin() {
   else if (A.tab === 'plan') h += plHtml(plCtxAdmin());
   else if (A.tab === 'gallery') h += glHtml(glCtxAdmin());
   else if (A.tab === 'sop') h += spHtml(spCtxAdmin());
+  else if (A.tab === 'epaper') h += epHtml(epCtxAdmin());
+  else if (A.tab === 'scert') h += scHtml(scCtxAdmin());
+  else if (A.tab === 'feedback') h += fbHtml(fbCtxAdmin());
+  else if (A.tab === 'backup') h += bkHtml();
   else if (A.tab === 'mplan') h += mpHtml(mpCtxAdmin());
   else if (A.tab === 'bday') h += bdAdminHtml();
   else if (A.tab === 'leaves') h += leavesAdminHtml();
@@ -5347,6 +6067,10 @@ function renderAdmin() {
   else if (A.tab === 'plan') plBind(plCtxAdmin());
   else if (A.tab === 'gallery') glBind(glCtxAdmin());
   else if (A.tab === 'sop') spBind(spCtxAdmin());
+  else if (A.tab === 'epaper') epBind(epCtxAdmin());
+  else if (A.tab === 'scert') scBind(scCtxAdmin());
+  else if (A.tab === 'feedback') fbBind(fbCtxAdmin());
+  else if (A.tab === 'backup') bkBind();
   else if (A.tab === 'mplan') mpBind(mpCtxAdmin());
   else if (A.tab === 'bday') bindBdAdmin();
   else if (A.tab === 'leaves') bindLeavesAdmin();
@@ -5711,16 +6435,30 @@ function classOptions(sel) {
 }
 function promoHtml() {
   var A = S.admin, p = A.stu.promo, pv = A.promoPrev;
-  var h = '<div class="card"><h2>New session: promote all classes</h2><p class="hint" style="margin-top:0">Moves every active student up one class at once (PreNursery → Nursery → LKG → UKG → First → … → Fifth). ' +
-    'Fifth class students stay in Fifth: mark them Left yourself after their fees are cleared. Students already marked Left are not moved. Unpaid fees, marks and attendance stay with each student.</p>';
+  var h = '<div class="card"><h2>New session: promote all classes</h2><p class="hint" style="margin-top:0">Moves every active student up one class (PreNursery → Nursery → LKG → UKG → First → … → Fifth). ' +
+    'Before you confirm, you can keep a child in the same class (held back) and mark Fifth class children who are leaving. A child going from UKG to First changes from Play School to Primary School. ' +
+    'Students already marked Left are not moved. Unpaid fees, marks and attendance stay with each student.</p>';
   if (p) {
     h += '<p class="hint"><b>Promoted on ' + esc(dmy(p.date)) + ' (' + p.count + ' students).</b> Made a mistake? Undo it, then promote again.</p>' +
       '<button class="btn ghost" id="promoUndo" type="button">Undo this promotion</button>';
   } else if (pv) {
+    var byCls = {}; (pv.students || []).forEach(function (x) { (byCls[x.cls] = byCls[x.cls] || []).push(x); });
     h += '<div class="tablewrap"><table><thead><tr><th>Now in</th><th>Will move to</th><th>Students</th></tr></thead><tbody>' +
-      pv.preview.map(function (x) { return '<tr><td>' + esc(x.from) + '</td><td>' + (x.to ? esc(x.to) : '<span class="hint">stays in Fifth</span>') + '</td><td>' + x.n + '</td></tr>'; }).join('') +
-      '</tbody></table></div><p class="hint"><b>' + pv.moving + '</b> students will move up' + (pv.staying ? ', <b>' + pv.staying + '</b> stay in Fifth' : '') + '.</p>' +
-      '<div class="row"><button class="btn primary" id="promoGo" type="button">Yes, move everyone up</button><button class="btn ghost" id="promoNo" type="button">Cancel</button></div>';
+      pv.preview.map(function (x) { return '<tr><td>' + esc(x.from) + '</td><td>' + (x.to ? esc(x.to) : '<span class="hint">stays in Fifth</span>') + '</td><td>' + x.n + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<h3 style="margin:14px 0 4px">Keep in the same class (held back)</h3><p class="hint" style="margin:0 0 6px">Tick a child who should repeat the class. Leave everyone else.</p>' +
+      Object.keys(byCls).filter(function (c) { return c !== 'Fifth'; }).map(function (c) {
+        return '<details><summary><b>' + esc(c) + '</b> · ' + byCls[c].length + '</summary>' + byCls[c].map(function (x) {
+          return '<label style="display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:400"><input type="checkbox" data-hold="' + esc(x.id) + '" style="width:auto;margin:0;flex:none"> <span>' + esc(x.name) + (x.section ? ' <span class="hint">(' + esc(x.section) + ')</span>' : '') + '</span></label>';
+        }).join('') + '</details>';
+      }).join('') +
+      (pv.last && pv.last.length ? '<h3 style="margin:14px 0 4px">Fifth class: leaving the school</h3><p class="hint" style="margin:0 0 6px">Tick the children who have passed out. They are marked Left. A child with a balance due is not ticked, so check the fees first.</p>' +
+        pv.last.map(function (x) {
+          return '<label style="display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:400"><input type="checkbox" data-leave="' + esc(x.id) + '" data-bal="' + x.balance + '"' + (x.balance > 0 ? '' : ' checked') + ' style="width:auto;margin:0;flex:none"> <span>' + esc(x.name) +
+            (x.balance > 0 ? ' <span class="chip bad" style="display:inline-block;padding:2px 8px;font-size:13px">Balance due ' + rs(x.balance) + '</span>' : ' <span class="hint">no dues</span>') + '</span></label>';
+        }).join('') : '') +
+      '<label style="display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:400"><input type="checkbox" id="promoClr" style="width:auto;margin:0;flex:none"> <span>Clear the section of children who move up (sections change every year)</span></label>' +
+      '<p class="hint" id="promoSum"></p>' +
+      '<div class="row"><button class="btn primary" id="promoGo" type="button">Yes, promote</button><button class="btn ghost" id="promoNo" type="button">Cancel</button></div>';
   } else {
     h += '<button class="btn primary" id="promoPrev" type="button">Promote all classes…</button>';
   }
@@ -5730,20 +6468,30 @@ function bindPromo() {
   var A = S.admin;
   function done(msg) { A.promoPrev = null; A.stu = null; toast(msg); renderAdmin(); }
   function on(id, fn) { var el = $(id); if (el) el.addEventListener('click', function () { fn(el); }); }
+  function picked(attr) { return Array.prototype.filter.call(document.querySelectorAll('[' + attr + ']'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute(attr); }); }
+  function sum() {
+    var pv = A.promoPrev, el = $('promoSum'); if (!pv || !el) return;
+    var hold = picked('data-hold').length, leave = picked('data-leave').length;
+    el.innerHTML = '<b>' + (pv.moving - hold) + '</b> move up' + (hold ? ', <b>' + hold + '</b> held back' : '') + (leave ? ', <b>' + leave + '</b> leave the school (marked Left)' : '') + (pv.staying - leave > 0 ? ', <b>' + (pv.staying - leave) + '</b> stay in Fifth' : '') + '.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hold],[data-leave]'), function (x) { x.addEventListener('change', sum); });
+  sum();
   on('promoPrev', function (btn) {
     btn.disabled = true;
     api('adminPromote', { adminPin: A.pin }).then(function (r) {
       if (!r.ok) { btn.disabled = false; $('promoMsg').textContent = r.error === 'recently_promoted' ? 'Already promoted on ' + dmy(r.date) + '. Undo that first if it was a mistake.' : adminErr(r); return; }
-      if (!r.moving) { btn.disabled = false; $('promoMsg').textContent = 'No students to move.'; return; }
+      if (!r.moving && !(r.last && r.last.length)) { btn.disabled = false; $('promoMsg').textContent = 'No students to move.'; return; }
       A.promoPrev = r; renderAdmin();
     });
   });
   on('promoNo', function () { A.promoPrev = null; renderAdmin(); });
   on('promoGo', function (btn) {
+    var hold = picked('data-hold'), leave = picked('data-leave'), owing = Array.prototype.filter.call(document.querySelectorAll('[data-leave]'), function (x) { return x.checked && +x.getAttribute('data-bal') > 0; }).length;
+    if (!confirm('Promote now?\n' + (A.promoPrev.moving - hold.length) + ' move up' + (hold.length ? ', ' + hold.length + ' held back' : '') + (leave.length ? ', ' + leave.length + ' leave the school' : '') + '.' + (owing ? '\n\nWarning: ' + owing + ' leaving child' + (owing > 1 ? 'ren have' : ' has') + ' a balance due.' : '') + '\n\nYou can undo this later.')) return;
     btn.disabled = true;
-    api('adminPromote', { adminPin: A.pin, confirm: true }).then(function (r) {
+    api('adminPromote', { adminPin: A.pin, confirm: true, hold: hold, leave: leave, clearSection: !!$('promoClr').checked }).then(function (r) {
       if (!r.ok) { btn.disabled = false; $('promoMsg').textContent = adminErr(r); return; }
-      done(r.moved + ' students moved up to the next class');
+      done(r.moved + ' students moved up' + (r.held ? ', ' + r.held + ' held back' : '') + (r.left ? ', ' + r.left + ' marked Left' : '') + (r.toPrimary ? ', ' + r.toPrimary + ' moved to the Primary School' : ''));
     });
   });
   on('promoUndo', function (btn) {
