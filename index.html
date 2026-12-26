@@ -90,8 +90,8 @@ table.rc{border-collapse:collapse;width:100%;font-size:.78rem}table.rc th,table.
 .idss{position:absolute;right:5px;top:122px;width:56px;height:56px;border-radius:50%;background:#0D2B6D;box-shadow:0 0 0 2px #00AEEF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}.idss small{font-size:4.6px;font-weight:700;line-height:1.2}.idss b{font-size:8.6px;font-weight:800;color:#FFC107;margin-top:2px}
 .idnm{position:absolute;left:20px;right:20px;top:184px;height:24px;background:#FFC107;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:0 14px;overflow:hidden}.idnm span{white-space:nowrap;font-weight:800;color:#0D2B6D;letter-spacing:.3px}
 .idst{position:absolute;left:62px;width:80px;top:209px;height:14px;background:#0D2B6D;color:#fff;font-size:7.4px;font-weight:700;letter-spacing:.6px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.idrows{position:absolute;left:12px;top:230px;width:140px}.idr{display:flex;align-items:center;gap:4px;height:13.4px;font-size:6.2px;white-space:nowrap}.idr svg{flex:none}.idr b{font-weight:600;width:64px;flex:none}.idr i{font-style:normal;flex:none}.idr span{font-weight:700;overflow:hidden;text-overflow:clip}
-.idqr{position:absolute;right:10px;top:233px;width:44px;text-align:center}.idqr svg{width:44px;height:44px;display:block;border:1px solid #0D2B6D;border-radius:3px}.idqr small{display:block;font-size:4.4px;font-weight:600;margin-top:2px}
+.idrows{position:absolute;left:12px;top:229px;width:142px}.idr{display:flex;align-items:center;gap:4px;height:12.6px;font-size:6.2px;white-space:nowrap}.idr.pn{height:auto;min-height:12.6px;align-items:center}.idr.pn span{white-space:normal;line-height:1.08;overflow:visible}.idr svg{flex:none}.idr b{font-weight:600;width:54px;flex:none}.idr svg{width:10px;height:10px;flex:none}.idr i{font-style:normal;flex:none}.idr span{font-weight:700;overflow:hidden;text-overflow:clip}
+.idqr{position:absolute;right:9px;top:231px;width:42px;text-align:center}.idqr svg{width:44px;height:44px;display:block;border:1px solid #0D2B6D;border-radius:3px}.idqr small{display:block;font-size:4.4px;font-weight:600;margin-top:2px}
 .idft{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;justify-content:space-between;padding:6px 9px 0;color:#fff;font-size:5.4px;font-weight:600}.idft span{display:flex;align-items:center;gap:3px;white-space:nowrap}
 @media print{#print .cpg{page-break-after:always;margin:0}#print .cpg:last-child{page-break-after:avoid}}
 .plbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plmon{margin:0 0 6px;font-size:1.05rem}.plrow{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.plrow.done{opacity:.62}.plrow.done .pltitle{text-decoration:line-through}.plth{flex:0 0 96px;display:block}.plth img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block;background:var(--sky)}.plmain{flex:1;min-width:0}.plwhen{font-size:.85rem;color:var(--muted);font-weight:600}.pltitle{font-weight:700;overflow-wrap:anywhere}.plmeta{font-size:.85rem;margin-top:2px}.pltag{display:inline-block;background:var(--sky);color:var(--navy);border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}.pltag.now{background:var(--warnbg);color:var(--warn)}.pltag.ok{background:var(--okbg);color:var(--ok);margin-left:4px}.plnote{font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}.plact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plcls{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:8px}.plcls label{display:flex;gap:6px;align-items:center;font-size:.95rem}.plcls input{width:auto;margin:0}
@@ -4204,8 +4204,9 @@ function scIco(n) {
 function scIdCard(m, o) {
   var nm = String(m.name || '').toUpperCase(), fs = nm.length <= 13 ? 12.5 : nm.length <= 17 ? 10.5 : nm.length <= 21 ? 9 : nm.length <= 26 ? 7.6 : 6.6;
   var dob = scDmy(m.dob).replace(/\//g, '-'), mob = String(m.mobile || '').replace(/\D/g, '').slice(-10); if (mob.length === 10) mob = mob.slice(0, 5) + ' ' + mob.slice(5);
-  var qr = qrSvg(['ELEVATOR SCHOOL', nm, m.cls, m.roll, String(m.mobile || '').replace(/\D/g, '').slice(-10)].filter(Boolean).join('|'), '#0D2B6D');
-  var row = function (ic, lab, val) { return '<div class="idr">' + scIco(ic) + '<b>' + lab + '</b><i>:</i><span>' + esc(val || '—') + '</span></div>'; };
+  var qr = qrSvg(['ELEVATOR SCHOOL', nm, m.cls, String(m.mobile || '').replace(/\D/g, '').slice(-10)].filter(Boolean).join('|'), '#0D2B6D');
+  var row = function (ic, lab, val, fs) { return '<div class="idr' + (fs ? ' pn' : '') + '">' + scIco(ic) + '<b>' + lab + '</b><i>:</i><span' + (fs ? ' style="font-size:' + fs + 'px"' : '') + '>' + esc(val || '—') + '</span></div>'; };
+  var pfs = function (v) { v = String(v || ''); return v.length <= 17 ? 6.2 : v.length <= 24 ? 5.4 : 5; };
   return '<div class="idc"><svg class="idbg" viewBox="0 0 204 325" xmlns="http://www.w3.org/2000/svg">' +
     '<path d="M0 118C34 124 70 146 100 184L0 184Z" fill="#0D2B6D"/>' +
     '<path d="M0 108C38 112 76 134 106 172C72 144 38 130 0 126Z" fill="#FFC107"/>' +
@@ -4221,7 +4222,7 @@ function scIdCard(m, o) {
     '<div class="idph">' + (m.photo ? '<img src="' + m.photo + '" alt="">' : '<svg viewBox="0 0 60 70"><circle cx="30" cy="24" r="12" fill="#fff" opacity=".9"/><path d="M6 70c2-18 12-26 24-26s22 8 24 26z" fill="#fff" opacity=".9"/></svg>') + '</div>' +
     '<div class="idss"><small>ACADEMIC<br>SESSION</small><b>' + esc(o.session || '') + '</b></div>' +
     '<div class="idnm"><span style="font-size:' + fs + 'px' + (nm.length > 26 ? ';white-space:normal;text-align:center;line-height:1.08' : '') + '">' + esc(nm) + '</span></div><div class="idst">STUDENT</div>' +
-    '<div class="idrows">' + row('user', 'Class', m.cls) + row('cal', 'Date of Birth', dob) + row('id', 'Roll No.', m.roll) + row('ph', 'Parents Number', mob) + '</div>' +
+    '<div class="idrows">' + row('user', 'Class', m.cls) + row('cal', 'Date of Birth', dob) + row('ph', 'Parents Number', mob) + row('user', 'Father', m.father, pfs(m.father)) + row('user', 'Mother', m.mother, pfs(m.mother)) + '</div>' +
     '<div class="idqr">' + qr + '<small>Scan for Details</small></div>' +
     '<div class="idft"><span><svg viewBox="0 0 10 12" width="7" height="8"><path d="M5 0a4 4 0 0 0-4 4c0 3 4 8 4 8s4-5 4-8a4 4 0 0 0-4-4zm0 5.6A1.6 1.6 0 1 1 5 2.4a1.6 1.6 0 0 1 0 3.200z" fill="#fff"/></svg>' + esc(o.address || '') + '</span><span class="idph2"><svg viewBox="0 0 12 12" width="8" height="8"><circle cx="6" cy="6" r="6" fill="#fff"/><path d="M4 2.8l1 1.6-.7.9c.5 1 1.3 1.8 2.3 2.3l.9-.7 1.6 1c.1 1.1-.7 1.8-1.5 1.8-2.7-.2-5-2.5-5.2-5.2 0-.8.7-1.6 1.6-1.7z" fill="#0D2B6D"/></svg>' + esc(o.phone || '') + '</span></div></div>';
 }
@@ -4266,18 +4267,14 @@ function scIdHtml(ctx) {
   var h = '<div class="card"><label for="scCl" style="margin-top:0">Class</label><select id="scCl">' + scClsOpts(st.cls) + '</select>';
   if (st.err) h += '<p class="msg bad">' + esc(st.err) + '</p>';
   if (st.busy) return h + '<p class="hint">Loading…</p></div>';
-  if (!st.list) return h + '<p class="hint">Choose a class. Then tick the students, fill the roll number, and print.</p></div>';
+  if (!st.list) return h + '<p class="hint">Choose a class. Then tick the students and print.</p></div>';
   if (!st.list.length) return h + '<p class="hint">No students in this class.</p></div>';
   var n = st.list.filter(function (s) { return st.sel[s.id]; }).length, noPh = st.list.filter(function (s) { return !s.hasPhoto; }).length;
   h += '<div class="plbar" style="margin-top:8px"><button class="btn ghost small" id="scAll" type="button">Select all</button><button class="btn ghost small" id="scNone" type="button">Select none</button></div>' +
-    '<button class="btn ghost small" id="scAuto" type="button" style="margin-top:8px">Auto-fill roll numbers</button>' +
     (noPh ? '<p class="hint">' + noPh + ' student' + (noPh === 1 ? ' has' : 's have') + ' no photo yet. Add photos in Student photos. The card prints with a blank picture.</p>' : '') +
     '<div style="margin-top:6px">' + st.list.map(function (s) {
-      var e = st.edit[s.id] || { roll: s.roll, blood: s.blood };
-      return '<div class="scidrow"><label class="scchk" style="margin:0"><input type="checkbox" data-scsel="' + esc(s.id) + '"' + (st.sel[s.id] ? ' checked' : '') + '><span><b>' + esc(s.name) + '</b><small>' + (s.hasPhoto ? '📷 photo' : 'no photo') + (s.mobile ? '' : ' · no mobile') + (s.dob ? '' : ' · no birth date') + '</small></span></label>' +
-        '<input data-scroll="' + esc(s.id) + '" value="' + esc(e.roll) + '" maxlength="14" placeholder="Roll no." aria-label="Roll number of ' + esc(s.name) + '"></div>';
+      return '<div class="scidrow"><label class="scchk" style="margin:0"><input type="checkbox" data-scsel="' + esc(s.id) + '"' + (st.sel[s.id] ? ' checked' : '') + '><span><b>' + esc(s.name) + '</b><small>' + (s.hasPhoto ? '📷 photo' : 'no photo') + (s.mobile ? '' : ' · no mobile') + (s.dob ? '' : ' · no birth date') + '</small></span></label></div>';
     }).join('') + '</div>' +
-    '<button class="btn ghost" id="scSaveId" type="button" style="margin-top:10px">Save roll numbers</button>' +
     '<button class="btn primary" id="scPrintId" type="button">Preview and print ID cards (' + n + ')</button></div>';
   return h;
 }
@@ -4333,35 +4330,14 @@ function scBind(ctx) {
 }
 function scBindId(ctx) {
   var st = ctx.st, byId = function (id) { return st.list.filter(function (s) { return s.id === id; })[0]; };
-  var ed = function (id) { var s = byId(id); return st.edit[id] = st.edit[id] || { roll: s.roll, blood: s.blood }; };
   Array.prototype.forEach.call(app.querySelectorAll('[data-scsel]'), function (b) { b.addEventListener('change', function () { st.sel[b.getAttribute('data-scsel')] = b.checked; ctx.redraw(); }); });
-  Array.prototype.forEach.call(app.querySelectorAll('[data-scroll]'), function (b) { b.addEventListener('input', function () { ed(b.getAttribute('data-scroll')).roll = b.value.trim(); }); });
-  Array.prototype.forEach.call(app.querySelectorAll('[data-scbl]'), function (b) { b.addEventListener('change', function () { ed(b.getAttribute('data-scbl')).blood = b.value; }); });
   $('scAll').addEventListener('click', function () { st.list.forEach(function (s) { st.sel[s.id] = true; }); ctx.redraw(); });
   $('scNone').addEventListener('click', function () { st.sel = {}; ctx.redraw(); });
-  $('scAuto').addEventListener('click', function () {
-    var pre = SC_ROMAN[st.cls] || st.cls, n = 0;
-    st.list.forEach(function (s) { n++; ed(s.id).roll = pre + '-' + ('00' + n).slice(-3); });
-    toast('Roll numbers filled in order of names. Change any you like, then Save.'); ctx.redraw();
-  });
-  var save = function (ids) {
-    var items = ids.map(function (id) { var e = ed(id); return { id: id, roll: e.roll, blood: e.blood }; });
-    return ctx.call('idInfoSave', { items: items }).then(function (r) {
-      if (r.ok) ids.forEach(function (id) { var s = byId(id), e = st.edit[id]; if (s && e) { s.roll = e.roll; s.blood = e.blood; } });
-      return r;
-    });
-  };
-  $('scSaveId').addEventListener('click', function () {
-    $('scSaveId').disabled = true;
-    save(st.list.map(function (s) { return s.id; })).then(function (r) { if (!ctx.alive()) return; toast(r.ok ? 'Saved' : scErr(r)); ctx.redraw(); });
-  });
   $('scPrintId').addEventListener('click', function () {
     var ids = st.list.filter(function (s) { return st.sel[s.id]; }).map(function (s) { return s.id; });
     if (!ids.length) { toast('Tick the students first.'); return; }
-    var noRoll = ids.filter(function (id) { return !ed(id).roll; }).length;
-    if (noRoll && !confirm(noRoll + ' student' + (noRoll === 1 ? ' has' : 's have') + ' no roll number. Print anyway?')) return;
     $('scPrintId').disabled = true; $('scPrintId').textContent = 'Getting photos…';
-    save(ids).then(function () { return scPhotos(ctx, ids); }).then(function (ph) { if (ctx.alive()) { ctx.redraw(); scIdPreview(ctx, ids, ph); } });
+    scPhotos(ctx, ids).then(function (ph) { if (ctx.alive()) { ctx.redraw(); scIdPreview(ctx, ids, ph); } });
   });
 }
 function scPhotos(ctx, ids) {   // full photos, a few at a time, kept for the rest of the session
@@ -4378,8 +4354,8 @@ function scPhotos(ctx, ids) {   // full photos, a few at a time, kept for the re
 function scIdPreview(ctx, ids, ph) {
   var st = ctx.st, o = { session: st.session, phone: (st.settings || {}).phone, address: (st.settings || {}).address };
   var cards = ids.map(function (id) {
-    var s = st.list.filter(function (x) { return x.id === id; })[0], e = st.edit[id] || { roll: s.roll, blood: s.blood };
-    return scIdCard({ name: s.name, cls: s.cls, dob: s.dob, roll: e.roll, blood: e.blood, mobile: s.mobile, photo: ph[id] || '' }, o);
+    var s = st.list.filter(function (x) { return x.id === id; })[0];
+    return scIdCard({ name: s.name, cls: s.cls, dob: s.dob, mobile: s.mobile, father: s.father, mother: s.mother, photo: ph[id] || '' }, o);
   }), pages = [];
   for (var i = 0; i < cards.length; i += 9) pages.push('<div class="cpg idsheet">' + cards.slice(i, i + 9).join('') + '</div>');
   var missing = ids.filter(function (id) { return !ph[id]; }).length;
